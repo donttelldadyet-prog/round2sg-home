@@ -600,3 +600,7 @@ button.bd{font:inherit;font-family:'Chakra Petch',sans-serif;cursor:pointer;back
 .fan:not([data-room="vale"]):not([data-room="atlas"]):not([data-room="kai"]):not([data-room="bella"]):not([data-room="scarlett"]):not([data-room="kaeden"]):not([data-room="maximillion"]) .fc-bella{animation:fspread 1.15s cubic-bezier(.2,.9,.25,1.12) both,ffloat 3.2s ease-in-out infinite;animation-delay:.35s,2s}
 /* 29 Nov: the crew page's own card is a memory card too (shown if the memory-card script hasn't loaded) */
 .cd.mc.cdi{width:150px}.cd.mc .stamp{display:none!important}.cd.mc .esweep{display:none!important}
+/* 29 Nov 10:11pm Karen: crew settings pop-ups sit in the middle of the screen (bottom sheets get hidden by phone bars) */
+.more .it[open] .osh{left:50%;right:auto;top:50%;bottom:auto;width:min(398px,calc(100vw - 32px));max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px);overflow-y:auto;transform:translate(-50%,-50%);padding:20px 18px 18px;border-radius:4px;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.6);animation:oshmid .22s cubic-bezier(.2,.9,.3,1.2)}
+.more .it[open] .osh .gr{display:none}
+@keyframes oshmid{from{opacity:0;transform:translate(-50%,-50%) scale(.94)}to{opacity:1;transform:translate(-50%,-50%)}}

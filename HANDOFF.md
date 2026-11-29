@@ -79,6 +79,12 @@ Severity: 4 blocks guests · 3 major · 2 noticeable friction · 1 polish. Forma
 - [x] (Function 28 Nov 4:45am, 4b1c559 + engine 63ae737a: checked on a 360px and 400px phone – the slot sits exactly on the card's spot with Karen's rule; also the "Tap the card" line now keeps its space so the passport doesn't jump up under it. Her rule stays in member-v3.css for now.) (FIXED by design 28 Nov 4:05am: `#v5c .stage .slot{top:50%}` in member-v3.css – the later `.slot{top:26px}` in V5C_CSS cancelled the centring but kept margin-top:-116px. Please fold into V5C_CSS.) 3 · member page (worker/web/member-card.js, #v5c) · 28 Nov 3:59am (Karen, screenshot Kaeden staff crew): **SAVE SENT dashed card isn't aligned** – after Load it sits ~50px too high, over the "Hey, ROUND 2!" heading, with an empty gap under it above Room passport. It should sit exactly where the card was (centred in the card's spot, same size as the card). 
 - [x] (FIXED 28 Nov 4:45am, 4b1c559 + engine 63ae737a: member-v3.css limit raised 60,000 → 120,000) 3 · member page · 28 Nov 3:50am (Karen: "push it live"): the Welcome hand of 7 room memory cards is now live (merged wel-fan → main f1c9acb, checked on book.round2.sg/m?room=vale). **member-v3.css is 59,404 of the engine's 60,000 limit** – the next design change will tip it over and the page silently falls back. Please raise the limit (e.g. 90,000, like the HTML) or move the temporary #v5c card look out of the CSS budget.
 
+**→ 29 Nov 10:11pm Karen: "push it to live".** Design made live what CSS alone can do (crew-settings pop-ups now centred,
+member-v3.css). **Everything else in v6 needs the page script (worker/web/member-card.js + MEM3 markup) – please build it from the
+spec and push live:** swipe-to-load replacing the Load button, tick boxes, player colours + 5 light boxes with flicker, eye moods,
+one-screen layout, confetti / IN THE TV / ✓ LOADED, remembered ticks, expiry nudge + single Renew now, empty-crew note,
+room profile pictures/colours (Scarlett #F2C21B, Max #E0402F), WhatsApp + log-out confirm.
+
 **MEMBER PAGE v6 – swipe the memory card to load (Karen, 29 Nov 2026 9:47pm: "implement all")** – full spec:
 `design/membership/member-page-v6-spec.md`; prototype `design/membership/member-page-v6.html`
 (live: https://claude.ai/artifact/Qf2YPxqMt9n2vhS1o7L4YX). Replaces the "Load saves on the TV" button with hold-and-swipe on
