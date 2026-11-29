@@ -48,6 +48,19 @@ standing rules. Keep it short; add a rule here only when the owner asks for one.
 - **Read "DESIGN → FUNCTION CONCERNS" (under this box) before working on a screen it names.** When you fix one, tick it
   there with the date and the commit/deploy – don't delete it; when you decide not to, say why on the same line.
 
+**LOADING BARS on the PS4 tile – keep the working function (owner, 29 Nov 2026 6:27pm, after the flicker was fixed in tile 0.23:
+"keep as rule for the loading bars so that the flicker doesn't happen again").** Earlier, a new loading-bar design was built as
+brand-new bars that ignored the old ones – they flickered (rows came and went every second, "LOADING 0/5 ↔ 0/0"). From now on:
+- **A new look only restyles the existing function – never new bars.** The function lives in round2-tv-launcher `ps4/tile`
+  (`card_rows` in draw.h, the board code in main.cpp). Design sends the look (mockup / concerns list); function work draws it
+  on top of that code.
+- What the function guarantees (don't break any of these): the rows come from the helper's list (`tile-live.txt`, else the
+  engine's), and **an empty list never wipes rows already on the Loading/Ready screen**; each profile turns Ready **one by one**
+  as the helper finishes it; the loading row's bar fills from **the helper's own game count** for that profile (not a timer);
+  the bar under the reader is the whole load ("n of N profiles ready").
+- Before releasing a tile that touches the loading screen: run the simulator with 0, 3 and 5 rows and an empty list mid-load,
+  and check it on Kaeden (no flicker) before saying it's done.
+
 **For everyone:** plain words to the owner (he doesn't read code), Singapore time, and no booking/guest data (names,
 phones) in this file or in design files.
 
