@@ -506,6 +506,13 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - Helper 1.1.163 (rebuilt, ps4-test 905bb4c, sha d2d16dbe…): member load → the player's own pick; no pick / not installed → this
     PS4's default (`/_thmember`); 'none' → room colour. Still waits for Kaeden's restart.
   - Not yet: auto-install of every catalog theme on every PS4 (each install is a look job today); theme preview pictures on the phone.
+- **11:27pm owner restarted Kaeden → helper 1.1.163 installed 11:29 ("switched to 1.1.163"), `/_thmember.UP0000-RTWO00002_00-MEMBERKAEDEN0102`
+  → "on (installed)". All 5 theme packages still installed after the restart (MEMBERKAEDEN0000, …ST00, …HD00, …0102, SUNSETKAEDEN0102) –
+  so fake themes DO survive a restart on Kaeden (13.50). Profiles still carrying test themes (cleared by the owner's clean slate test):
+  Karen Bozz (2nd) v1.0.1, Player 3 (4th) HD test, Player 4 (5th) still.
+- **Screenshot probe 11:31pm (save.log): "module 0x0000603c, capture found, isDisabled found, isVsh found"** – libSceScreenShot loads in
+  the helper and sceScreenShotCapture exists. The look RESULT never reaches the engine (job stays "taken" until the next look replaces
+  it – the helper itself keeps working). Next: `/_shot.take.a` (unknown argument layout – try only when no test is running).
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
