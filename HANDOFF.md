@@ -79,6 +79,14 @@ Severity: 4 blocks guests · 3 major · 2 noticeable friction · 1 polish. Forma
 - [x] (Function 28 Nov 4:45am, 4b1c559 + engine 63ae737a: checked on a 360px and 400px phone – the slot sits exactly on the card's spot with Karen's rule; also the "Tap the card" line now keeps its space so the passport doesn't jump up under it. Her rule stays in member-v3.css for now.) (FIXED by design 28 Nov 4:05am: `#v5c .stage .slot{top:50%}` in member-v3.css – the later `.slot{top:26px}` in V5C_CSS cancelled the centring but kept margin-top:-116px. Please fold into V5C_CSS.) 3 · member page (worker/web/member-card.js, #v5c) · 28 Nov 3:59am (Karen, screenshot Kaeden staff crew): **SAVE SENT dashed card isn't aligned** – after Load it sits ~50px too high, over the "Hey, ROUND 2!" heading, with an empty gap under it above Room passport. It should sit exactly where the card was (centred in the card's spot, same size as the card). 
 - [x] (FIXED 28 Nov 4:45am, 4b1c559 + engine 63ae737a: member-v3.css limit raised 60,000 → 120,000) 3 · member page · 28 Nov 3:50am (Karen: "push it live"): the Welcome hand of 7 room memory cards is now live (merged wel-fan → main f1c9acb, checked on book.round2.sg/m?room=vale). **member-v3.css is 59,404 of the engine's 60,000 limit** – the next design change will tip it over and the page silently falls back. Please raise the limit (e.g. 90,000, like the HTML) or move the temporary #v5c card look out of the CSS budget.
 
+**MEMBER PAGE v6 – swipe the memory card to load (Karen, 29 Nov 2026 9:47pm: "implement all")** – full spec:
+`design/membership/member-page-v6-spec.md`; prototype `design/membership/member-page-v6.html`
+(live: https://claude.ai/artifact/Qf2YPxqMt9n2vhS1o7L4YX). Replaces the "Load saves on the TV" button with hold-and-swipe on
+the memory card; tick boxes per player (none ticked = can't load); 5 light boxes in player colours (room profile = room
+colour, others Arcade blue/yellow/green/purple) with a soft flicker; one-screen layout; centred pop-ups; confetti + "IN THE TV"
+panel + ✓ LOADED when all Ready; remembers last ticked players; expiry nudge; empty-crew note. Design only – function work
+builds it into worker/web/member-card.js + member-v3.* (see "Needs function work" at the end of the spec).
+
 **MEMBER JOURNEY v5 – memory card + payment + renew (Karen, 27 Nov 2026 11:20pm: "send to my bf to work on it and make it live")**
 Clickable prototype (phone = member page with every function on pretend data, TV above reacts; buttons beside it switch
 Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githack.com/donttelldadyet-prog/round2sg-home/2c6636fd7ebc19a1bff514ff58ef26d017f9dd2b/design/membership/member-journey-v5.html
