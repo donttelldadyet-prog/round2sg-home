@@ -475,6 +475,11 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   16x16 pixel icons + room-colour glow, bottom line in Press Start 2P ("> PLAYER 1 · READY" / "ROUND2 MEMBER · KAEDEN"), thumbnail
   with the |ROUND2| wordmark, ◇ rule and slanted room-colour "▶ MEMBER" bar. Generators updated (ps4/theme/, v2). Rule for guest
   screens (PS4 theme, tile, member page): use the launcher/website look, NOT the R2 UI (staff only).
+  **8:49pm owner: "too far apart, feels disconnected … lean into the TV launcher more since guests will see that layout and design as
+  well".** v3 previews sent 8:55pm, built from the launcher's own CSS: bg-glow + scanline shade, |ROUND2| wordmark, key line +
+  address, ★ THIS ROOM card, waves = the launcher's segmented bar in the room colour; icons = launcher-ink line icons, selected =
+  slanted room-colour bar (the launcher's selected row); thumbnail = a mini launcher. ps4/theme/ (v3). Open: PS4 confirm button in
+  Singapore (X or O) for the key line.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
