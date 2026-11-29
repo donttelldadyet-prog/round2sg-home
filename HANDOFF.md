@@ -407,6 +407,14 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   owner changing the theme BY HAND on the profile named Player 2 – the setting that moves is the theme.
   **7:27pm owner: he had checked Karen Bozz's profile by mistake – the 7:11pm test was never looked at.** 7:28pm: copy redone on the
   profile named Player 2 (16c45cc8): 6401-6403 → 0 / 183392 / 51, read back OK, undo values saved. Waiting for the owner to look.
+  7:29pm owner: still blue → 6401-6403 are NOT the theme (undo refused: the profile named Player 2 was signed in; its undo file stays).
+  **7:32pm the owner set the theme BY HAND on the profile named Player 2. Probe after: the only settings that had differed from main
+  and now match are dc02 (main 4, untouched 0) and dc03 (main -1, untouched 0) → the theme.** (config.dat on disk not yet rewritten –
+  the PS4 writes it later; the registry is what counts.)
+  **Helper 1.1.160 (test, 6dd2604)** `/_themecopy2.<from>.<to>` / `/_themeundo2.<to>` – just dc02 + dc03. 7:37pm copied main → the
+  profile named **Player 3** (4th in the list, 16c45cc9, untouched): 0/0 → 4/-1, read back OK. Waiting for the owner to look.
+  Still to tidy: the profile named Player 2 keeps my 6401-6403 copy (undo file /data/round2/theme/undo-16c45cc8.txt) – undo once
+  it is signed out.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
