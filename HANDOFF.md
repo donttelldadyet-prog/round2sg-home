@@ -438,6 +438,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   tools: each key must be checked on a PS4 before use. Sent the owner a PREVIEW picture (not on any PS4): "Round2 member" background
   for Kaeden in the R2 UI look (black, thin room-colour frame + glow, logo, ROUND2 MEMBER · KAEDEN), with the PS4's own icons/tiles
   sketched in. Plan: main profile (non-members) keeps the plain room colour; member profiles get the Custom picture theme.
+- **7:53pm owner: a theme package on Kai changes icons too → theme package is the way; 7:54pm: waves glowing in the room colour, and
+  different wave designs.** Deep search found: Imxnxl/PS4-Ultimate-Theme-Creator (Nov 2026; rules verified on a console: animated
+  background scene ≤48 frames/6 MiB, 9 function icons + 152 px glow versions, focus/text colours as exact #AARRGGBB, music + sounds;
+  pkg_ps4_theme + IRO_TAG=2 + CATEGORY=ac) – packaging needs Sony's patched Windows exe; maxton/LibOrbisPkg (open source) supports
+  pkg_ps4_theme → could build in CI. Built-in theme has only 8 colours (no green/teal – Kaeden = dark grey 4). Plan + steps:
+  project doc claude/ps4-themes.md. Next: Kai look-only (its theme's ID, survives restart?), then a test package on Kaeden.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
