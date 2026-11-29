@@ -513,6 +513,17 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 - **Screenshot probe 11:31pm (save.log): "module 0x0000603c, capture found, isDisabled found, isVsh found"** – libSceScreenShot loads in
   the helper and sceScreenShotCapture exists. The look RESULT never reaches the engine (job stays "taken" until the next look replaces
   it – the helper itself keeps working). Next: `/_shot.take.a` (unknown argument layout – try only when no test is running).
+- **30 Nov 12:19am owner: "i check all 3 it works" ✅ – Kaeden save.log confirms:** 00:13:21 Karen Bozz (16c45cc7, m7xbafbe3/p1) →
+  SUNSETKAEDEN0102 "their pick"; 00:13:43 Aliff Bozz (16c45cc8, p2) → MEMBERKAEDEN0102 "their pick"; clean slate 00:17:58 put 16c45cc7,
+  cc8, cc9, cca back to the room colour (rc 0) – "reset staff: OK". System check step "Member PS4 themes" added (light) + systems.json
+  (themes = test, member page v6 = live) – round2-tv-launcher main e5e19fc/fb0b40e/9305bcc, BUT the Pages deploy fails since 29 Nov
+  16:20 UTC ("No artifacts named github-pages … re-run later" at deploy-pages; also with upload-pages-artifact v4) – GitHub side; staff.round2.sg
+  still serves the 27 Nov build. Re-run later (any push touching manager/).
+- **Screenshot 12:26am:** `/_shot.take.a` (sceScreenShotCapture(buf, buf, buf)) → **0x80be0001**, no picture, helper fine. `/_shot.take.b`
+  (first argument 0) **crashed the helper** (breadcrumb stops at "take b: calling"; it restarted itself, up 1795969653). **Don't try c/d
+  blind** – each crash uses one of the 5 helper switches per boot. Next: find sceScreenShotCapture's real arguments (disassemble the
+  module, or call it from the system-menu add-on), or press SHARE through the menu add-on. Engine: staff `ps4shot` now reachable
+  (was "Unknown action"; engine 1cb3eb9a, 27 bindings / 3 timers).
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
