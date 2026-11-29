@@ -475,6 +475,23 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   Today neither touches dc01. To build (helper 1.1.163, Kaeden switch): clean slate → every non-main profile dc01 "" + dc02/dc03 =
   main's; member load → dc01 = the room's member theme on each profile it loads into. Open: does a write to a SIGNED-IN profile take
   effect (member loads run with profiles signed in) – test first.
+- **10:53pm owner: Player 3 (HD test) "sharper considerably" → HD layout = v1.0.2; "round 2 logo is wrong, use our logo, make this a
+  rule"** (rule now in READ FIRST). **v1.0.2 `UP0000-RTWO00002_00-MEMBERKAEDEN0102`** (11,665,408 B, sha 1257cb85…): HD layout + the
+  REAL logo (wixstatic a46627_0c92a12b…~mv2.webp, 298x76 white, copied to release ps4-theme-src by the fetch workflow) in the frame
+  and the theme picture (`overlay-F.html` / `thumb.html` now use `round2-logo.png`; design's previews/theme-thumbnail.png still has the
+  typed wordmark – builder `--thumb` overrides it). From v1.0.2 **one content ID per version** (`--label MEMBERKAEDEN0102`): a new
+  version installs beside the old one and the member switch points at it (no uninstall needed). Downloaded + installed on Kaeden 11:30pm
+  (task 389). NOT set on a profile yet (Karen Bozz / Player 3 / Player 4 signed in).
+- **Helper 1.1.163 (ps4-test 39d581f, sha 471cb873…) – clean slate + Load saves themes (owner 10:50pm):**
+  - `/_thmember.<content id>` / `/_thmember.off` = this PS4's member theme (file /data/round2/theme/member-cid.txt; Kaeden only).
+  - Member load (`/_memload`), member prep and a new member's first link put that theme on every NON-main profile they use (only if
+    installed); logged "member theme: <user> -> <id> (…, read back ok, signed in N)".
+  - Clean slate (session reset, `reset_profiles`) and released profiles (`release_names`) → back to the main profile's look (dc01
+    empty, dc02-dc07 copied from the main profile); logged "theme: <user> back to the room colour". `/_thplain.<user>` does it by hand.
+  - `/_shot.probe` also writes its answers to save.log.
+  - **Refused by Kaeden 11:28pm: "waits for the next PS4 restart (5 switches)"** – owner offered to restart + re-jailbreak. After that:
+    update → `/_thmember.UP0000-RTWO00002_00-MEMBERKAEDEN0102` → v1.0.2 on Karen Bozz (2nd), `/_thundo` Player 3 (4th) + Player 4 (5th)
+    → test a member load + a clean slate. Open: does a theme written to a SIGNED-IN profile show (loads happen signed in)?
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
