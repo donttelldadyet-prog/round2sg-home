@@ -603,3 +603,5 @@ button.bd{font:inherit;font-family:'Chakra Petch',sans-serif;cursor:pointer;back
 .pl:has(.bd.bump[data-st="ready"]){animation:glowrow 1.4s ease-out}
 @keyframes avtv{0%{transform:none;opacity:1}22%{transform:translateY(-14px) scale(1.18);box-shadow:0 0 0 3px var(--ac),0 0 26px var(--ac)}62%{transform:translateY(-110vh) scale(.5);opacity:0;box-shadow:0 0 0 3px var(--ac),0 40px 30px -10px var(--ac)}63%{transform:scale(.4);opacity:0;box-shadow:none}100%{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.pl:has(.bd.bump[data-st="ready"]) .av{animation:none}}
+/* 29 Nov: the crew page's own card is a memory card too (shown if the memory-card script hasn't loaded) */
+.cd.mc.cdi{width:150px}.cd.mc .stamp{display:none!important}.cd.mc .esweep{display:none!important}
