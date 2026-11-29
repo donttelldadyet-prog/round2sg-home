@@ -53,6 +53,12 @@ standing rules. Keep it short; add a rule here only when the owner asks for one.
 - **Read "DESIGN → FUNCTION CONCERNS" (under this box) before working on a screen it names.** When you fix one, tick it
   there with the date and the commit/deploy – don't delete it; when you decide not to, say why on the same line.
 
+**ROUND2 LOGO – always the real logo, never typed (owner, 29 Nov 2026 10:53pm: "round 2 logo is wrong, use our logo, make this a
+rule"; same as his 20 Nov preference).** Every Round2 design – PS4 themes, the tile, TV launcher, member page, control centre,
+mockups – uses the **real Round2 logo file** (white, the [||]-style mark the site/launcher use), **unchanged**: no retyped "ROUND2"
+in a font, no recolouring, no restyling, no added effects. If a format can't show the file (e.g. baked into a picture), place the
+logo image itself into that picture. Mistake that triggered this: the PS4 member theme v1.0.1 drew "|ROUND2|" in Chakra Petch.
+
 **LOADING BARS on the PS4 tile – keep the working function (owner, 29 Nov 2026 6:27pm, after the flicker was fixed in tile 0.23:
 "keep as rule for the loading bars so that the flicker doesn't happen again").** Earlier, a new loading-bar design was built as
 brand-new bars that ignored the old ones – they flickered (rows came and went every second, "LOADING 0/5 ↔ 0/0"). From now on:
@@ -79,7 +85,13 @@ Severity: 4 blocks guests · 3 major · 2 noticeable friction · 1 polish. Forma
 - [x] (Function 28 Nov 4:45am, 4b1c559 + engine 63ae737a: checked on a 360px and 400px phone – the slot sits exactly on the card's spot with Karen's rule; also the "Tap the card" line now keeps its space so the passport doesn't jump up under it. Her rule stays in member-v3.css for now.) (FIXED by design 28 Nov 4:05am: `#v5c .stage .slot{top:50%}` in member-v3.css – the later `.slot{top:26px}` in V5C_CSS cancelled the centring but kept margin-top:-116px. Please fold into V5C_CSS.) 3 · member page (worker/web/member-card.js, #v5c) · 28 Nov 3:59am (Karen, screenshot Kaeden staff crew): **SAVE SENT dashed card isn't aligned** – after Load it sits ~50px too high, over the "Hey, ROUND 2!" heading, with an empty gap under it above Room passport. It should sit exactly where the card was (centred in the card's spot, same size as the card). 
 - [x] (FIXED 28 Nov 4:45am, 4b1c559 + engine 63ae737a: member-v3.css limit raised 60,000 → 120,000) 3 · member page · 28 Nov 3:50am (Karen: "push it live"): the Welcome hand of 7 room memory cards is now live (merged wel-fan → main f1c9acb, checked on book.round2.sg/m?room=vale). **member-v3.css is 59,404 of the engine's 60,000 limit** – the next design change will tip it over and the page silently falls back. Please raise the limit (e.g. 90,000, like the HTML) or move the temporary #v5c card look out of the CSS budget.
 
-**→ 29 Nov 10:11pm Karen: "push it to live".** Design made live what CSS alone can do (crew-settings pop-ups now centred,
+- [x] (BUILT + LIVE 29 Nov 11:20pm, round2sg-home 7a7ad7d, engine d8ae4db5 – member-card.js rewritten for v6, MEM3_MC_SHA 8060f6eb; tested in a
+  phone-size browser with a fake engine: ticks, pencil → Edit player, none ticked → grey card + "Tick at least one player first", hold →
+  full-screen card → swipe → confetti + IN THE TV + SAVE SENT → Loading → Ready → ✓ LOADED, remembered ticks after reload, empty crew
+  note, log-out confirm. Live page checked (book.round2.sg/m frames the engine page with v6). Light check before/after 20/3/0.
+  LEFT OUT (pricing on hold): Renew / HitPay, expiry nudge, LOCKED card. Ticks are remembered per phone (localStorage), not per crew
+  on the server yet. Built on top of the live markup at run time (design/member-v3.html untouched) – design can move the look into
+  member-v3.* later, scoped .v6/v6* names.) **→ 29 Nov 10:11pm Karen: "push it to live".** Design made live what CSS alone can do (crew-settings pop-ups now centred,
 member-v3.css). **Everything else in v6 needs the page script (worker/web/member-card.js + MEM3 markup) – please build it from the
 spec and push live:** swipe-to-load replacing the Load button, tick boxes, player colours + 5 light boxes with flicker, eye moods,
 one-screen layout, confetti / IN THE TV / ✓ LOADED, remembered ticks, expiry nudge + single Renew now, empty-crew note,
