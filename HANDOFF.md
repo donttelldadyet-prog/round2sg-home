@@ -85,6 +85,13 @@ spec and push live:** swipe-to-load replacing the Load button, tick boxes, playe
 one-screen layout, confetti / IN THE TV / ✓ LOADED, remembered ticks, expiry nudge + single Renew now, empty-crew note,
 room profile pictures/colours (Scarlett #F2C21B, Max #E0402F), WhatsApp + log-out confirm.
 
+**SIGN-UP PAGE v2 – "why join" sales page (Karen, 29 Nov 2026 10:53pm)** – `design/membership/signup-v2.html`
+(live prototype https://claude.ai/artifact/4Ns6XKfGXjGpCZsPSeKUvt). Naming: the current sign-up (Welcome → Why join → phone → crew) is
+**version 1**; this is **version 2**, a scroll story before "Create my save": hyperspace warp in room colours → memory card revealed
+from a thin slit → 3D card flipping through 4 features → 3D cylinder of the 7 rooms → particles GUEST → MEMBER → tap-to-knock cards
++ perks grid → CTA. Perks marked SOON and "Membership price: COMING SOON" are placeholders – features/pricing not final. Design
+preview only; not wired into the live page yet.
+
 **MEMBER PAGE v6 – swipe the memory card to load (Karen, 29 Nov 2026 9:47pm: "implement all")** – full spec:
 `design/membership/member-page-v6-spec.md`; prototype `design/membership/member-page-v6.html`
 (live: https://claude.ai/artifact/Qf2YPxqMt9n2vhS1o7L4YX). Replaces the "Load saves on the TV" button with hold-and-swipe on
