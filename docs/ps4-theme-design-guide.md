@@ -74,5 +74,7 @@ launcher (round2-tv-launcher `web/index.html`) and the homepage (`index.html`):
 - Claude's v2 test design (Kaeden) is in round2-tv-launcher `ps4/theme/` – a starting point, replace any part.
 
 ## Hand-over
-Put each room's files in `design/ps4-theme/<room>/` (same names as above, frames as PNG) and note it in HANDOFF "DESIGN → FUNCTION
-CONCERNS"; the function side builds, installs on Kaeden first, and sends a photo before any other room.
+Work in `design/ps4-theme/` (created 29 Nov): `theme.json` = the frame words, the confirm button per room, colours and loop option;
+`icons/` = the 9 top-row icons + glow versions (replace any, keep names and sizes); `previews/` = design F as it looks now. Each room's
+background video comes from the TV theme manager (the room's default wallpaper), not from design/. Push to `main`, then note it in
+HANDOFF "DESIGN → FUNCTION CONCERNS"; the function side builds, installs on Kaeden first, and sends a photo before any other room.
