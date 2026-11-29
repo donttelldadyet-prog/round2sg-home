@@ -425,6 +425,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   PKG install. Catch: fake-signed themes don't survive a reboot – people re-apply them each boot; our helper starts after the
   jailbreak each boot, so it could re-apply (dc02/dc03 or whatever an installed theme uses – find out with the same by-hand
   before/after once one is installed).
+- **7:45pm (owner: "are you sure, deep search github"):** GitHub key maps (ps5-payload-dev/regdump regmgr.h, unemu-org/openprospero
+  regmgr.toml – same numbering as the PS4) NAME the per-profile THEME block: dc01 entitlement_id (installed theme, text 37) ·
+  **dc02 wave_color** (Kaeden 4) · dc03 is_home_shared · dc04 text_shadow · dc05-07 bgimg_wavecolor/dimmer/zoom (Custom picture).
+  6401-6403 = TOPMENU flags (why the first try did nothing); 8081 IME, bc03 file browser filter, c501 share, d101 voice tutorial.
+  Next build: copy the whole dc01-dc07 block. Custom Round2 look: try the built-in "Custom" picture theme first (no package, no
+  licence issue after a restart); theme package second. Details: project doc claude/ps4-themes.md.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
