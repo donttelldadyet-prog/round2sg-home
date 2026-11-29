@@ -455,6 +455,13 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   No /user/themes folder. A content ID is 36 characters – exactly fits THEME_entitlement_id dc01 (37 = 36 + end) → a member profile
   is most likely pointed at a theme by writing its content ID into dc01. To confirm: read Kai main's dc01 (needs helper 1.1.158+ on
   Kai – owner's OK) or test with our own package on Kaeden. Design guide for Karen: docs/ps4-theme-design-guide.md (+ project doc).
+- **8:10pm Kai on helper 1.1.161 (owner 8:05pm: "update to newest helper, but as usual don't activate anything, keep settings as
+  before")** – built from the RELEASE 1.1.114 source (round2-tv-launcher branch ps4-helper-kai 3031099, non-shell: no menu add-on,
+  no tile, nothing new switched on) + two read-only looks `/_theme.<a>.<b>` and `/_themeread`. Sent once on the test channel, then
+  ps4-test put back to 1.1.160 (fcee875). Next Kaeden test build = 1.1.162. Owner: Kai's theme stays after a restart.
+  **`/_themeread` on Kai CONFIRMS dc01 = the installed theme's content ID:** 3 profiles UP8812-CUSA05210_00-0000000000000093, 1 profile
+  …094, 1 profile empty (default); dc02 0, dc03 -1 with a theme, dc06/dc07 1. So a member profile gets a theme package by writing its
+  content ID into dc01 (+ dc03 -1).
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
