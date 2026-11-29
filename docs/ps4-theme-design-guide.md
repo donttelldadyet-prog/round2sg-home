@@ -11,7 +11,7 @@ from the comments in Sony's own theme template (ZimnyySTD/Dynamic-Theme-Template
 makes the theme fail to apply** – keep to them exactly.
 
 ## What we want (owner)
-- Members look different from non-members: Round2 / R2 UI look, **glowing in the room's colour**.
+- Members look different from non-members: the Round2 TV launcher / website look (not the staff R2 UI), **glowing in the room's colour**.
 - **The waves glow in the room colour**, and each room can have **its own wave design**.
 - One theme per room (7): Vale #E8436A · Kaeden #4DB848 · Scarlett #F2C21B · Bella #7A5BE0 · Kai #24B49A · Atlas #E9E7EF ·
   Max #E0402F (same colours as `design/rooms.json`).
@@ -51,7 +51,7 @@ Top-row icon names (only these 9): `community`, `event`, `friend`, `message`, `n
 | `format-version` | `4.0` | **must** |
 | `themecolor` | one of Sony's 8: 0 blue · 1 pink · 2 red · 3 navy · 4 dark grey · 5 gold · 6 light steel blue · 7 purple (pick the closest; the exact room colour goes in the colours below) | **must** |
 | `focuscolor` | **the highlight around the selected tile → the room colour** (e.g. Kaeden `#FF4DB848`) | optional |
-| `fontcolor` | text colour (R2 UI: white `#FFF5F5F5`) | optional |
+| `fontcolor` | text colour (launcher ink `#FFF4F1FB`) | optional |
 | `fontshadowcolor` | text shadow | optional |
 | `homescreen-dimmer`, `functionscreen-dimmer`, `titlename-dimmer` | darken parts of the background behind text | optional |
 | `homebgm-enable` | `True` **only if** `sound/bgm_home.at9` is included (True without it plays Sony's music) | optional |
