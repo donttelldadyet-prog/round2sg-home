@@ -614,3 +614,8 @@ button.bd{font:inherit;font-family:'Chakra Petch',sans-serif;cursor:pointer;back
 .more .inv>.it .bx,.more .inv>.it small{display:none!important}
 .more .inv>.it b{font-size:13px;font-weight:600;white-space:nowrap}
 .more .inv>.it[open]>summary{border-color:var(--ac)}
+/* 30 Nov Karen: pencil sits right after the player's name (theme line goes underneath) */
+#pls .pl b:has(.v6pen){display:grid!important;grid-template-columns:auto 30px 1fr;align-items:center;column-gap:0;min-width:0}
+#pls .pl b:has(.v6pen)>span{display:contents!important}
+#pls .pl b .v6tn{grid-column:1/-1;grid-row:2}
+#pls .pl b .v6pen{grid-column:2;grid-row:1;margin:-8px 0 -8px -4px}
