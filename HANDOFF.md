@@ -405,6 +405,48 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 
 **LIVE since 30 Oct 2026, on `main`.** Work on `main` from now on (the `own-booking` branch is merged and retired). The website's Book screen loads `slots/?embed=1` inside itself; payment opens in a new tab.
 
+## ⭐ 29 Nov 2026, 9:51pm–10:40pm – MEMBER THEME v1.0.1 INSTALLED + SET ON KAEDEN (owner: "launch v1.0.1 … kaeden only … install and set it for us", out eating)
+- **Package built here** (round2-tv-launcher `ps4/theme/build_theme.py`, ps4-helper 8143b55): design F = Kaeden's TV background
+  (Round2 Lounge, copied from wixstatic to release `ps4-theme-src` by workflow on branch ps4-theme-fetch – this machine can't reach
+  wixstatic) behind the launcher frame (words from `design/ps4-theme/theme.json`: "* THIS ROOM", "ROUND2 MEMBER . P1 READY",
+  "[O] SELECT [<>] MOVE [PS] HOME", "20 HAJI LANE . SINGAPORE" – plain letters, so the ★ · ◀▶ of the approved preview became * . <>).
+  24 frames 960x540 DXT1 = 6,223,872 B (limit 6 MiB / 48 frames), 8 fps 3 s loop, seam cross-faded; theme.xml themecolor 4, focus
+  #FF4DB848, text #FFF4F1FB; icons + thumbnail from design/ps4-theme. Packed with LibOrbisPkg PkgTool (patch `ps4/theme/
+  liborbispkg-theme.patch`: pkg_ps4_theme allowed, iro_tag SS_THEME 2, entitlement key) – .NET 3.1 runs here with the OpenSSL-3
+  shim `ps4/theme/openssl3-shim-for-dotnet31.c`. pkg_validate all OK; header content type AC, iro_tag 2; param.sfo CATEGORY ac,
+  IRO_TAG 2, TITLE_ID RTWO00002, CONTENT_VER 01.01.
+  - **v1.0.1 animated: `UP0000-RTWO00002_00-MEMBERKAEDEN0000`** (11,665,408 B, sha 0a0fd3c9…).
+  - **Still test twin: `UP0000-RTWO00002_00-MEMBERKAEDENST00`** (9,240,576 B, sha 57abd81e…) – same look as a still picture, so one
+    look separates "package/install/setting work" from "the moving scene works".
+  - Published on branch **ps4-theme** (round2_theme_kaeden[_static].pkg + .json) – NOT ps4-shell (never replace that branch).
+- **Engine d845857d DEPLOYED** (round2sg-home 13a6d35; live hash 63ae737a checked before, result hash checked; 27 bindings / 3 timers
+  before and after): `GET /ps4/theme?name=round2_theme_<room>[_static]` (PS4 key, size + SHA checked) and staff `ps4shot` (reads +
+  deletes the ONE screenshot a PS4 uploaded to saves/shot/<console>.jpg). Light check before 20/3/0, after 20/3/0 (same 3 known).
+- **Helper 1.1.162 (test channel, Kaeden only, ps4-test 3d17a83, sha 488ca481…)** = 1.1.160 + look jobs: `/_thdl.<name>`,
+  `/_thinst.<name>` (way 1 tile-style → way 2 typed PS4AC → way 3 debug), `/_thprog.<task>`, `/_thset.<user>.<content id>`
+  (refuses main profile / signed in / game open / theme not in /user/addcont/I00000002; undo file undo3-<user>.txt keeps the first
+  dc01-dc07), `/_thundo.<user>`, `/_themeread`, `/_shot.probe`, `/_shot.take.<a-d>`. Nothing runs by itself. Kaeden took it without a
+  restart (22:26). Other rooms untouched: 1.1.114; Kai 1.1.161.
+- **Results on Kaeden (10:26–10:36pm):**
+  - Downloads: animated 11,665,408 B in 9 s, still 9,240,576 B in 7 s, SHA match.
+  - **Installed** (way 1, tasks 386/387): `/user/addcont/I00000002/UP0000-RTWO00002_00-MEMBERKAEDEN0000/ac.pkg` 11,665,408 B and
+    `…MEMBERKAEDENST00/ac.pkg` 9,240,576 B – both present.
+  - **Set (read back):** profile named **Karen Bozz (2nd in the list, 16c45cc7)** → animated v1.0.1; profile named **Player 4 (5th,
+    16c45cca)** → still twin. dc01 = content ID, dc02 4→0, dc03 -1, dc06/dc07 1 (Kai's themed block). Main KAEDEN (1st) untouched.
+  - **NOT YET SEEN ON SCREEN.** Undo: `/_thundo.16c45cc7`, `/_thundo.16c45cca` (profile must be signed out).
+  - Loose ends closed: 3rd profile (Player 2) 6401-6403 put back (`/_themeundo.16c45cc8`, rc 0); 2nd profile now has the room
+    colour too (`/_themecopy2.16c45cc6.16c45cc7`, 0/0 → 4/-1) – then v1.0.1 on top.
+- **Screenshot (owner 10:08pm "would a screenshot function help … make sure they don't pile up"; 10:09pm "push it anyway, i'll restart
+  kaeden"):** `/_shot.probe` (load libSceScreenShot.sprx, look up 10 calls, ask IsDisabled/IsVshScreenCaptureDisabled) was TAKEN at
+  10:32pm and never finished – the helper's job runner is stuck in it (still checks in; the next look `/_tail.shot/steps.txt` waits).
+  Breadcrumbs in /data/round2/shot/steps.txt say which step hung – read after the owner's restart. Design: one file per PS4, sent to the
+  engine and deleted on the PS4, never left in the Capture Gallery. Next: if loading the library itself hangs, try the menu add-on
+  (inside the system menu) instead.
+- Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
+  /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
+- **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
+  auto-install + auto-update (engine says the version per room), other rooms' backgrounds, System check steps, systems.json.
+
 ## ⭐ 29 Nov 2026, 7:12pm – member profiles get the room's theme: Kaeden probe + first write test (owner 6:58pm "start with kaeden first")
 - Owner 6:46pm: members get their own PS4 theme, or at least copy the main profile's theme (each room has its colour). Also asked
   about locking guest settings – answered (no Sony lock for the Settings menu; plan: helper auto-repair of key settings first,
