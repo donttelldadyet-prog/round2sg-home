@@ -444,6 +444,18 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   the probe answers too, or check ps4Done's handling of that list). No capture tried yet (`/_shot.take` not sent). Design: one file per PS4, sent to the
   engine and deleted on the PS4, never left in the Capture Gallery. Next: if loading the library itself hangs, try the menu add-on
   (inside the system menu) instead.
+- **10:45pm owner: both themed profiles SHOW the theme ✅** ("confirmed loading for the two profiles") – but the video looks low-res on the
+  4K TV and the baked-in KAEDEN card / [O] SELECT line are soft. The 6 MiB scene limit caps it: 24 frames at 960x540 (now); 1280x720
+  would allow ~12 frames, 1920x1080 only 6. **HD test 1.0.2 (`UP0000-RTWO00002_00-MEMBERKAEDENHD00`, 11,665,408 B, sha 1385c483…):**
+  the frame (wordmark, room card, key line, address) is its OWN sharp 1920x1080 layer (ov.dds, DXT5 2,073,728 B, a second actor at z
+  9.05 in front of the video, same plane); glow + scanlines stay baked into 16 video frames at 960x540 (2 s loop); 6,222,976 B total.
+  Built with `build_theme.py --hd` + `overlay-F-split.py`. Installed (task 388) and set on the profile named **Player 3 (4th,
+  16c45cc9)** 10:49pm (read back OK). Unknown until seen: does the scene draw a texture's own alpha (if not, the screen goes dark
+  except the text → undo `/_thundo.16c45cc9`). Compare: Karen Bozz (2nd) = v1.0.1, Player 3 (4th) = HD test, Player 4 (5th) = still.
+- **10:50pm owner: clean slate must reset themes to the main profile, member load must set the themed profile – NOT BUILT YET.**
+  Today neither touches dc01. To build (helper 1.1.163, Kaeden switch): clean slate → every non-main profile dc01 "" + dc02/dc03 =
+  main's; member load → dc01 = the room's member theme on each profile it loads into. Open: does a write to a SIGNED-IN profile take
+  effect (member loads run with profiles signed in) – test first.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
