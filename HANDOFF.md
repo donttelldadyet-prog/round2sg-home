@@ -431,6 +431,13 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   6401-6403 = TOPMENU flags (why the first try did nothing); 8081 IME, bc03 file browser filter, c501 share, d101 voice tutorial.
   Next build: copy the whole dc01-dc07 block. Custom Round2 look: try the built-in "Custom" picture theme first (no package, no
   licence issue after a restart); theme package second. Details: project doc claude/ps4-themes.md.
+- **7:50pm owner: members should look different from non-members on the PS4 – "our R2 UI … glowing in the room's colour".** Scanned
+  the per-profile key list: useful = THEME block (look), DEVICE_lightbar_bright a007, PARENTAL per profile 5c01-5c40 (browser, game
+  age, content control, white list – part of the settings-lock question), TOPMENU_limit_item 6401 (maybe limits the top row – test),
+  notification_settings 1300-1600, SHARE_button_assign c502, app_sort_order 0d00, account_remarks 4000. The list comes from PS5
+  tools: each key must be checked on a PS4 before use. Sent the owner a PREVIEW picture (not on any PS4): "Round2 member" background
+  for Kaeden in the R2 UI look (black, thin room-colour frame + glow, logo, ROUND2 MEMBER · KAEDEN), with the PS4's own icons/tiles
+  sketched in. Plan: main profile (non-members) keeps the plain room colour; member profiles get the Custom picture theme.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
