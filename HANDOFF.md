@@ -483,6 +483,23 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   **9:11pm owner: the waves throw it off → 6 different feels.** Confirm button: **Atlas + Kai = X, all other rooms = O** (key line per
   room). Sent 9:14pm (sheet + moving GIF): A still/breathing glow · B light sweep · C horizon rule + travelling ◇ · D CRT roll · E boot
   bar filling · F the room's own TV video behind the launcher shade. Same launcher frame on all. Waiting for the owner's pick.
+  **9:26pm owner picked F ("ties everything together") – "prepare functionality".** Also asked for (notes, not built yet):
+  - **members-only background picker (future):** each background = its own theme package (content ID scheme e.g. R2THEM-…-<ROOM><BG>),
+    the member's choice stored with the member in the engine, the member load writes that content ID into dc01.
+  - **"notif theme designs"** – unclear: the PS4's own pop-ups or our TV notifications? (a PS4 theme package has no notification
+    assets) – asked the owner.
+  - **Non-member pop-ups – Kaeden only for now:** before a game starts and after it's closed (owner 9:29pm "after they close a game"),
+    a PS4 pop-up about member benefits (saving their game saves). Plan: off-by-default per-PS4 switch (like tile-on), only on Kaeden;
+    non-member = no member load active; skip PS Vue / homebrew / the tile; rate-limited; words = a design value with a default.
+  9:29pm honest F preview sent: the PS4 plays 24 frames at 960x540 (3 s loop, 8/s) or 48 at 640x360 (6 s, softer), after DXT1
+  compression and a 2x stretch – text readable at 960x540, soft at 640x360; loop seam cross-faded. Kaeden's TV uses "Round2 Lounge"
+  (themes.json roomDefaults wall=lounge, video on wixstatic – the CI build can fetch it; the preview used Bella's "Library").
+  **Build order (advisor):** 1) builder spike – LibOrbisPkg (open source; has pkg_ps4_theme; its PkgBuilder writes iro_tag None →
+  needs SS_THEME=2) builds a minimal static theme in CI → install on Kaeden by the remote PKG path → owner applies it by hand on a spare
+  profile; stop if it fails. 2) one helper 1.1.162 batch: dc01 set/clear with undo + clear dc01 on all non-main profiles at start
+  (recovery without the menu) + signed-in write test + theme check + the Kaeden pop-up switch (Kaeden has 3 of 5 switches since boot).
+  3) animated scene, load/clean-slate wiring, auto-install/update. System check steps + systems.json for each.
+  Loose ends: 2nd profile theme + 3rd profile 6401-6403 undo still pending (signed in); tile 0.24 never confirmed on the TV by the owner.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
