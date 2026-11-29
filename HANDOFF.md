@@ -500,6 +500,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   (recovery without the menu) + signed-in write test + theme check + the Kaeden pop-up switch (Kaeden has 3 of 5 switches since boot).
   3) animated scene, load/clean-slate wiring, auto-install/update. System check steps + systems.json for each.
   Loose ends: 2nd profile theme + 3rd profile 6401-6403 undo still pending (signed in); tile 0.24 never confirmed on the TV by the owner.
+  **9:31pm owner: "this is Bella's background right? can we adapt it to pull backgrounds from the theme manager … copy over to the ps4
+  bg for each individual room" → YES, planned:** the source of truth is the TV theme manager's file round2-tv-launcher
+  `themes/themes.json` (`roomDefaults.<room>.wall` = the theme id; the video = `themes/<source>.mp4`, or COMMON `lounge` on wixstatic).
+  A CI build triggered by a change to themes.json makes each room's PS4 theme from that room's current TV background → the helper's
+  auto-update puts it on the room's PS4. Today only kaeden (lounge), scarlett (black-hole), maximillion (mclaren) have a wall in
+  roomDefaults; vale/kai/bella/atlas pick theirs on the TV itself → use what each TV reports, or set one in the theme manager.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
