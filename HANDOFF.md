@@ -25,6 +25,9 @@ standing rules. Keep it short; add a rule here only when the owner asks for one.
    and its screens + words are `design/member-v3.html` – both yours, both go live from `main` by themselves. Keep every
    `id="…"` and add no scripts (rules in `design/README.md`); a file that breaks a rule is ignored and the built-in page shows.
    PS4 tile: words + timings in `design/tile.json` (live by themselves); its layout is code – send a mockup via the concerns list.
+   **PS4 member theme (owner 29 Nov 7:58pm: "her claude can adhere to it"):** follow `docs/ps4-theme-design-guide.md` exactly
+   (file names, sizes, the 48-frame / 6 MiB limit for animated waves, theme.xml rules) – breaking a "must" crashes the PS4 menu.
+   Files go in `design/ps4-theme/<room>/`; the function side builds and installs them.
 2. **Never edit** `worker/` (the live booking engine – bookings, payments, PS4s), `slots/`, `email/`, `menu/`, `move/`,
    `CLAUDE.md`, or the long dated notes below.
    The homepage `index.html` is the design team's (rule 1): look, wording, layout, sections, pictures – just keep the booking

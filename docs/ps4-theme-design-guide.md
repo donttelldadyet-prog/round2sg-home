@@ -1,0 +1,73 @@
+# PS4 theme – design guide (for the design team and her Claude)
+
+Owner, 29 Nov 2026 7:58pm: "copy the guide you found onto the project so that gf can see it too and her claude can adhere to it".
+This is the brief for designing the **Round2 member PS4 theme**: what members see on the PS4's own home screen while they're
+signed in (non-members keep the plain room colour). The function side builds the package, installs it and switches it on/off –
+design only makes the files below. Same text as the project doc `claude/ps4-theme-design-guide.md`; the technical side is in the
+project doc `claude/ps4-themes.md`.
+
+Rules below come from a theme maker whose author tested each one on a real PS4 (Imxnxl/PS4-Ultimate-Theme-Creator, Nov 2026) and
+from the comments in Sony's own theme template (ZimnyySTD/Dynamic-Theme-Template). **Breaking a "must" crashes the PS4 menu or
+makes the theme fail to apply** – keep to them exactly.
+
+## What we want (owner)
+- Members look different from non-members: Round2 / R2 UI look, **glowing in the room's colour**.
+- **The waves glow in the room colour**, and each room can have **its own wave design**.
+- One theme per room (7): Vale #E8436A · Kaeden #4DB848 · Scarlett #F2C21B · Bella #7A5BE0 · Kai #24B49A · Atlas #E9E7EF ·
+  Max #E0402F (same colours as `design/rooms.json`).
+
+## The files (one set per room)
+Names and sizes are fixed – the PS4 looks for these exact names.
+
+| File | Size | What it is | Needed? |
+|---|---|---|---|
+| `texture/background/homescreen.png` | 1920×1080 | home-screen background (still version) | **must** have one background (this, or the animated scene) |
+| `texture/background/functionscreen.png` | 1920×1080 | background of the top-row screens | optional (copies the home one) |
+| `scene/background.raf/NN.dds` + `index.xml` + `plane.mdx` | see below | **animated background – the waves** | optional, replaces both pictures |
+| `texture/preview.png` | 740×416 | thumbnail in Settings › Themes | optional |
+| `texture/function_icon/<name>.png` | 128×128 | top-row icon | optional (missing = PS4's own) |
+| `texture/function_icon/<name>_glow.png` | 152×152 | **the same icon when selected – glow version** | optional |
+| `texture/content_icon/<name>.png` | 512×512 | content icons | optional |
+| `sound/bgm_home.at9` | – | menu music | optional |
+| `sound/se_decide.vag`, `se_cursor.vag`, `se_cancel.vag` | – | button sounds | optional |
+| `theme.xml` | – | colours + settings (below) | **must** |
+
+Top-row icon names (only these 9): `community`, `event`, `friend`, `message`, `notification`, `party`, `power`, `setting`,
+`trophy`. Each can have a `_glow` version.
+
+## The animated waves (scene)
+- A loop of still frames (DDS pictures), played one after another.
+- **At most 48 frames AND at most 6 MiB of frames in total** – otherwise it installs but fails with "data corrupted".
+  In practice: 48 frames at 640×360, 24 at 960×540, or 13 at 1280×720 (the PS4 stretches it to full screen).
+- Frame time is in **seconds** (2 = two seconds per frame, 0.04 = 25 per second).
+- With a scene, the two still backgrounds are not shown – the scene is shown on both screens.
+- Design tip: waves that loop seamlessly (last frame flows into the first); keep the busy part out of the middle band where the
+  game tiles sit (roughly y 300–720 of 1080) and the top row (top ~220 px).
+- Deliver frames as PNG (numbered 00.png …); the function side converts them to DDS.
+
+## theme.xml – colours (exact hex, #AARRGGBB = alpha + colour)
+| Setting | Use for us | Must? |
+|---|---|---|
+| `format-version` | `4.0` | **must** |
+| `themecolor` | one of Sony's 8: 0 blue · 1 pink · 2 red · 3 navy · 4 dark grey · 5 gold · 6 light steel blue · 7 purple (pick the closest; the exact room colour goes in the colours below) | **must** |
+| `focuscolor` | **the highlight around the selected tile → the room colour** (e.g. Kaeden `#FF4DB848`) | optional |
+| `fontcolor` | text colour (R2 UI: white `#FFF5F5F5`) | optional |
+| `fontshadowcolor` | text shadow | optional |
+| `homescreen-dimmer`, `functionscreen-dimmer`, `titlename-dimmer` | darken parts of the background behind text | optional |
+| `homebgm-enable` | `True` **only if** `sound/bgm_home.at9` is included (True without it plays Sony's music) | optional |
+| `label` | name for logs only, letters/numbers/`-`/`_`, up to 64 | optional |
+
+## Sounds
+- Music: the function side converts any audio; keep it calm and loopable, and quiet – a normal song is far louder than a theme's
+  music and drowns out games' start sounds (the tool levels it).
+- Button sounds: short (well under a second).
+
+## R2 UI fit (round2-ui.md)
+- Monochrome base (black, white thin lines), colour = the room colour only; glow is allowed here (owner asked for it).
+- Icons drawn like the logo: thin lines, rounded ends, pixel style allowed for icons; the `_glow` version = same icon with the room
+  colour glow.
+- Fonts can't be changed by a theme – the PS4 keeps its own font; only its colour.
+
+## Hand-over
+Put each room's files in `design/ps4-theme/<room>/` (same names as above, frames as PNG) and note it in HANDOFF "DESIGN → FUNCTION
+CONCERNS"; the function side builds, installs on Kaeden first, and sends a photo before any other room.
