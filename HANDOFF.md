@@ -415,6 +415,16 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   profile named **Player 3** (4th in the list, 16c45cc9, untouched): 0/0 → 4/-1, read back OK. Waiting for the owner to look.
   Still to tidy: the profile named Player 2 keeps my 6401-6403 copy (undo file /data/round2/theme/undo-16c45cc8.txt) – undo once
   it is signed out.
+  **7:37pm owner: the profile named Player 3 shows Kaeden's theme → dc02 + dc03 ARE the theme.** Owner: "set the player 1-4 profiles
+  the same color as the main profile" (Kaeden, for now). 7:39pm: 5th profile (Player 4, 16c45cca) copied 0/0 → 4/-1 OK; 4th (Player 3)
+  done 7:37pm; 3rd (Player 2) has it by hand. **2nd profile (16c45cc7, named Karen Bozz now) refused – signed in** → copy it once
+  signed out (`/_themecopy2.16c45cc6.16c45cc7`); same for the 6401-6403 undo on the 3rd (`/_themeundo.16c45cc8`).
+  Not automatic yet: a member load / clean slate doesn't re-set it, and the other rooms are on helper 1.1.114 (no theme commands).
+- **Next (owner 7:37pm): a custom Round2 PS4 theme – research only so far** (claude/ps4-themes.md in the project): fpkg theme made with
+  PS4 Theme Creator (1920x1080 background, 512 px content icons, 128 px function icons, sounds optional), installed with our remote
+  PKG install. Catch: fake-signed themes don't survive a reboot – people re-apply them each boot; our helper starts after the
+  jailbreak each boot, so it could re-apply (dc02/dc03 or whatever an installed theme uses – find out with the same by-hand
+  before/after once one is installed).
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
