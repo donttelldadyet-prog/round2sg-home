@@ -506,6 +506,15 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   A CI build triggered by a change to themes.json makes each room's PS4 theme from that room's current TV background → the helper's
   auto-update puts it on the room's PS4. Today only kaeden (lounge), scarlett (black-hole), maximillion (mclaren) have a wall in
   roomDefaults; vale/kai/bella/atlas pick theirs on the TV itself → use what each TV reports, or set one in the theme manager.
+  9:35pm (owner: "isn't that weird? which is the optimal place … vale had some issues downloading and playing the bg"): by design the TV
+  menu keeps its OWN pick (localStorage `r2.wall.<room>`, set in Options on that TV) and only falls back to the theme manager's room
+  default; a newer default saved in the manager replaces the TV's pick. Vale/Kai/Bella/Atlas were set on the TVs, so the shared list
+  never learned them (and a TV reset would lose them). **Recommended single source: the theme manager room default** (themes.json in
+  GitHub – survives TV resets; TV, PS4 theme build and the future member picker all read it). Vale's old problems were TV-side
+  (newer webOS stored videos where the menu couldn't play them – 07dce51; black background after Netflix – wallSeq fix, in main);
+  the PS4 theme doesn't stream anything on the TV – the video is turned into a package in GitHub and installed on the PS4.
+  Asked the owner to set the 4 missing rooms in the theme manager (setting them replaces those TVs' own picks – pick the same video
+  to keep what they show).
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
