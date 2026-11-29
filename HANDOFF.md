@@ -400,6 +400,11 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   open, not onto a signed-in profile; old values saved to /data/round2/theme/undo-<to>.txt), `/_themeundo.<to>` puts them back.
   **7:11pm: copied main → Player 2 on Kaeden, read back OK (0 / 183392 / 51).** Waiting for the owner to switch to Player 2 and
   say if it shows Kaeden's theme. If not: undo, then a before/after probe with the theme changed by hand on Player 2.
+- **7:24pm owner: theme did NOT carry over** (and: say "the profile named Player 2 – the 3rd profile, 16c45cc8", not "Player 2"/"slot 2" loosely).
+  7:26pm `/_themeundo.16c45cc8` → 6401-6403 back to 1 / 183360 / 1 (read back OK). So 6401-6403 are not (or not only) the theme.
+  GitHub/web search: no PS4 homebrew that sets a profile's theme (only custom theme PKGs, Itemzflow's own themes) – nothing to copy.
+  Other settings that differ main vs untouched: bc03, c501 (0x880), d101, dc02 (4), dc03, 8081. Next: before/after probe with the
+  owner changing the theme BY HAND on the profile named Player 2 – the setting that moves is the theme.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
