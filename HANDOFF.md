@@ -524,6 +524,18 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   blind** – each crash uses one of the 5 helper switches per boot. Next: find sceScreenShotCapture's real arguments (disassemble the
   module, or call it from the system-menu add-on), or press SHARE through the menu add-on. Engine: staff `ps4shot` now reachable
   (was "Unknown action"; engine 1cb3eb9a, 27 bindings / 3 timers).
+- **Screenshot research 12:40am (owner 12:34am: "maybe dont use the share button? search github first"):**
+  - Why our tries failed: sceScreenShotCapture is (type 0/1, result buffer, cancel function or NULL, cancel arg) – AnyPS5 #14223
+    (13.42 disassembly). take.a passed a pointer as type → 0x80be0001; take.b passed a buffer as the cancel FUNCTION → crash.
+    Even called right, PS5 reports say it stays "busy" from a payload, and 4 of 4 tries froze a PS5 until a hand reset
+    (sbihaiko/ariel #53). **Direct capture is not worth it.** Helper 1.1.164 (built, NOT pushed): /_shot.take switched off.
+  - SHARE-button route (virtual pad, griches/PS5_DevLoop) – owner doesn't want it. Not built further.
+  - **Avcap route (the PS4's own Remote Play / broadcast recorder):** seregonwar/PBS-Payload (GPL-3) + jessyclement2026/ps4-stream
+    stream the whole screen (games too) as H.264/MJPEG. Only proven on PS4 11.00 (Kaeden = 13.50, untested); it patches the kernel
+    (acmgr + 2 gates, checked before writing) and runs a worker inside SceRemotePlay – a wrong guess = PS4 crash/restart.
+  - **Remote Play from a shop computer (chiaki-ng):** no PS4 change at all; register each PS4 once with a PIN, connect, take one
+    frame, disconnect. The PS4 shows a "Remote Play" notice while connected; one Remote Play at a time per PS4.
+  - Waiting for the owner to pick.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
