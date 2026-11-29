@@ -555,6 +555,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     dc02 4→0 on both (thset default). Undo: `/_thundo.<user>` or a clean slate. Waiting for the owner to look.
   - Read: glide = trans_time moves positions (build layered themes) · jump every 6 s = it doesn't (frames for motion) · blank / "data
     corrupted" = position not allowed in a case.
+  - **1:37am owner result:** ✅ the waves SLIDE SMOOTHLY (position + trans_time tweens on 13.50) · ❌ no PS4 wave animation on
+    Player 4 (still theme) → a theme package always hides the PS4's own waves; ours must bring their own · feedback: "they are 1
+    piece of frame, while the normal waves are multiple waves stacked together". Next = **lab 0002**: one layer per wave line (5–6),
+    each its own speed/direction, small up/down drift, own alpha breathing, try a small rotation (raf angle_unit="degree") so lines
+    cross; out-of-phase timings so it rarely repeats. Owner switched Kaeden off 1:37am (HDMI needed). Player 3 = lab 0001, Player 4 =
+    still twin until the next clean slate.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
