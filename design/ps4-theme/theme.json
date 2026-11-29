@@ -1,0 +1,22 @@
+{
+  "_help": "Words and colours for the Round2 member PS4 theme (design F, picked by the owner 29 Nov 2026). Room colours come from design/rooms.json – not repeated here. The function side builds the PS4 packages from this file + each room's TV background (TV theme manager). Plain letters only in words (the PS4 frames use the launcher's pixel font: no curly quotes, dashes or emoji). Rules for every file: docs/ps4-theme-design-guide.md. Not live – nothing reads this file yet.",
+  "loop": { "_help": "1 = 24 frames at 960x540, a 3 s loop, sharper (recommended) · 2 = 48 frames at 640x360, a 6 s loop, softer – owner to pick", "option": 1 },
+  "frame": {
+    "wordmark": "ROUND2",
+    "card_kicker": "* THIS ROOM",
+    "card_tag": "MEMBER",
+    "card_line": "ROUND2 MEMBER . P1 READY",
+    "keys": "[{confirm}] SELECT   [<>] MOVE   [PS] HOME",
+    "address": "20 HAJI LANE . SINGAPORE"
+  },
+  "confirm": { "_help": "Button that confirms on each room's PS4 (owner 29 Nov 9:11pm)", "atlas": "X", "kai": "X", "vale": "O", "kaeden": "O", "scarlett": "O", "bella": "O", "maximillion": "O" },
+  "colours": {
+    "_help": "#AARRGGBB. \"room\" = the room colour from rooms.json.",
+    "focus": "room",
+    "text": "#FFF4F1FB",
+    "text_shadow": "#99000000",
+    "glow_strength": 0.30,
+    "background_dim": 0.55
+  },
+  "thumbnail": { "menu_title": "MAIN MENU", "selected": "MEMBER", "selected_tag": "P1 READY", "rows": ["GAMES", "SAVES"] }
+}
