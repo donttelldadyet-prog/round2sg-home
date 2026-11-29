@@ -542,6 +542,18 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - **12:56am owner: PAUSED – "put into planned, not important".** systems.json entry "PS4 screenshots for testing" = planned
     (round2-tv-launcher main). Nothing downloaded. Helper 1.1.164 (ps4-helper 9d3187e, take switched off) NOT pushed – ship it
     with the next real helper change.
+- **1:10am owner: "could we do something with the waves … integrate into whatever scene … so the design elevates" → THEME LAB 0001:**
+  - Idea: stop baking video. Sharp still base + small layers the PS4's scene engine moves itself (Dynamic-Theme-Template uses
+    `trans_time` / `trans_step` on actor changes in a `<case>` – only with 0.00 there, so a moving tween was untested).
+  - `UP0000-RTWO00002_00-LABKAEDEN0001000` (9,895,936 B, sha 74364e62…, scene 4,821,760 B; round2-tv-launcher ps4/theme/build_lab.py
+    6b8b011, package on ps4-theme 80787d5, NOT in catalog.json): base = Sunset Drive native 1080p frame + soft shade (DXT1 1920x1080),
+    glow (DXT5 960x540, colour alpha 1↔0.35, trans_time 6), waveA/waveB = our own #4DB848 waves on a 15% wider plane (DXT5 1104x540)
+    swaying ±5 units opposite ways (position + trans_time 6), sharp frame (DXT5 1920x1080) on top. 2 cases × 6 s = 12 s cycle.
+  - Downloaded 17 s, installed (task 386 rc 0, bits 0x1d3), listed in /user/addcont/I00000002. 1:22am set on **Player 3 (4th,
+    16c45cc9)** = lab, **Player 4 (5th, 16c45cca)** = still twin ST00 (does the PS4's OWN wave animation show over a still theme?).
+    dc02 4→0 on both (thset default). Undo: `/_thundo.<user>` or a clean slate. Waiting for the owner to look.
+  - Read: glide = trans_time moves positions (build layered themes) · jump every 6 s = it doesn't (frames for motion) · blank / "data
+    corrupted" = position not allowed in a case.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
