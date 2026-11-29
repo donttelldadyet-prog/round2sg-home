@@ -438,8 +438,10 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     colour too (`/_themecopy2.16c45cc6.16c45cc7`, 0/0 → 4/-1) – then v1.0.1 on top.
 - **Screenshot (owner 10:08pm "would a screenshot function help … make sure they don't pile up"; 10:09pm "push it anyway, i'll restart
   kaeden"):** `/_shot.probe` (load libSceScreenShot.sprx, look up 10 calls, ask IsDisabled/IsVshScreenCaptureDisabled) was TAKEN at
-  10:32pm and never finished – the helper's job runner is stuck in it (still checks in; the next look `/_tail.shot/steps.txt` waits).
-  Breadcrumbs in /data/round2/shot/steps.txt say which step hung – read after the owner's restart. Design: one file per PS4, sent to the
+  10:32pm and stayed "taken"; a later `/_tail./data/round2/shot/steps.txt|20` DID run (10:35pm): breadcrumbs show load → loaded →
+  IsDisabled/IsVshScreenCaptureDisabled → "probe done" all in the same second (1795962747) – so the probe itself does NOT hang; its
+  RESULT never reaches the engine (sent twice, both stuck on "taken"; other looks fine). Suspect the result post (to debug: sv_log
+  the probe answers too, or check ps4Done's handling of that list). No capture tried yet (`/_shot.take` not sent). Design: one file per PS4, sent to the
   engine and deleted on the PS4, never left in the Capture Gallery. Next: if loading the library itself hangs, try the menu add-on
   (inside the system menu) instead.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
