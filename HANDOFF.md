@@ -470,6 +470,11 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   tile (engine says which theme version each room should have → helper downloads the package through the engine, checks its SHA,
   installs it in quiet time, never with guests / a game open; a new version replaces the old one; one change reaches all rooms).
   Waiting for the owner's OK on the design before building the package.
+  **8:28pm owner: "the R2 UI is for staff-facing apps only – draft a design based on 100% design cues of our TV launcher and Round2
+  website".** v2 previews sent 8:33pm: pixel (8-bit block) waves in the room colour + CRT scanlines + soft room glow on void #06050a,
+  16x16 pixel icons + room-colour glow, bottom line in Press Start 2P ("> PLAYER 1 · READY" / "ROUND2 MEMBER · KAEDEN"), thumbnail
+  with the |ROUND2| wordmark, ◇ rule and slanted room-colour "▶ MEMBER" bar. Generators updated (ps4/theme/, v2). Rule for guest
+  screens (PS4 theme, tile, member page): use the launcher/website look, NOT the R2 UI (staff only).
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
