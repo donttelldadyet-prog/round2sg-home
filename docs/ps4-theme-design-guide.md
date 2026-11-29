@@ -67,7 +67,7 @@ The R2 UI is for staff-facing apps only. Guest screens (this theme, the PS4 tile
 launcher (round2-tv-launcher `web/index.html`) and the homepage (`index.html`):
 - void background #06050a, faint CRT scanlines, a soft glow of the room colour;
 - Press Start 2P for small labels ("PLAYER 1 · READY"), Chakra Petch bold, wide letter-spacing, upper case for big words;
-- the slanted (parallelogram) selection bar in the room colour with ▶, the ◇ divider on a thin rule, the |ROUND2| wordmark;
+- the slanted (parallelogram) selection bar in the room colour with ▶, the ◇ divider on a thin rule, the real Round2 logo (never a typed wordmark – see below);
 - pixel / 8-bit shapes (e.g. block waves, 16x16 pixel icons) with the room colour as the glow.
 - Fonts can't be changed by a theme – the PS4 keeps its own font; only its colour. Text baked into the background frames should be
   Press Start 2P at its native 8 px (it stays sharp when the PS4 scales the 640x360 frames up).
