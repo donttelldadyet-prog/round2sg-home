@@ -515,6 +515,13 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   the PS4 theme doesn't stream anything on the TV – the video is turned into a package in GitHub and installed on the PS4.
   Asked the owner to set the 4 missing rooms in the theme manager (setting them replaces those TVs' own picks – pick the same video
   to keep what they show).
+  **9:40pm owner – future member wallpapers:** members pick a members-only wallpaper from the TV home screen OR the PS4 and it follows them
+  to the other; "theme-neutral" ones fit any room, "premium" unlockable ones keep the room's theme. → Yes, choices saved only on a
+  device are the wall. Plan (not built): one wallpaper LIBRARY in the theme manager (tagged room / neutral / premium + unlock rule); ROOM
+  default in the theme manager; MEMBER pick stored with the member in the engine (one place); a pick made on the TV, the PS4 or the
+  phone writes to the engine and the others follow at the next member load; PS4 = one theme package per wallpaper × room (the room
+  card + X/O key line are baked in), built in GitHub, each PS4 only gets its own room's; the TV menu needs an update to read the
+  member's pick during a member session and to send picks to the engine. Room defaults for the 4 TV-only rooms still to set now.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
