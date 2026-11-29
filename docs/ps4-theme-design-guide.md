@@ -73,6 +73,17 @@ launcher (round2-tv-launcher `web/index.html`) and the homepage (`index.html`):
   Press Start 2P at its native 8 px (it stays sharp when the PS4 scales the 640x360 frames up).
 - Claude's v2 test design (Kaeden) is in round2-tv-launcher `ps4/theme/` – a starting point, replace any part.
 
+## The Round2 logo – always the real file (owner, 29 Nov 2026 10:53pm: "use our logo, make this a rule")
+- Use the **real Round2 logo image** (white; the same file the member page and website use, wixstatic
+  `a46627_0c92a12b5ec442aeaaa57c744095d829~mv2.webp`, copy in round2-tv-launcher `ps4/theme/round2-logo.png`) – **never "ROUND2"
+  typed in a font**, never recoloured, restyled or given effects. In a baked picture (frame layer, thumbnail), place the logo image.
+- v1.0.1 broke this (typed |ROUND2|); fixed in v1.0.2. `previews/theme-thumbnail.png` here still shows the typed wordmark – please
+  redo it with the logo (the builder uses its own fixed copy until then).
+
+## Sharpness (owner, 29 Nov 2026 10:45pm: "resolution quite low relative to the 4K TV")
+- The moving background is capped at 6 MiB, so the video stays 960x540. **The frame (logo, room card, key line, address) is its own
+  sharp 1920x1080 layer** on top (since v1.0.2) – put fine text/lines there, not in the video. 16 video frames = a 2-second loop.
+
 ## Hand-over
 Work in `design/ps4-theme/` (created 29 Nov): `theme.json` = the frame words, the confirm button per room, colours and loop option;
 `icons/` = the 9 top-row icons + glow versions (replace any, keep names and sizes); `previews/` = design F as it looks now. Each room's
