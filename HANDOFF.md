@@ -480,6 +480,9 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   address, ★ THIS ROOM card, waves = the launcher's segmented bar in the room colour; icons = launcher-ink line icons, selected =
   slanted room-colour bar (the launcher's selected row); thumbnail = a mini launcher. ps4/theme/ (v3). Open: PS4 confirm button in
   Singapore (X or O) for the key line.
+  **9:11pm owner: the waves throw it off → 6 different feels.** Confirm button: **Atlas + Kai = X, all other rooms = O** (key line per
+  room). Sent 9:14pm (sheet + moving GIF): A still/breathing glow · B light sweep · C horizon rule + travelling ◇ · D CRT roll · E boot
+  bar filling · F the room's own TV video behind the launcher shade. Same launcher frame on all. Waiting for the owner's pick.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
