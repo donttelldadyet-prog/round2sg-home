@@ -5469,7 +5469,7 @@ const MEM3_HTML = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\
 /* 27 Nov 11:50pm: the member page's memory-card script lives in worker/web/member-card.js (function-owned, NOT design/) and is
    fetched from GitHub; the engine only uses it when its SHA-256 matches MEM3_MC_SHA (so only a deploy can change what runs). If it
    can't be fetched, the page gets the do-nothing fallback (the old crew card stays). To update: push the file, deploy the new hash. */
-const MEM3_MC_SHA = 'f4b8ccdad37c9e37a888d20a28fe86a2ee436f2a1c8883ba380dc5b471cbf572', MEM3_MC_FALLBACK = '\nfunction v5card(){}function mcPhone(){}\n';
+const MEM3_MC_SHA = '8060f6eb6b66c354d32ff276d8b64bea56312fe31d13c5e73fbc6d0851436b4e', MEM3_MC_FALLBACK = '\nfunction v5card(){}function mcPhone(){}\n';
 let MEM3_MC_C = null;
 async function memCardJs() {
   const now = Date.now(); if (MEM3_MC_C && (MEM3_MC_C.v || now - MEM3_MC_C.t < 60e3)) return MEM3_MC_C.v;
