@@ -62,11 +62,16 @@ Top-row icon names (only these 9): `community`, `event`, `friend`, `message`, `n
   music and drowns out games' start sounds (the tool levels it).
 - Button sounds: short (well under a second).
 
-## R2 UI fit (round2-ui.md)
-- Monochrome base (black, white thin lines), colour = the room colour only; glow is allowed here (owner asked for it).
-- Icons drawn like the logo: thin lines, rounded ends, pixel style allowed for icons; the `_glow` version = same icon with the room
-  colour glow.
-- Fonts can't be changed by a theme – the PS4 keeps its own font; only its colour.
+## Look – the TV launcher and round2.sg, NOT the R2 UI (owner, 29 Nov 2026 8:28pm)
+The R2 UI is for staff-facing apps only. Guest screens (this theme, the PS4 tile, the member page) take their cues from the TV
+launcher (round2-tv-launcher `web/index.html`) and the homepage (`index.html`):
+- void background #06050a, faint CRT scanlines, a soft glow of the room colour;
+- Press Start 2P for small labels ("PLAYER 1 · READY"), Chakra Petch bold, wide letter-spacing, upper case for big words;
+- the slanted (parallelogram) selection bar in the room colour with ▶, the ◇ divider on a thin rule, the |ROUND2| wordmark;
+- pixel / 8-bit shapes (e.g. block waves, 16x16 pixel icons) with the room colour as the glow.
+- Fonts can't be changed by a theme – the PS4 keeps its own font; only its colour. Text baked into the background frames should be
+  Press Start 2P at its native 8 px (it stays sharp when the PS4 scales the 640x360 frames up).
+- Claude's v2 test design (Kaeden) is in round2-tv-launcher `ps4/theme/` – a starting point, replace any part.
 
 ## Hand-over
 Put each room's files in `design/ps4-theme/<room>/` (same names as above, frames as PNG) and note it in HANDOFF "DESIGN → FUNCTION
