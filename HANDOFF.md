@@ -492,6 +492,20 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - **Refused by Kaeden 11:28pm: "waits for the next PS4 restart (5 switches)"** – owner offered to restart + re-jailbreak. After that:
     update → `/_thmember.UP0000-RTWO00002_00-MEMBERKAEDEN0102` → v1.0.2 on Karen Bozz (2nd), `/_thundo` Player 3 (4th) + Player 4 (5th)
     → test a member load + a clean slate. Open: does a theme written to a SIGNED-IN profile show (loads happen signed in)?
+- **11:15pm owner: PER-PLAYER THEMES, modular ("aliff may have 1 theme and karen may have another … theme selection when they create
+  or edit their profile in the phone members page") – BUILT, engine ca5468cb (round2sg-home cf4a0fb; 27 bindings / 3 timers):**
+  - **Theme list = round2-tv-launcher branch ps4-theme `catalog.json`** – `defaults.<room>` + `themes.<key>.rooms.<room>.{cid,v,pkg}`;
+    one package per theme × room. **Add a theme = build + push its package + one catalog entry – no code.** Kaeden now: `lounge`
+    (Round2 Lounge, default, v1.0.2) and `sunset` (Sunset Drive, `UP0000-RTWO00002_00-SUNSETKAEDEN0102`, installed task 390).
+  - Engine: `GET /m/themes?room=` (picker list; "Room colour" = 'none' always first; empty list = no picker, e.g. Vale) · member
+    `player.theme` ('' = room default, 'none' = room colour; set with act `player` + `theme`) · Load (act `play`) writes
+    `memtheme:<console>` = {<member id>: {<slot>: content id or ''}} (other crew's kept on a second-crew load) · helper asks
+    `POST /ps4/memtheme` {id, mid, sl} → {cid} / {plain:'1'} / {none}.
+  - Phone (member-card.js 17feb702): **PS4 theme** chips in Edit player (saved at once) and Add player (sent after the add); each row
+    shows "PS4 theme: <name>". Tested in a phone-size browser with a fake engine.
+  - Helper 1.1.163 (rebuilt, ps4-test 905bb4c, sha d2d16dbe…): member load → the player's own pick; no pick / not installed → this
+    PS4's default (`/_thmember`); 'none' → room colour. Still waits for Kaeden's restart.
+  - Not yet: auto-install of every catalog theme on every PS4 (each install is a look job today); theme preview pictures on the phone.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
