@@ -522,6 +522,9 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   phone writes to the engine and the others follow at the next member load; PS4 = one theme package per wallpaper × room (the room
   card + X/O key line are baked in), built in GitHub, each PS4 only gets its own room's; the TV menu needs an update to read the
   member's pick during a member session and to send picks to the engine. Room defaults for the 4 TV-only rooms still to set now.
+  9:42pm owner asked about a separate membership branch → no long-lived branch (the engine is one live file that changes daily);
+  membership code stays in the normal places behind switches (off / Kaeden only), short branches only for TV menu builds and design
+  previews. **New project doc `claude/membership-roadmap.md`: every membership feature, its switch and its status – keep it updated.**
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
