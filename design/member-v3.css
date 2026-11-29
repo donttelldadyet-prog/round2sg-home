@@ -619,3 +619,20 @@ button.bd{font:inherit;font-family:'Chakra Petch',sans-serif;cursor:pointer;back
 #pls .pl b:has(.v6pen)>span{display:contents!important}
 #pls .pl b .v6tn{grid-column:1/-1;grid-row:2}
 #pls .pl b .v6pen{grid-column:2;grid-row:1;margin:-8px 0 -8px -4px}
+
+/* 30 Nov 12:21am Karen: squish the logged-in page onto one phone screen – spacing only, memory card size unchanged */
+#s-in.v6{padding-top:14px;padding-bottom:16px}
+#s-in.v6>.hd+div{margin-top:12px!important}
+#s-in.v6 #plh{margin-top:14px!important}
+#s-in.v6 .pls{margin-top:8px;gap:6px}
+#s-in.v6 .pls .pl{padding-top:6px;padding-bottom:6px;min-height:0}
+#s-in.v6 .v6tn{margin-top:0;line-height:1.2}
+#s-in.v6 .v6stage{margin:26px 0 44px}
+#s-in.v6 #e4:empty{display:none}
+#s-in.v6 .pp{margin-top:8px;padding:9px 12px 8px}
+#s-in.v6 .ppr{margin-top:6px}
+#s-in.v6 .ppi{padding-top:3px;gap:4px}
+#s-in.v6 .pps{margin-top:5px}
+#s-in.v6 .more{margin-top:10px}
+#s-in.v6 .more::before{margin:0 0 6px}
+#s-in.v6 .v6foot{margin-top:10px}
