@@ -5056,6 +5056,7 @@ async function memApi(env, req) {
     const p = m.players.find((x) => x.slot === String(f.slot)); if (!p) return J({ error: 'That player isn’t in your crew.' });
     if (f.shown !== undefined) { const s = memShown(f.shown); if (s.length < 2) return J({ error: 'The PS4 name needs 2–16 letters or numbers.' }); p.shown = s; }
     if (f.pic !== undefined && f.av === undefined) { const n = +f.pic; if (!(n >= 0 && n < MEM_PICS.length)) return J({ error: 'Pick one of the pictures.' }); p.pic = n; }
+    if (f.theme !== undefined) { const t = String(f.theme); if (t && !/^[a-z0-9-]{1,24}$/.test(t)) return J({ error: 'Pick one of the themes.' }); p.theme = t; }   /* 29 Nov: per-player PS4 theme */
     if (f.av !== undefined && String(f.av) !== String(p.av || '')) { const a = await memAvOk(env, f.av); if (!a) return J({ error: 'Pick one of the pictures.' });
       if (!(await memAvSet(env, m.id, p.slot, a).catch(() => false))) return J({ error: 'That picture could not be prepared – pick another.' }); p.av = a; }
     return save();
@@ -5112,6 +5113,10 @@ async function memApi(env, req) {
     const crews = (add ? ad.others : []).concat([{ mid: m.id, crew: m.crew, since: m.at || 0, at: now, main: add ? ad.mainMine : true }]);
     const rk = room === 'maximillion' ? 'max' : room, played = Array.isArray(m.rooms) ? m.rooms : [];   /* 27 Nov: room passport – rooms this crew has loaded saves in */
     const wr = [['ps4cmd:' + id, c], ['memplay:' + id, { name: names, cid: c.cid, at: now, until: tk.until, mid: m.id, k: tk.k, crews, pass: memPass(played, rk) }]];
+    { const cat = await ps4ThemeCat(), T0 = (await hb.kvGet('memtheme:' + id)) || {}, T = {}, mine = {};   /* 29 Nov: each loaded player's PS4 theme */
+      for (const x of ps) if (x.slot !== 'main') mine[x.slot] = themeCid(cat, x.theme || '', rk);
+      if (add) for (const o of ad.others) if (T0[o.mid]) T[o.mid] = T0[o.mid];
+      T[m.id] = mine; wr.push(['memtheme:' + id, T]); }
     if (rk && !played.includes(rk)) { m.rooms = played.concat([rk]).slice(0, 7); wr.push(['mem:' + m.phone, m]); }
     if (tk.scan && tk.scan.mid === m.id && !tk.scan.ins) { tk.scan.ins = now; wr.push(['tiletok:' + id, tk]); }   /* 27 Nov (v5): Load = the card goes into the TV */
     await hb.kvMany([], wr);   /* until (owner 20 Nov 8:01am): the tile keeps showing this member for the whole session */
@@ -5469,7 +5474,7 @@ const MEM3_HTML = "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\
 /* 27 Nov 11:50pm: the member page's memory-card script lives in worker/web/member-card.js (function-owned, NOT design/) and is
    fetched from GitHub; the engine only uses it when its SHA-256 matches MEM3_MC_SHA (so only a deploy can change what runs). If it
    can't be fetched, the page gets the do-nothing fallback (the old crew card stays). To update: push the file, deploy the new hash. */
-const MEM3_MC_SHA = '8060f6eb6b66c354d32ff276d8b64bea56312fe31d13c5e73fbc6d0851436b4e', MEM3_MC_FALLBACK = '\nfunction v5card(){}function mcPhone(){}\n';
+const MEM3_MC_SHA = '17feb7020a5ba025aa1fe6d0d4eaaf788a2db9219d7e38ade3bb4b85aa022b98', MEM3_MC_FALLBACK = '\nfunction v5card(){}function mcPhone(){}\n';
 let MEM3_MC_C = null;
 async function memCardJs() {
   const now = Date.now(); if (MEM3_MC_C && (MEM3_MC_C.v || now - MEM3_MC_C.t < 60e3)) return MEM3_MC_C.v;
@@ -5835,6 +5840,36 @@ async function ps4Theme(env, req, u) {
   const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('');
   if (sha !== info.sha256 || b.byteLength !== +info.size) return J({ error: 'file check failed' }, 502);
   return new Response(b, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(b.byteLength), 'x-r2-v': String(info.v || ''), 'x-r2-sha': sha } });
+}
+/* 29 Nov 2026 11:15pm (owner: "set it so that this function is modular … aliff may have 1 theme and karen may have another … theme
+   selection when they create or edit their profile in the phone members page"): PER-PLAYER PS4 THEMES. The theme list lives in
+   round2-tv-launcher branch ps4-theme `catalog.json` – {defaults:{<room>:<key>}, themes:{<key>:{name, rooms:{<room>:{cid, v, pkg}}}}}
+   (one package per theme × room, the room card is baked in) – so a new theme = a new package + one catalog line, no code. A player's
+   pick is p.theme on the member ('' = the room's default member theme, 'none' = the plain room colour). Load (act play) writes
+   memtheme:<console> = {<member id>: {<slot>: content id or ''}}; helper 1.1.163 asks /ps4/memtheme for each profile it loads. */
+let THEME_CAT = null;
+async function ps4ThemeCat() {
+  const now = Date.now(); if (THEME_CAT && now - THEME_CAT.at < 5 * 60e3) return THEME_CAT.c;
+  const c = await fetch(PS4_REL + 'ps4-theme/catalog.json?t=' + Math.floor(now / 300e3), { headers: { 'User-Agent': 'round2-book' } }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  THEME_CAT = { at: now, c: c && c.themes && typeof c.themes === 'object' ? c : { themes: {}, defaults: {} } }; return THEME_CAT.c;
+}
+function themeRoom(rk) { rk = String(rk || '').toLowerCase(); return rk === 'maximillion' ? 'max' : rk; }
+function themeCid(cat, key, rk) {   /* the content id a player's pick means in this room ('' = plain room colour) */
+  rk = themeRoom(rk); if (key === 'none') return ''; const k = key || (cat.defaults || {})[rk] || '', t = (cat.themes || {})[k], r = t && t.rooms && t.rooms[rk];
+  if (r && /^[A-Z0-9_-]{36}$/.test(r.cid || '')) return r.cid; const d = (cat.themes || {})[(cat.defaults || {})[rk]], dr = d && d.rooms && d.rooms[rk];
+  return dr && /^[A-Z0-9_-]{36}$/.test(dr.cid || '') ? dr.cid : '';
+}
+async function memThemes(u) {   /* public: the themes a player can pick in this room (phone member page) */
+  const rk = themeRoom(String(u.searchParams.get('room') || '').replace(/[^a-z]/gi, '').slice(0, 12)), cat = await ps4ThemeCat(), def = (cat.defaults || {})[rk] || '';
+  const L = Object.entries(cat.themes || {}).filter(([k, t]) => t && t.rooms && t.rooms[rk]).map(([k, t]) => ({ key: k, name: String(t.name || k).slice(0, 30), def: k === def }));
+  return J({ ok: true, room: rk, themes: L.length ? [{ key: 'none', name: 'Room colour', def: false }].concat(L) : [] });
+}
+async function ps4MemTheme(env, req) {   /* helper 1.1.163: which theme does this player's profile get? {cid} or {plain:1} or {none:1} (no pick known) */
+  if (!env.PS4_KEY || req.headers.get('x-r2-ps4') !== env.PS4_KEY) return J({ error: 'no' }, 403);
+  let r; try { r = await req.json(); } catch (e) { return J({ error: 'bad body' }, 400); }
+  const id = ps4Id(r.id), mid = String(r.mid || '').slice(0, 40), sl = String(r.sl || '').slice(0, 8); if (id.length < 16 || !mid || !sl) return J({ error: 'bad' }, 400);
+  const T = (await book(env).kvGet('memtheme:' + id)) || {}, m = T[mid]; if (!m || !(sl in m)) return J({ ok: true, none: 1 });
+  return J(m[sl] ? { ok: true, cid: m[sl] } : { ok: true, plain: '1' });
 }
 async function ps4TileInfo(env, req) {
   if (!env.PS4_KEY || req.headers.get('x-r2-ps4') !== env.PS4_KEY) return J({ error: 'no' }, 403);
@@ -6229,6 +6264,7 @@ const HANDLER = {
       if (u.pathname === '/m' || u.pathname === '/m/') return H(u.searchParams.get('v') === '1' ? memPage(u, await memDesign(u)) : u.searchParams.get('v') === '2' ? memPage2(u, await memDesign2(u)) : memPage3(u, await memDesign3(u)));   /* 27 Nov 1:30am (owner: "use my gf latest design for member save … make it live"): v3 = Karen's welcome flow; ?v=2 / ?v=1 = the older pages (fallback) */   /* 24 Nov 5:21pm (owner: "ok release them live"): the new member page for every room; ?v=1 = the old page (fallback) */   /* 19 Nov: member join / log in (phone + PIN) */
       if (u.pathname === '/m/api' && req.method === 'POST') return await memApi(env, req);
       if (u.pathname === '/ps4/tileart') return await ps4TileArt(env, u);   /* 20 Nov: the tile's room character */
+      if (u.pathname === '/m/themes') return await memThemes(u);   /* 29 Nov: PS4 themes a player can pick in this room */
       if (u.pathname === '/m/av/list') { const L = await memAvIndex(env); return new Response(JSON.stringify(L), { headers: { 'content-type': 'application/json', 'cache-control': 'public, max-age=600' } }); }   /* 20 Nov: Lapy's avatars */
       { const am = u.pathname.match(/^\/m\/av\/(\d{4})\.png$/); if (am) return await memAvPng(env, am[1]); }
       if (u.pathname === '/ps4/in' && req.method === 'POST') return await ps4In(env, req);
@@ -6239,7 +6275,8 @@ const HANDLER = {
       if (u.pathname === '/ps4/tileinfo') return await ps4TileInfo(env, req);   /* helper 1.1.87: newest tile version */
       if (u.pathname === '/ps4/tilepkg' && req.method === 'POST') return await ps4TilePkg(env, req);
       if (u.pathname === '/ps4/prx') return await ps4Prx(env, req, u);
-      if (u.pathname === '/ps4/theme') return await ps4Theme(env, req, u);   /* helper 1.1.162: member theme packages (29 Nov) */   /* helper 1.1.109: Round2 system-menu add-ons */   /* helper 1.1.87: the tile .pkg */
+      if (u.pathname === '/ps4/theme') return await ps4Theme(env, req, u);
+      if (u.pathname === '/ps4/memtheme' && req.method === 'POST') return await ps4MemTheme(env, req);   /* helper 1.1.163: a player's own theme (29 Nov) */   /* helper 1.1.162: member theme packages (29 Nov) */   /* helper 1.1.109: Round2 system-menu add-ons */   /* helper 1.1.87: the tile .pkg */
       if (u.pathname === '/ps4/cmd' && req.method === 'POST') return await ps4Cmd(env, req);   /* helper: waiting command? (every minute) */
       if (u.pathname === '/ps4/alive' && req.method === 'POST') return await ps4Alive(env, req);   /* helper 1.1.112: on, but busy (only while busy, ≤1/min) */
       if (u.pathname === '/ps4/done' && req.method === 'POST') return await ps4Done(env, req);

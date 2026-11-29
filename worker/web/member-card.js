@@ -83,6 +83,9 @@ var V6CSS="#s-in.v6 #tierlab,#s-in.v6 #incard,#s-in.v6 #ldb,#s-in.v6 #plt,#s-in.
 ".v6pop{position:absolute;left:16px;right:16px;top:50%;z-index:41;padding:22px 18px 18px;border-radius:4px;background:#14131a;border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px rgba(0,0,0,.6);transform:translateY(-50%) scale(.94);opacity:0;pointer-events:none;transition:transform .25s,opacity .25s}.v6pop.on{transform:translateY(-50%);opacity:1;pointer-events:auto}\n"+
 ".v6pop h3{margin:0 0 6px;font-size:19px}.v6pop p{margin:0 0 12px;color:#a39cb6;font-size:13px;line-height:1.45}.v6pop .sx{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;color:#8f88a3;font-size:18px;cursor:pointer}.v6pop .b2{margin-top:10px}\n"+
 ".v6s,.v6s *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}\n"+
+"#v6thw{margin-top:14px}#v6thw .lb{margin:0 0 8px}.v6th{display:flex;flex-wrap:wrap;gap:8px}.v6th button{height:36px;padding:0 14px;border-radius:2px;border:1.5px solid rgba(255,255,255,.18);background:none;color:#f4f1fb;font:600 13px 'Chakra Petch',sans-serif;cursor:pointer}\n"+
+".v6th button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 16%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--ac) 30%,transparent)}.v6th button small{font-weight:400;color:#8f88a3;margin-left:6px}\n"+
+".v6tn{display:block;font:400 11px 'Chakra Petch',sans-serif;color:#8f88a3;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\n"+
 "@media (prefers-reduced-motion:reduce){#v6card,.v6stage .thumb,.v6stage .chev i,.v6stage .hint2,.v6dk .v6mc,.v6mc .v6bk i.flk,.v6ov.on .v6big .v6mc{animation:none!important}}";
 var V6P="M12,0 H180 Q185,0 188.5,3.5 L216.5,31.5 Q220,35 220,40 V60 H219 Q216.5,60 216.5,62.5 V75.5 Q216.5,78 219,78 H220 V278 Q220,290 208,290 H12 Q0,290 0,278 V104 H3 Q7,104 7,100 V58 Q7,54 3,54 H0 V12 Q0,0 12,0 Z";
 var V6PAL=['#00b4ff','#ffd400','#00e676','#a259ff'],V6={on:false,sent:false,lit:null,tk:null,H:0};
@@ -100,7 +103,7 @@ function rows(){LIVE=canLoad();v6build();v6restore();var mainok=!RS||RS.mainok!=
  $('plh').innerHTML='<span>Who’s playing?</span><a class="v6add'+(full?' full':'')+'" id="v6add">'+(full?'Crew full <small>'+n+'/'+M.max+'</small>':'+ Add player <small>'+n+'/'+M.max+'</small>')+'</a>';
  var out='';if(TICK.main==null)TICK.main=1;if(!mainok)TICK.main=0;
  if(mainok&&RNM)out+='<div class="pl rm'+(TICK.main?'':' off')+'" data-s="main" data-k="main" style="--pc:'+C.main+'"><div class="av pic">'+(RAV?'<img src="'+RAV+'" alt="">':esc(RNM.charAt(0)))+'</div><b>'+esc(RNM)+' profile</b>'+badge('main')+'</div>';
- M.players.forEach(function(p){if(TICK[p.slot]==null)TICK[p.slot]=1;out+='<div class="pl'+(TICK[p.slot]?'':' off')+'" data-s="'+esc(p.slot)+'" data-k="'+esc(p.slot)+'" data-n="'+esc(p.shown)+'" style="--pc:'+C[p.slot]+'"><div class="av g"'+(p.av?'':' style="background:'+C[p.slot]+'"')+'>'+face(p)+'</div><b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(p.shown)+'</span><button type="button" class="v6pen" data-pen="'+esc(p.slot)+'" aria-label="Edit '+esc(p.shown)+'"></button></b>'+badge(p.slot)+'</div>'});
+ M.players.forEach(function(p){if(TICK[p.slot]==null)TICK[p.slot]=1;out+='<div class="pl'+(TICK[p.slot]?'':' off')+'" data-s="'+esc(p.slot)+'" data-k="'+esc(p.slot)+'" data-n="'+esc(p.shown)+'" style="--pc:'+C[p.slot]+'"><div class="av g"'+(p.av?'':' style="background:'+C[p.slot]+'"')+'>'+face(p)+'</div><b><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0">'+esc(p.shown)+v6thName(p)+'</span><button type="button" class="v6pen" data-pen="'+esc(p.slot)+'" aria-label="Edit '+esc(p.shown)+'"></button></b>'+badge(p.slot)+'</div>'});
  $('pls').innerHTML=out;$('nokey').hidden=!(ROOM&&!KEY);$('routw').hidden=!LIVE;var ph=v6ph();ph.classList.toggle('v6empty',!n);ph.classList.toggle('v6nokey',!LIVE);
  if(LD&&V6.sent)document.querySelectorAll('#pls .pl.off [data-p]').forEach(function(e){e.textContent='Skipped'});v6bars();v6state()}
 function ldReset(t){LD=false;busy($('ldb'),0,t||'Load saves on the TV');v6unsend()}
@@ -125,6 +128,10 @@ function v6build(){if(V6.on)return;var si=$('s-in'),ph=v6ph();if(!si||!ph)return
   '<div class="v6tvp" id="v6tvp" aria-hidden="true"><div class="tvs"><div class="tvr"></div><div class="tvc"></div></div><div class="tvt"><b>IN THE TV</b><span id="v6tvtx"></span></div></div>'+
   '<div class="v6pop" id="v6out" role="dialog" aria-modal="true" aria-labelledby="v6outh"><button class="sx" aria-label="Close" data-v6x>✕</button><h3 id="v6outh">Log out?</h3><p>Your saves stay safe. Log in again with your phone number and PIN.</p><button class="b1" id="v6outgo">Log out</button><button class="b2" data-v6x>Stay logged in</button></div>';
  while(x.firstChild)ph.appendChild(x.firstChild);
+ var ppw=$('ppw');if(ppw){var tw=document.createElement('div');tw.id='v6thw';tw.hidden=true;tw.innerHTML='<div class="lb">PS4 theme</div><div class="v6th" id="v6th" role="radiogroup" aria-label="PS4 theme"></div>';ppw.parentNode.insertBefore(tw,ppw.nextSibling)
+  $('v6th').addEventListener('click',function(e){var b=e.target.closest('[data-th]');if(!b)return;var k=b.dataset.th;V6.thSel=k;v6thPaint();
+   if(SH&&SH!=='new'&&SH!=='crew'&&SH!=='join'){var sl=SH;api({act:'player',slot:sl,theme:k}).then(function(r){if(r.error){msg('e5',r.error);return}show(r,1)})}})}
+ if(ROOM)fetch('/m/themes?room='+encodeURIComponent(ROOM)).then(function(r){return r.json()}).then(function(r){V6.themes=(r&&r.themes)||[];if(M)rows()}).catch(function(){});
  $('v6tvtx').textContent=RNM?'Your card is in '+RNM+'’s PS4':'Your card is in the PS4';
  /* rows: tap a row = tick / untick (the page's own handler); the pencil = edit */
  pl.addEventListener('click',function(e){var p=e.target.closest('[data-pen]');if(p){e.stopPropagation();e.preventDefault();if(!V6.sent)openSheet(p.dataset.pen);return}
@@ -191,3 +198,16 @@ function v6eyes(){var MO=['b','b','l','r','u','d','wl','wr','sq','wd','hap','x',
 (function(){var p=$('psh');if(!p)return;var y0=null;p.addEventListener('touchstart',function(e){if(p.scrollTop>0){y0=null;return}y0=e.touches[0].clientY},{passive:true});
  p.addEventListener('touchmove',function(e){if(y0===null)return;var d=e.touches[0].clientY-y0;if(d>0)p.style.transform='translateY('+d+'px)'},{passive:true});
  p.addEventListener('touchend',function(e){if(y0===null)return;var d=e.changedTouches[0].clientY-y0;y0=null;p.style.transform='';if(d>90)closeSheet()})})();
+
+/* 29 Nov 11:15pm (owner: "aliff may have 1 theme and karen may have another … theme selection when they create or edit their profile"):
+   each player picks their PS4 theme in the Edit / Add player box. The list comes from the engine (/m/themes?room=…, the theme
+   catalog); '' = the room's default member theme, 'none' = the plain room colour. Saved straight away for an existing player; for a
+   new player it's sent once the player has been added. The PS4 puts it on that player's profile at the next Load. */
+V6.themes=[];V6.thSel=null;V6.thNew=null;
+function v6thKey(p){var k=(p&&p.theme)||'';if(!k){var d=V6.themes.filter(function(t){return t.def})[0];k=d?d.key:'none'}return k}
+function v6thName(p){if(!V6.themes.length)return '';var k=v6thKey(p),t=V6.themes.filter(function(x){return x.key===k})[0];return t?'<small class="v6tn">PS4 theme: '+esc(t.name)+'</small>':''}
+function v6thPaint(){var w=$('v6thw');if(!w)return;var on=V6.themes.length&&SH&&SH!=='crew'&&SH!=='join';w.hidden=!on;if(!on)return;
+ $('v6th').innerHTML=V6.themes.map(function(t){return '<button type="button" data-th="'+esc(t.key)+'" role="radio" aria-checked="'+(t.key===V6.thSel)+'" class="'+(t.key===V6.thSel?'on':'')+'">'+esc(t.name)+(t.def?'<small>room default</small>':'')+'</button>'}).join('')}
+openSheet=(function(o){return function(mode){o(mode);var p=M&&mode!=='new'?M.players.filter(function(x){return x.slot===mode})[0]:null;V6.thSel=mode==='new'?v6thKey(null):v6thKey(p);V6.thNew=mode==='new'?'':null;v6thPaint()}})(openSheet);
+show=(function(o){return function(r,stay){var before=M?M.players.map(function(p){return p.slot}):null;o(r,stay);
+ if(V6.thNew!==null&&before&&M&&V6.thSel){var nw=M.players.filter(function(p){return before.indexOf(p.slot)<0})[0];if(nw){var k=V6.thSel,d=V6.themes.filter(function(t){return t.def})[0];V6.thNew=null;if(!(d&&d.key===k))api({act:'player',slot:nw.slot,theme:k}).then(function(r2){if(r2.ok)o(r2,1)})}}}})(show);
