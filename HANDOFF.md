@@ -567,6 +567,15 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     name guessed) – blank/"corrupted" = no rotation. 0002 `LABKAEDEN0002000` 10,223,616 B sha 70641d20…; 0003 `LABKAEDEN0003000`
     10,616,832 B sha a2cd6294…, scene 5,522,304 B (ps4-theme). Next time Kaeden is on: `/_thdl` + `/_thinst` both, set 0003 on
     Player 3 (16c45cc9), 0002 on Player 4 (16c45cca) → owner compares.
+  - **⚠️ 2:01am owner: clean slate from the phone CRASHED THE PS4 MENU on Kaeden – error screen, and pressing back kept crashing it;
+    he thinks it's the themes.** Kaeden is off now. What the engine already has (last report 01:34): helper 1.1.163 itself did NOT
+    crash ("crashes 0"). Three clean slates: **01:27 (Player 3 + Player 4 signed in = the lab + still-twin profiles) PROBLEMS**,
+    01:31 OK, **01:34 (Player 3 = lab still signed in) PROBLEMS** – the problems logged are only "picture not reset: that profile is
+    signed in". Suspect: theme_plain (1.1.163) rewriting dc01–dc07 of a SIGNED-IN profile whose theme is on screen (here the new
+    moving-layer lab theme) → the menu reloads a theme that just vanished/changed. (The 00:17 clean slate with member themes was fine –
+    unknown who was signed in then.) **HOLD: no lab 0002/0003 install, no more theme tests on Kaeden until this is understood.**
+    When Kaeden is on: save.log theme lines ("theme: … back to the room colour") 01:27–01:34, `/_themeread`, the error code the owner
+    saw, then decide the guard (e.g. clean slate signs a profile out before touching its theme, or skips dc01 on signed-in profiles).
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
