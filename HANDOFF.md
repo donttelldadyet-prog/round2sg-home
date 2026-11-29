@@ -27,7 +27,9 @@ standing rules. Keep it short; add a rule here only when the owner asks for one.
    PS4 tile: words + timings in `design/tile.json` (live by themselves); its layout is code – send a mockup via the concerns list.
    **PS4 member theme (owner 29 Nov 7:58pm: "her claude can adhere to it"):** follow `docs/ps4-theme-design-guide.md` exactly
    (file names, sizes, the 48-frame / 6 MiB limit for animated waves, theme.xml rules) – breaking a "must" crashes the PS4 menu.
-   Files go in `design/ps4-theme/<room>/`; the function side builds and installs them.
+   **Start in `design/ps4-theme/`** (owner 29 Nov 9:44pm – created for you by function): `theme.json` (frame words, confirm button
+   per room, colours), `icons/` (9 top-row icons + glow versions, replace freely), `previews/` (design F as it looks now). Each room's
+   background video comes from the TV theme manager, not from design/. The function side builds and installs the packages.
 2. **Never edit** `worker/` (the live booking engine – bookings, payments, PS4s), `slots/`, `email/`, `menu/`, `move/`,
    `CLAUDE.md`, or the long dated notes below.
    The homepage `index.html` is the design team's (rule 1): look, wording, layout, sections, pictures – just keep the booking
