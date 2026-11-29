@@ -386,6 +386,21 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 
 **LIVE since 30 Oct 2026, on `main`.** Work on `main` from now on (the `own-booking` branch is merged and retired). The website's Book screen loads `slots/?embed=1` inside itself; payment opens in a new tab.
 
+## ⭐ 29 Nov 2026, 7:12pm – member profiles get the room's theme: Kaeden probe + first write test (owner 6:58pm "start with kaeden first")
+- Owner 6:46pm: members get their own PS4 theme, or at least copy the main profile's theme (each room has its colour). Also asked
+  about locking guest settings – answered (no Sony lock for the Settings menu; plan: helper auto-repair of key settings first,
+  menu add-on lock later, Kaeden only) – not started.
+- Kaeden has no installed theme packages (/user/themes absent) → the room colour is a built-in theme setting.
+- **Helper 1.1.158 (test channel, ps4-helper 006a5be)** – read-only `/_theme.<a>.<b>`: diffs two profiles' settings block
+  (every number 0..ffff), topmenu/conf/public.json and /system_data/priv/home/<u>/config.dat (= the same per-profile settings
+  on disk). Main (16c45cc6) vs Player 2 (16c45cc8): 26 settings differ; the theme candidates are **6401 / 6402 / 6403 =
+  main 0 / 0x2cc60 / 51 vs untouched profile 1 / 0x2cc40 / 1**. Others that differ are account/name/language (05xx, b0xx) and
+  bc03, c501, d101, dc02, dc03, 8081 (unknown – main was set up by hand). Full copy: /data/round2/theme/probe-*.txt on Kaeden.
+- **Helper 1.1.159 (test, e622b7c)** – `/_themecopy.<from>.<to>` copies 6401-6403 (never onto the main profile, not with a game
+  open, not onto a signed-in profile; old values saved to /data/round2/theme/undo-<to>.txt), `/_themeundo.<to>` puts them back.
+  **7:11pm: copied main → Player 2 on Kaeden, read back OK (0 / 183392 / 51).** Waiting for the owner to switch to Player 2 and
+  say if it shows Kaeden's theme. If not: undo, then a before/after probe with the theme changed by hand on Player 2.
+
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
   but with my gf's visual design of the loading bars" + "the green and blue circles cover the ROUND 2 logo" + "the switch from loaded
