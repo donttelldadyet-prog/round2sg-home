@@ -462,6 +462,14 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   **`/_themeread` on Kai CONFIRMS dc01 = the installed theme's content ID:** 3 profiles UP8812-CUSA05210_00-0000000000000093, 1 profile
   …094, 1 profile empty (default); dc02 0, dc03 -1 with a theme, dc06/dc07 1. So a member profile gets a theme package by writing its
   content ID into dc01 (+ dc03 -1).
+- **8:21pm owner: "build it, give me previews of your designs before we finalise it, then keep note that it should be auto installing
+  and auto updating – we need this in case we need to do some changes on all ps4s at once in future".** Previews sent (nothing built
+  or installed): animated Kaeden waves (48 frames 640x360 loop, glow in #4DB848 + thin white cores), 9 R2 line icons + 152 px green
+  glow versions, home-screen mock with the green focus highlight, top-row mock, 740x416 theme thumbnail. Generators in
+  round2-tv-launcher `ps4/theme/` (0e977c5). **REQUIREMENT: themes auto-install + auto-update on every PS4** – same pattern as the
+  tile (engine says which theme version each room should have → helper downloads the package through the engine, checks its SHA,
+  installs it in quiet time, never with guests / a game open; a new version replaces the old one; one change reaches all rooms).
+  Waiting for the owner's OK on the design before building the package.
 
 ## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
 - Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
