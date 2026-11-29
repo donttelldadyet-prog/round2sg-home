@@ -67,8 +67,8 @@ tap outside closes, scrolls inside if taller than the screen.
 - WhatsApp → `https://wa.me/6591625767?text=Hi Round2, I need help with my membership`.
 
 ## 8. Room colours (per room page)
-The whole page follows the room colour (`--ac`): Vale `#E8436A`, Atlas `#cfd2d8`, Kai `#2fb6a0`, Bella `#7b5cd6`,
-Scarlett `#d94a3a`, Kaeden `#46c25a`, Max `#e9c86f`. Room passport balls use each room's own colour; the current
+The whole page follows the room colour (`--ac`): Vale `#E8436A`, Atlas `#E9E7EF`, Kai `#24B49A`, Bella `#7A5BE0`,
+Scarlett `#F2C21B` (yellow), Kaeden `#4DB848`, Max `#E0402F` (red-orange) – same as the engine's room table. Room passport balls use each room's own colour; the current
 room's ball has a white ring.
 
 ## Needs function work (not design)
