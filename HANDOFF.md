@@ -561,6 +561,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     each its own speed/direction, small up/down drift, own alpha breathing, try a small rotation (raf angle_unit="degree") so lines
     cross; out-of-phase timings so it rarely repeats. Owner switched Kaeden off 1:37am (HDMI needed). Player 3 = lab 0001, Player 4 =
     still twin until the next clean slate.
+  - **1:45am lab 0002 + 0003 BUILT (not on Kaeden yet – it's off):** 6 wave lines, each its own actor on a 1.3x-wide 224 px strip
+    (1408x224 DXT5), own sway / up-down drift / fade (lines 1,3,5 have a soft translucent ribbon body); 40 cases × 3 s = 2-min
+    seamless cycle, trans_time 3 (motion never stops); glow breathes every 12 s. **0003 also sends `rotation="0 0 r"` ±3°** (attribute
+    name guessed) – blank/"corrupted" = no rotation. 0002 `LABKAEDEN0002000` 10,223,616 B sha 70641d20…; 0003 `LABKAEDEN0003000`
+    10,616,832 B sha a2cd6294…, scene 5,522,304 B (ps4-theme). Next time Kaeden is on: `/_thdl` + `/_thinst` both, set 0003 on
+    Player 3 (16c45cc9), 0002 on Player 4 (16c45cca) → owner compares.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
