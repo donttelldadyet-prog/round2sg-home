@@ -386,6 +386,21 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 
 **LIVE since 30 Oct 2026, on `main`.** Work on `main` from now on (the `own-booking` branch is merged and retired). The website's Book screen loads `slots/?embed=1` inside itself; payment opens in a new tab.
 
+## ⭐ 29 Nov 2026, 6:35pm – tile 0.24 on Kaeden: Karen's bar look on the working rows, faces under the name, R2 UI hand-over
+- Owner 6:27pm (photo, 0.23): "the flicker is fixed, keep as rule" → rule added to READ FIRST ("LOADING BARS"). "Use this function
+  but with my gf's visual design of the loading bars" + "the green and blue circles cover the ROUND 2 logo" + "the switch from loaded
+  saves to the debrief screen … is too jarring".
+- **Tile 0.24** (round2-tv-launcher d882643, CI green, ps4-tile 2d34379, sha 64f307c6…; on Kaeden 6:32pm via /_tile.now):
+  - Karen's .lbar look from design/membership/member-journey-v5.html (face, striped glowing track, ✓) drawn by the 0.23 function
+    (`card_rows`: board kept, one by one, loading row = helper's games; fills ease in like her .8 s width transition).
+  - Faces fly from their bar onto the label (0.7 s, slight overshoot) and sit UNDER the crew name (name lifted, `mc5_label(…, lift)`).
+  - The chip/circuit drawing is left off the loading card (it showed through the last bar).
+  - Every screen change (Scan → Loading → Ready → What happens next) hands over like an R2 UI page: old picture fades out, the new one
+    rises 24 px, 420 ms (`--r2-dur-slow`), calm ease-out.
+- Light check before (6:17pm) and after (6:34pm): 20 passed, 3 to look at (same old three), 0 failed.
+- **Preview only, not live:** member page + tile Loading screen in the R2 UI look, sent to the owner as pictures (built from
+  manager/ui/r2-ui.css + fonts; nothing pushed to design/ or deployed).
+
 ## ⭐ 29 Nov 2026, 6:30pm – tile 0.23: old profile list on the memory card (owner 6:06pm video: "loading bars keep flickering … squeeze the previous design onto the memory card")
 - Owner's video: the TV still runs **tile 0.21** (LCD "LOADING 0/5" ↔ "LOADING 0/0" every ~second) – 0.22 never installed. Likely the helper's rule: no tile update while tile-live.txt is < 10 min old (back-to-back test loads), then checks only at 2 min after start and every 30 loops.
 - **Tile 0.23** (round2-tv-launcher 3e5f7c4, CI green, released ps4-tile 936ee47, sha c585ac2c…): the pre-0.21 list (face, name, Next / Loading / Ready pill, lit one by one as the helper finishes each – same logic as draw_rows) drawn small on the memory card under its label; the loading row has a thin bar = that profile's games from the helper (prog line of tile-live.txt); the whole-load bar + "n of N profiles ready" stays under the reader. Rows are now kept for the whole Loading/Ready screen when an empty board arrives (0.22 only kept them while "busy").
