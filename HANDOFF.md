@@ -535,7 +535,13 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     (acmgr + 2 gates, checked before writing) and runs a worker inside SceRemotePlay – a wrong guess = PS4 crash/restart.
   - **Remote Play from a shop computer (chiaki-ng):** no PS4 change at all; register each PS4 once with a PIN, connect, take one
     frame, disconnect. The PS4 shows a "Remote Play" notice while connected; one Remote Play at a time per PS4.
-  - Waiting for the owner to pick.
+  - 12:42am owner picked Avcap, then 12:43am "didnt we connect remote play already? for the remote wake" – yes: Kaeden's rp.log
+    (19 Nov) holds its Remote Play registration (regist key 68046cb8, RP-Key, account 39a361706f6c6c6f, PS4-594). 12:50am owner:
+    Remote Play it is ("only for testing"). The laptop's command-line sandbox can't reach the shop network → plan = chiaki-ng app
+    on the owner's Mac, registered once with Kaeden's Add Device number, screenshot its window with computer use.
+  - **12:56am owner: PAUSED – "put into planned, not important".** systems.json entry "PS4 screenshots for testing" = planned
+    (round2-tv-launcher main). Nothing downloaded. Helper 1.1.164 (ps4-helper 9d3187e, take switched off) NOT pushed – ship it
+    with the next real helper change.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
