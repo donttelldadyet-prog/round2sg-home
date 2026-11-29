@@ -4735,6 +4735,14 @@ async function ps4Gm(env, hb, f) {   /* staff (control centre): ps4list · ps4ma
     await hb.kvSet('ps4cmd:' + id, c); return { ok: true, cmd: c };
   }
   if (act === 'ps4lookres') return { ok: true, look: await hb.kvGet('ps4look:' + ps4Id(f.id)) };
+  if (act === 'ps4shot') {   /* 29 Nov (owner: a screenshot function, "make sure the screenshots don't pile up"): helper 1.1.162 /_shot.take
+       uploads ONE picture per PS4 (saves/shot/<console>.jpg, replaced each time); reading it here deletes it (keep=1 to look again). */
+    const id = ps4Id(f.id); if (id.length < 16) return { error: 'Which PS4?' }; if (!env.SAVES) return { error: 'no storage' };
+    const k = 'saves/shot/' + id + '.jpg', o = await env.SAVES.get(k); if (!o) return { ok: true, none: true };
+    const b = new Uint8Array(await o.arrayBuffer()); if (String(f.keep || '') !== '1') await env.SAVES.delete(k);
+    let s = ''; for (let i = 0; i < b.length; i += 8192) s += String.fromCharCode.apply(null, b.subarray(i, i + 8192));
+    return { ok: true, at: o.uploaded, n: b.length, b64: btoa(s) };
+  }
   if (act === 'ps4wakekey') {   /* staff: set / clear a PS4's wake key by hand (normally stored by the registration job) */
     const id = ps4Id(f.id), key = String(f.key || '').toLowerCase(), W = (await hb.kvGet('ps4wake')) || {};
     if (id.length < 16) return { error: 'Which PS4?' };
@@ -5814,6 +5822,20 @@ async function ps4Prx(env, req, u) {
   if (sha !== info.sha256 || b.byteLength !== +info.size) return J({ error: 'file check failed' }, 502);
   return new Response(b, { headers: { 'content-type': 'application/octet-stream', 'x-r2-v': String(info.v || ''), 'x-r2-sha': sha } });
 }
+/* 29 Nov 2026 10pm (owner: "launch v1.0.1 for the member theme ps4 profile on kaeden only"): Round2 member PS4 theme packages live on
+   branch ps4-theme of round2-tv-launcher as round2_theme_<room>[_static].pkg + .json {v, sha256, size, content_id}. Helper 1.1.162
+   /_thdl.<name> fetches them here (key needed). Size + SHA checked before sending. No storage calls. Auto-update comes later. */
+async function ps4Theme(env, req, u) {
+  if (!env.PS4_KEY || req.headers.get('x-r2-ps4') !== env.PS4_KEY) return J({ error: 'no' }, 403);
+  const name = String(u.searchParams.get('name') || ''); if (!/^round2_theme_[a-z0-9_]{1,27}$/.test(name)) return J({ error: 'bad name' }, 400);
+  const t = Math.floor(Date.now() / 60e3), info = await fetch(PS4_REL + 'ps4-theme/' + name + '.json?t=' + t, { headers: { 'User-Agent': 'round2-book' } }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  if (!info || !/^[0-9a-f]{64}$/.test(info.sha256 || '') || !(+info.size > 4096 && +info.size < 64 * 1048576)) return J({ error: 'no such theme' }, 404);
+  const b = await fetch(PS4_REL + 'ps4-theme/' + name + '.pkg?v=' + encodeURIComponent(info.v || '') + '&t=' + t, { headers: { 'User-Agent': 'round2-book' } }).then((x) => x.ok ? x.arrayBuffer() : null).catch(() => null);
+  if (!b) return J({ error: 'download failed' }, 502);
+  const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  if (sha !== info.sha256 || b.byteLength !== +info.size) return J({ error: 'file check failed' }, 502);
+  return new Response(b, { headers: { 'content-type': 'application/octet-stream', 'content-length': String(b.byteLength), 'x-r2-v': String(info.v || ''), 'x-r2-sha': sha } });
+}
 async function ps4TileInfo(env, req) {
   if (!env.PS4_KEY || req.headers.get('x-r2-ps4') !== env.PS4_KEY) return J({ error: 'no' }, 403);
   const r = await ps4TileRel(); return r ? J(r) : J({ error: 'no tile release' }, 404);
@@ -6216,7 +6238,8 @@ const HANDLER = {
       if (u.pathname === '/ps4/tilecfg') return J(await ps4TileCfg(u.searchParams.get('design') || 'main'));   /* 24 Nov: the tile's words + timings from design/tile.json */
       if (u.pathname === '/ps4/tileinfo') return await ps4TileInfo(env, req);   /* helper 1.1.87: newest tile version */
       if (u.pathname === '/ps4/tilepkg' && req.method === 'POST') return await ps4TilePkg(env, req);
-      if (u.pathname === '/ps4/prx') return await ps4Prx(env, req, u);   /* helper 1.1.109: Round2 system-menu add-ons */   /* helper 1.1.87: the tile .pkg */
+      if (u.pathname === '/ps4/prx') return await ps4Prx(env, req, u);
+      if (u.pathname === '/ps4/theme') return await ps4Theme(env, req, u);   /* helper 1.1.162: member theme packages (29 Nov) */   /* helper 1.1.109: Round2 system-menu add-ons */   /* helper 1.1.87: the tile .pkg */
       if (u.pathname === '/ps4/cmd' && req.method === 'POST') return await ps4Cmd(env, req);   /* helper: waiting command? (every minute) */
       if (u.pathname === '/ps4/alive' && req.method === 'POST') return await ps4Alive(env, req);   /* helper 1.1.112: on, but busy (only while busy, ≤1/min) */
       if (u.pathname === '/ps4/done' && req.method === 'POST') return await ps4Done(env, req);
