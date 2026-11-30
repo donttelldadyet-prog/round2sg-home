@@ -15,6 +15,11 @@
 > Tick each item in DESIGN → FUNCTION CONCERNS with date + commit when done, and tell Karen.
 > **Claude 30 Nov 6pm – DONE: items 1, 2, 3** (details ticked below). Item 5 waits for the owner's member load on Kaeden (asked
 > 5:50pm), then item 4 (v5 on the TV).
+> **Claude 30 Nov ~7pm – item 4 BUILT, not on the TV yet:** tile 0.25 = save screen v5 (round2-tv-launcher ps4-helper 27674a0 + d6eab0e;
+> package on branch ps4-tile-staging). Goes to Kaeden right after the owner's member-load test (item 5), so a problem can be pinned on
+> the right version. **Karen:** the new words (CARD FOUND / Hi, {crew}! / LOADING SAVES / INSERT SAVE / READY TO PLAY / Room passport)
+> are built-in defaults for now – `design/tile/tile.json` can't change them until the engine's TILE_CFG list learns the new keys
+> (f_kick, f_title, f_sub, l_kick, l_title, l_sub, v_insc, v_loading, v_ready5, pp_title). Ask if you want that.
 
 > 📣 **MESSAGE FROM KAREN FOR THE OWNER (26 Nov 2026, 1:15am) – Claude: show him this first thing, before anything else.**
 > **"Ur gf is cool, look at what she has done. Ur gf made it. 😎"** 🎮 The member welcome flow is now **v3** – save-orb
@@ -93,7 +98,7 @@ phones) in this file or in design files.
 
 ## DESIGN → FUNCTION CONCERNS (design writes, function fixes and ticks – newest first)
 Severity: 4 blocks guests · 3 major · 2 noticeable friction · 1 polish. Format: `- [ ] sev · screen · what's wrong – why – (date, who)`.
-- [ ] 2 · PS4 tile save screen · **NEW DESIGN v5 – Karen approved for the TV (30 Nov 2pm, "make everything live")**: `design/tile/save-screen-v5.html` (interactive – Play all, tick/untick players, change room) + `save-screen-v5.png` (4 screens). Build it on the WORKING tile code – per the LOADING BARS rule this restyles `card_rows`/the board, never new bars. What changes vs 0.24:
+- [ ] (BUILT 30 Nov ~7pm, tile 0.25 – round2-tv-launcher 27674a0 + d6eab0e, CI package on ps4-tile-staging; all 6 points done, sim matches the PNG; goes to Kaeden after item 5's test, then tick) 2 · PS4 tile save screen · **NEW DESIGN v5 – Karen approved for the TV (30 Nov 2pm, "make everything live")**: `design/tile/save-screen-v5.html` (interactive – Play all, tick/untick players, change room) + `save-screen-v5.png` (4 screens). Build it on the WORKING tile code – per the LOADING BARS rule this restyles `card_rows`/the board, never new bars. What changes vs 0.24:
   1. **Scan screen: the deck is EMPTY** – dashed card outline (room colour, slow pulse) + reader screen "INSERT SAVE"; no card until a phone swipes.
   2. **Card arrives** (phone swipe / Load): the crew's card drops in from the top (~0.9 s, small overshoot), then **slides down into the deck so the gold contacts are hidden** (card ~68 px lower at 1080p), flash on the slot, reader LED on, reader says "HI, <CREW>!"; status under the QR "<name>'s phone connected"; left text "CARD FOUND / Hi, <crew>!".
   3. **Same card as the phone**: room-colour label with the crew name, 2 eyes (blink / glance), 5 bars. **Bar = slot, never shifts**: bar 1 room profile (room colour), bar 2 player 1 #00b4ff, bar 3 player 2 #ffd400, bar 4 player 3 #00e676, bar 5 player 4 #a259ff; an unticked/absent player's bar stays empty (dark).
