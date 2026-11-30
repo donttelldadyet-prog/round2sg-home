@@ -585,6 +585,24 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     unknown who was signed in then.) **HOLD: no lab 0002/0003 install, no more theme tests on Kaeden until this is understood.**
     When Kaeden is on: save.log theme lines ("theme: … back to the room colour") 01:27–01:34, `/_themeread`, the error code the owner
     saw, then decide the guard (e.g. clean slate signs a profile out before touching its theme, or skips dc01 on signed-in profiles).
+  - **CAUSE FOUND 30 Nov 1:35pm (owner 1:29pm "check why kaeden ps was crashed yesterday"), from save.log + round2_shell12.txt:**
+    1. 01:27:40 clean slate with 0 games → state running→done in ~1 s. The menu add-on only looks once a second when idle → it
+       NEVER SAW the run (its log has nothing at 01:27 or 01:34): no PS-button lock, nobody logged out.
+    2. 01:27:53 so Player 3 (lab theme, on screen) + Player 4 (still twin) were still signed in when 1.1.163's theme reset rewrote
+       their dc01–07 – save.log "signed in 1". EVERY other theme change ever made was "signed in 0" and fine.
+    3. 01:31:55 next clean slate, add-on caught it; 01:31:56 it called the PS menu's own LogoutAll – its LAST line until today's
+       boot (no "logged everyone out", no "3 s after log-out") → the PS4 menu died inside the log-out of profiles whose theme had
+       been swapped under them. 01:34 the menu (and add-on) had restarted/were gone → again nobody logged out (Player 3 signed in).
+    Not the helper (crashes 0) and not the lab theme's moving layers as such (it displayed fine for 10+ minutes).
+  - **FIX = helper 1.1.165 (ps4-helper 69406bc, ps4-test 0a6e43e, sha 1e07a987…), on Kaeden 13:38 via ps4update ch=test:**
+    theme_member/theme_plain/theme_set_cid never write a SIGNED-IN profile's theme – the change waits in
+    /data/round2/theme/pend-<user> and is made the first housekeeping minute after the sign-out ("theme: … is signed in - left as it
+    is"); a session reset stays "running" ≥4 s while the add-on is alive so the add-on always locks + logs out. Also carries 1.1.164
+    (/_shot.take off). Light check after: 20 ok, 4 look-at (all old: Kaeden TV 26 days silent, kai/max TV app, vale/max old
+    clean-slate lines), 0 failed. (No "before" check was run – my miss.)
+  - Still to do: a deliberate test with the owner at Kaeden – theme on Player 3 while signed out, sign in, clean slate from the phone
+    → expect "left as it is", add-on log "clean slate started" + log-out, no crash, and the pending change done a minute later.
+    Lab 0002/0003 hold lifts after that test.
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
