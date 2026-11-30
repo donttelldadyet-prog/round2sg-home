@@ -6,7 +6,7 @@
 >    deploy with keep_bindings incl. r2_bucket, check a 24 Dec quote shows $69/$99/$129, and check SimplyBook can't sell off-peak that day.
 > 2. **"You're booked!" details alignment**: labels vs values crooked (dl baseline + fixed label column).
 > 3. **"How easy was booking?" card** on You're Booked (prototype https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp), answers to
->    a Feedback section in the control centre.
+>    a Feedback section in the control centre. HTML: `design/booking/booking-feedback.html`.
 > 4. **PS4 save screen v5 onto the TV** (approved 30 Nov 2pm), plus the TV side of the v6 card bars.
 > 5. **Confirm tile 0.23 fixed "LOADING 0/5" on a real TV.**
 > **LATER (Karen 4:21pm: "can do later"):** install helper fix 1.1.157; member page status badges; crew-settings panels
@@ -177,7 +177,7 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 **"How easy was booking?" card on You're Booked (Karen, 30 Nov 2026 4pm – design approved, ready to build)**
 - [ ] 2 · "You're booked!" page (`move/index.html`, book.round2.sg/move?ref=…&new=1) + engine + control centre ·
   Owner wants ONE question right after paying. Design (prototype, copy its look and words exactly):
-  https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp – project doc `website/booking-feedback.md`.
+  https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp – **HTML file: `design/booking/booking-feedback.html`** (copy its `.fb` CSS, markup and script; the yellow bar is test-only) – project doc `website/booking-feedback.md`.
   - Card under the ticket, above the 4 buttons: "QUICK ONE" + small "Skip"; "How easy was booking?" with 3 boxes HARD / OKAY /
     EASY (memory-card faces in the room colour). EASY → saved, thank-you, card fades after ~4 s. HARD/OKAY → score saved at once,
     optional box opens ("What was hard? (optional)" / "What could be easier? (optional)", max 500 chars) + SEND → thank-you.
