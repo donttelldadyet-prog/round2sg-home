@@ -144,6 +144,15 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   Log out; every sheet closes by pulling it down. Players: tap name = edit (name + picture, Remove), tap badge = skip, Add a player (max 4).
 - [ ] 1 · engine/ops (suggested) · WhatsApp/SMS reminder ~7 days before expiry; Gold/Platinum tiers still unpriced (left out of v5).
 
+**24 Dec 2026 at peak rate (Karen, 30 Nov 2026 1:35pm)**
+- [ ] 3 · pricing (book.round2.sg engine, and anywhere else that decides peak/off-peak, e.g. SimplyBook peak/off-peak services) ·
+  Owner wants **Thu 24 Dec 2026 (Christmas Eve) charged at the peak (Fri–Sun) rate**. Thursday is normally off-peak and Google's
+  SG holiday calendar doesn't list Christmas Eve. Engine: add it to `EXTRA_PH` in `worker/round2-book.js` line 12 →
+  `const EXTRA_PH = ['2026-12-24'];` (holidays() already merges it, so quotes/receipts show Peak), deploy with keep_bindings
+  (r2_bucket!), then check a 24 Dec quote shows peak prices (Netflix $69 / Deluxe $99 / VIP $129, Early Bird on a peak day).
+  Also check the SimplyBook side so a guest booking there on 24 Dec can't pick the off-peak service. – guests would pay the
+  wrong (lower) price on a busy day – (30 Nov, design – can't edit worker/ or deploy)
+
 **Booking confirmation alignment (Karen, 26 Nov 2026 6:40pm, phone screenshot of a Maximillion booking)**
 - [ ] 1 · "You're booked!" page (book.round2.sg, `worker/round2-book.js` ~line 3250 and the same card in `move/index.html` line 8) ·
   The Name / Date / Time / Length / Guests / Paid / Ref rows look crooked: the small grey labels (13px) sit at the top of each
