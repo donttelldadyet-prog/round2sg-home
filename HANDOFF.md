@@ -9,7 +9,7 @@
 >    a Feedback section in the control centre. HTML: `design/booking/booking-feedback.html`.
 > 4. **PS4 save screen v5 onto the TV** (approved 30 Nov 2pm), plus the TV side of the v6 card bars.
 > 5. **Confirm tile 0.23 fixed "LOADING 0/5" on a real TV.**
-> 6. **NEW 30 Nov 6:26pm (Karen): 28, 29, 30, 31 Dec 2026 at peak too** ("festive peak 24 Dec – 1 Jan"). Same as item 1:
+> 6. ✅ **DONE 30 Nov ~6:45pm (engine 5cd2e329)** – **NEW 30 Nov 6:26pm (Karen): 28, 29, 30, 31 Dec 2026 at peak too** ("festive peak 24 Dec – 1 Jan"). Same as item 1:
 >    add `'2026-12-28','2026-12-29','2026-12-30','2026-12-31'` to `EXTRA_PH`, SimplyBook special days (peak open, off-peak closed),
 >    check quotes. **Bookings already made for those dates at off-peak keep their price.** Details in CONCERNS below.
 > **LATER (Karen 4:21pm: "can do later"):** install helper fix 1.1.157; member page status badges; crew-settings panels
@@ -198,7 +198,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - Add a System check step (Light) for it. – owner wants to learn where booking is hard – (30 Nov, design)
 
 **28–31 Dec 2026 at peak rate – "festive peak 24 Dec – 1 Jan" (Karen, 30 Nov 2026 6:26pm)**
-- [ ] 3 · pricing (engine + SimplyBook) · Owner wants **Mon 28, Tue 29, Wed 30, Thu 31 Dec 2026** at the peak (Fri–Sun) rate, so the
+- [x] (DONE 30 Nov ~6:45pm – SimplyBook special days 28/29/30/31 Dec 2026 first: peak 29/37/38 open 11:15–23:15, off-peak
+  28/35/36 day off (read back: all 24 special, as set); THEN engine **5cd2e329** (repo 196e240) `EXTRA_PH` += the four dates,
+  deployed with keep_bindings incl. r2_bucket – 27 bindings, 3 crons. Quotes 8pm 3 h: Vale 28 Dec $69, Kai 29 Dec $99, Max
+  30 Dec $129, Vale/Kai 31 Dec $69/$99; Mon 4 Jan 2027 Vale $49. Existing bookings untouched. Full check 49/3/0 (SimplyBook
+  ~4,600 requests before it). Note: the quote marks these days `ph: true` like 24 Dec.)
+  3 · pricing (engine + SimplyBook) · Owner wants **Mon 28, Tue 29, Wed 30, Thu 31 Dec 2026** at the peak (Fri–Sun) rate, so the
   whole week Christmas Eve → New Year's Day is peak (25–27 Dec are Fri–Sun, 1 Jan is a public holiday – already peak). Same method as
   24 Dec: SimplyBook special days first (peak services open, off-peak closed – Kaeden stays blocked), then `EXTRA_PH` += the four dates,
   deploy with keep_bindings incl. r2_bucket, quote check (e.g. Vale $69, Kai $99, Max $129 on 29 Dec; Mon 4 Jan 2027 back to $49).
