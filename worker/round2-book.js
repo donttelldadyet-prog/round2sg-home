@@ -9,7 +9,7 @@ import { DurableObject } from 'cloudflare:workers';
 
 const SB = 'https://user-api.simplybook.asia';
 const ICS = 'https://calendar.google.com/calendar/ical/en.singapore%23holiday%40group.v.calendar.google.com/public/basic.ics';
-const EXTRA_PH = ['2026-12-24'];           // in-lieu days Google hasn't listed yet, e.g. '2027-02-08' · 24 Dec 2026 Christmas Eve at peak (owner via Karen 30 Nov)
+const EXTRA_PH = ['2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'];   // in-lieu days Google hasn't listed yet, e.g. '2027-02-08' · festive peak 24 Dec – 1 Jan 2026: Christmas Eve + Mon–Thu 28–31 Dec at peak (Karen 30 Nov; 25–27 Dec are Fri–Sun, 1 Jan is a PH)
 const ROOMS = { 5: ['Vale', 'netflix'], 7: ['Kaeden', 'netflix'], 8: ['Scarlett', 'netflix'], 9: ['Kai', 'deluxe'], 10: ['Bella', 'deluxe'], 12: ['Atlas', 'deluxe'], 11: ['Max', 'vip'] };
 const SVC = { netflix: { off: 28, peak: 29, eb: 32 }, deluxe: { off: 35, peak: 37, eb: 33 }, vip: { off: 36, peak: 38, eb: 34 } };
 const MIRROR = { 5: 12, 12: 5 };
