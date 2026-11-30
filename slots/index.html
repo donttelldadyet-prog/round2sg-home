@@ -366,6 +366,9 @@ h3.nm, .nm { color: var(--rc); }
   .dayhd #toToday { font-size: 8px; letter-spacing: .02em; padding: 6px 6px; }
 }
 @media (max-width: 360px) { .views button { font-size: 7px; letter-spacing: 0; padding: 10px 3px; } }
+/* holiday season tag (Karen 30 Nov: 24–31 Dec at peak) */
+.picked:has(.hs) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
+.picked .hs { margin-left: auto; font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #F2C21B; border: 1px solid rgba(242,194,27,.5); padding: 3px 7px; white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -612,11 +615,11 @@ h3.nm, .nm { color: var(--rc); }
       var d = calM + '-' + ('0' + dd).slice(-2), wd = (start + dd - 1) % 7, past = d < today, peak = wd >= 4 || PH[d];
       h += '<button type="button" data-d="' + d + '" class="' + (peak ? 'pk' : '') + (d === today ? ' td' : '') + '" aria-pressed="' + (d === day) + '"' + (past ? ' disabled' : '') + ' aria-label="' + (d === today ? 'Today, ' : '') + dayLabel(d) + (PH[d] ? ', public holiday' : '') + '">' + dd + (d === today ? '<small>TODAY</small>' : '') + '</button>';
     }
-    h += '</div><div class="ft"><span><i></i>Peak day (Fri–Sun, public holidays)</span>' + '' + '</div>';
+    h += '</div><div class="ft"><span><i></i>Peak day (Fri–Sun, public holidays' + (calM === '2026-12' ? ', holiday season 24–31 Dec' : '') + ')</span>' + '' + '</div>';
     $('days').innerHTML = h;
     /* the chosen day, confirmed under the calendar: "✓ You picked Today · Sat 7 Nov" */
     $('picked').hidden = !day;
-    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' : '';
+    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs">🎄 Holiday season · peak rate</em>' : '') : '';
     $('toToday').hidden = calM === first && day === today;
   }
   function dayLabel(d) { var dt = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()]; }
