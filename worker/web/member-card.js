@@ -153,7 +153,9 @@ function v6state(){var ph=v6ph(),none=!Object.keys(TICK).some(function(k){return
  var h=!LIVE?'SCAN THE CODE ON THE TV TO LOAD':none?'TICK A PLAYER TO LOAD':'HOLD & SWIPE UP TO LOAD';$('v6h2').textContent=h;$('v6hint').textContent=!LIVE?'':none?'TICK A PLAYER TO LOAD':'SWIPE UP TO LOAD'}
 /* 5 light boxes = the 5 rows (room profile + 4 players): ticked = that player's colour, new ones flicker on */
 function v6bars(){if(!M)return;var C=v6cols(),rows=[].slice.call(document.querySelectorAll('#pls .pl[data-s]')),first=V6.lit===null,now=[],h='';
- for(var n=0;n<5;n++){var r=rows[n],k=r&&r.dataset.s,on=r&&TICK[k];if(on){var c=C[k]||C.main;now.push(k);var nw=first||V6.lit.indexOf(k)<0;h+='<i class="on'+(nw?' flk':'')+'" style="--g:'+c+(first?';animation-delay:'+(n*.18+.3)+'s':'')+'"></i>'}else h+='<i></i>'}
+ /* 30 Nov (Karen 1:58pm): each bar keeps its own spot – bar 1 = room profile, bar 2–5 = player 1–4 by SLOT number (not row), an unticked or removed player leaves an empty bar */
+ var B=['','','','',''];rows.forEach(function(r){var k=r.dataset.s,n=k==='main'?0:(+String(k).slice(1)||0);if(n<0||n>4||!TICK[k])return;var c=C[k]||C.main;now.push(k);var nw=first||V6.lit.indexOf(k)<0;B[n]='<i class="on'+(nw?' flk':'')+'" style="--g:'+c+(first?';animation-delay:'+(n*.18+.3)+'s':'')+'"></i>'});
+ for(var n=0;n<5;n++)h+=B[n]||'<i></i>';
  V6.lit=now;document.querySelectorAll('.v6mc .v6bk').forEach(function(k){k.innerHTML=h})}
 function v6can(from){if(V6.sent||LD)return false;if(!LIVE){v6toast('Scan the code on the TV first',from);v6shake(from);return false}
  if(v6ph().classList.contains('v6none')){v6toast('Tick at least one player first',from);v6shake(from);return false}return true}
