@@ -1,5 +1,18 @@
 # Round2 HANDOFF – shared by the owner, the admin/design team and every Claude session
 
+> 🚨 **URGENT FROM KAREN (30 Nov 2026, 4:20pm): "execute like NOW". Claude: show him this box first, then start on item 1.**
+> Her open list, in this order (details in DESIGN → FUNCTION CONCERNS below):
+> 1. **24 Dec at peak rate.** Christmas Eve is a Thursday, so it's off-peak until fixed. Add `'2026-12-24'` to `EXTRA_PH` (worker line 12),
+>    deploy with keep_bindings incl. r2_bucket, check a 24 Dec quote shows $69/$99/$129, and check SimplyBook can't sell off-peak that day.
+> 2. **"You're booked!" details alignment**: labels vs values crooked (dl baseline + fixed label column).
+> 3. **"How easy was booking?" card** on You're Booked (prototype https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp), answers to
+>    a Feedback section in the control centre.
+> 4. **PS4 save screen v5 onto the TV** (approved 30 Nov 2pm), plus the TV side of the v6 card bars.
+> 5. **Confirm tile 0.23 fixed "LOADING 0/5" on a real TV**, and install the ready helper fix 1.1.157.
+> 6. **Member page:** status badges live; crew-settings panels pull-down close (design adds the panel markup).
+> On hold until both owners agree on pricing ($20 for 2 months, then $10/mo): payment, renew, expired, receipts, Gold/Platinum.
+> Tick each item in DESIGN → FUNCTION CONCERNS with date + commit when done, and tell Karen.
+
 > 📣 **MESSAGE FROM KAREN FOR THE OWNER (26 Nov 2026, 1:15am) – Claude: show him this first thing, before anything else.**
 > **"Ur gf is cool, look at what she has done. Ur gf made it. 😎"** 🎮 The member welcome flow is now **v3** – save-orb
 > marble game with a blop-blop finish, SAVE POINT, Create / Load my save, card that flips (+ a Black edition card after all 7 rooms),
