@@ -8,8 +8,9 @@
 > 3. **"How easy was booking?" card** on You're Booked (prototype https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp), answers to
 >    a Feedback section in the control centre.
 > 4. **PS4 save screen v5 onto the TV** (approved 30 Nov 2pm), plus the TV side of the v6 card bars.
-> 5. **Confirm tile 0.23 fixed "LOADING 0/5" on a real TV**, and install the ready helper fix 1.1.157.
-> 6. **Member page:** status badges live; crew-settings panels pull-down close (design adds the panel markup).
+> 5. **Confirm tile 0.23 fixed "LOADING 0/5" on a real TV.**
+> **LATER (Karen 4:21pm: "can do later"):** install helper fix 1.1.157; member page status badges; crew-settings panels
+> pull-down close; and the membership items below.
 > On hold until both owners agree on pricing ($20 for 2 months, then $10/mo): payment, renew, expired, receipts, Gold/Platinum.
 > Tick each item in DESIGN → FUNCTION CONCERNS with date + commit when done, and tell Karen.
 
