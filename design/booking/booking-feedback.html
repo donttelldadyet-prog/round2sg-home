@@ -109,7 +109,65 @@ table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px das
 .proto{position:sticky;top:0;z-index:9;background:#F2C21B;color:#0b0914;font:600 13px 'Chakra Petch',sans-serif;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 .proto button{font:600 12px 'Chakra Petch';border:1px solid #0b0914;background:transparent;padding:4px 8px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style id="fb-cute">
+/* ===== CUTE pass (Karen 30 Nov 4:58pm "make it cutee") – overrides the card above ===== */
+.fb{border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rc) 10%,#0b0914),#0b0914 60%)}
+.fb .fbq{font-size:19px}
+.fb .fbq2{display:block;font-size:12px;font-weight:400;color:var(--mu);margin-top:2px}
+.fb .fbopts{gap:10px}
+.fb .fbo{border-radius:14px;padding:16px 6px 12px;gap:10px;background:#120f1b;transition:border-color .2s,background .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.fb .fbo:hover{transform:translateY(-2px)}
+.fb .fbo.on{transform:translateY(-3px);box-shadow:0 10px 22px -12px var(--rc)}
+/* the face: rounder, rosy cheeks, a little mouth, a gentle idle bob */
+.fb .fbf{position:relative;width:64px;height:46px;border-radius:12px;flex-direction:column;gap:3px;animation:fbbob 2.6s ease-in-out infinite}
+.fb .fbo[data-v="2"] .fbf{animation-delay:.25s}.fb .fbo[data-v="3"] .fbf{animation-delay:.5s}
+@keyframes fbbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.fb .fbf>i{position:absolute;top:13px;left:20px}.fb .fbf>i+i{left:auto;right:20px}
+.fb .fbo[data-v="1"] .fbf>i{top:16px}
+.fb .fbo[data-v="2"] .fbf>i{top:17px}
+.fb .fbo[data-v="3"] .fbf>i{top:14px}
+.fb .fbmo{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:block}
+.fb .fbo[data-v="1"] .fbmo{width:12px;height:6px;border:2.5px solid #120f16;border-bottom:0;border-radius:8px 8px 0 0;top:30px}
+.fb .fbo[data-v="2"] .fbmo{width:10px;height:2.5px;background:#120f16;border-radius:2px;top:31px}
+.fb .fbo[data-v="3"] .fbmo{width:14px;height:7px;background:#120f16;border-radius:0 0 9px 9px;top:28px}
+.fb .fbck{position:absolute;top:24px;left:9px;width:9px;height:5px;border-radius:50%;background:#ff8fb0;opacity:.75;text-decoration:none}
+.fb .fbck.r{left:auto;right:9px}
+.fb .fbo[data-v="1"] .fbck{opacity:.35}
+/* HARD: a little sweat drop */
+.fb .fbsw{position:absolute;top:4px;right:6px;width:6px;height:8px;background:#9fd8ff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(15deg);text-decoration:none;animation:fbsw 2.2s ease-in infinite}
+@keyframes fbsw{0%,40%{opacity:0;transform:translateY(-2px) rotate(15deg)}55%{opacity:1}100%{opacity:0;transform:translateY(8px) rotate(15deg)}}
+/* EASY: twinkly sparkles */
+.fb .fbsp{position:absolute;top:-6px;right:-6px;width:8px;height:8px;background:#fff;text-decoration:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fbtw 1.6s ease-in-out infinite}
+.fb .fbsp.b{top:auto;bottom:-4px;right:auto;left:-6px;width:6px;height:6px;animation-delay:.8s}
+@keyframes fbtw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+/* tap: squish + bounce */
+.fb .fbo.pop .fbf{animation:fbpop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fbpop{0%{transform:scale(1)}25%{transform:scale(1.18,.82)}55%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
+.fb .fbopts.done .fbo:not(.on){opacity:.4;filter:saturate(.6)}
+/* hearts burst on EASY */
+.fbh{position:absolute;width:10px;height:9px;pointer-events:none;z-index:3;background:#ffc2d6;filter:drop-shadow(0 0 4px rgba(255,140,180,.8));clip-path:path('M5 9 0 4C-1 2 0 0 2.5 0 4 0 5 1.5 5 1.5S6 0 7.5 0C10 0 11 2 10 4Z');animation:fbh .9s ease-out forwards}
+@keyframes fbh{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1);opacity:0}}
+/* comment box + thank you */
+.fb textarea{border-radius:12px}
+.fb .btn{border-radius:12px}
+.fb .fbty .fbf{width:50px;height:36px;border-radius:10px;animation:fbhop .7s cubic-bezier(.3,1.6,.5,1) 2}
+.fb .fbty .fbf>i{top:11px;left:15px}.fb .fbty .fbf>i+i{left:auto;right:15px}
+.fb .fbty .fbmo{width:12px;height:6px;background:#120f16;border-radius:0 0 8px 8px;top:21px}
+.fb .fbty .fbck{top:18px;left:6px;width:7px;height:4px}.fb .fbty .fbck.r{left:auto;right:6px}
+@keyframes fbhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.fb *{animation:none!important}}
+</style>
+<script>
+/* cute pass: squish the face you tap, and pop little hearts when it's EASY */
+document.addEventListener('DOMContentLoaded',function(){var o=document.getElementById('opts');if(!o)return;
+o.addEventListener('click',function(e){var b=e.target.closest('.fbo');if(!b)return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');
+ if(b.dataset.v==='3'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){var f=b.querySelector('.fbf'),r=f.getBoundingClientRect(),c=document.getElementById('fb').getBoundingClientRect();
+  for(var k=0;k<9;k++){var h=document.createElement('span');h.className='fbh';var a=(k/9)*Math.PI*2-Math.PI/2,d=38+Math.random()*18;
+   h.style.left=(r.left-c.left+r.width/2-5)+'px';h.style.top=(r.top-c.top+r.height/2-4)+'px';h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-8+'px');
+   document.getElementById('fb').appendChild(h);setTimeout(function(x){return function(){x.remove()}}(h),950)}}
+},true)});
+</script>
+</head><body>
 <div class="proto">PROTOTYPE · booking feedback <button onclick="reset()">Reset card</button><span id="rc"></span></div>
 <main>
 <section id="s-home">
@@ -121,15 +179,15 @@ table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px das
 <div class="fb" id="fb" role="region" aria-label="Booking feedback">
  <div class="ask">
   <h2>QUICK ONE <button class="fbx" id="skip" type="button">Skip</button></h2>
-  <p class="fbq">How easy was booking?</p>
+  <p class="fbq">How easy was booking? <span class="fbq2">tap a face</span></p>
   <div class="fbopts" id="opts" role="radiogroup" aria-label="How easy was booking?">
-   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="1"><span class="fbf"><i></i><i></i></span>Hard</button>
-   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="2"><span class="fbf"><i></i><i></i></span>Okay</button>
-   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="3"><span class="fbf"><i></i><i></i></span>Easy</button>
+   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="1"><span class="fbf"><u class="fbsw"></u><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span>Hard</button>
+   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="2"><span class="fbf"><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span>Okay</button>
+   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="3"><span class="fbf"><u class="fbsp"></u><u class="fbsp b"></u><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span>Easy</button>
   </div>
   <div class="fbm" id="more"><label for="fbt" id="fbl">What was confusing? (optional)</label><textarea id="fbt" maxlength="500" placeholder="e.g. couldn’t find the time I wanted"></textarea><button class="btn" id="send" type="button">SEND</button></div>
  </div>
- <div class="fbty" aria-live="polite"><span class="fbf"><i></i><i></i></span><span id="tyt">Thanks – that helps us make booking easier.</span></div>
+ <div class="fbty" aria-live="polite"><span class="fbf"><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span><span id="tyt">Thanks – that helps us make booking easier.</span></div>
 </div>
 
 <div class="grid">
