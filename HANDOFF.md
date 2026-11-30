@@ -13,13 +13,8 @@
 > pull-down close; and the membership items below.
 > On hold until both owners agree on pricing ($20 for 2 months, then $10/mo): payment, renew, expired, receipts, Gold/Platinum.
 > Tick each item in DESIGN → FUNCTION CONCERNS with date + commit when done, and tell Karen.
-> **Claude 30 Nov 5:15pm – where it stands:** item 2 move page LIVE (dfa3efc: 72px label column, baseline, line-height 1.4, even
-> chips); the same dl fix for the engine ticket + item 1 (`EXTRA_PH = ['2026-12-24']`) are written but NOT deployed – waiting to
-> check SimplyBook first: on a peak day the engine books the PEAK services 29/37/38, which normally run Fri–Sun only; if they are
-> closed on Thu 24 Dec the board would show every room full that day (needs the built-in browser – my sandbox can't reach
-> SimplyBook). Item 3: prototype link (claude.ai/artifact/J2jLJAA1…) isn't readable from this session and project doc
-> website/booking-feedback.md doesn't exist – **Karen: please put the prototype HTML in design/ (e.g. design/booking-feedback.html)**
-> so the card copies it exactly.
+> **Claude 30 Nov 6pm – DONE: items 1, 2, 3** (details ticked below). Item 5 waits for the owner's member load on Kaeden (asked
+> 5:50pm), then item 4 (v5 on the TV).
 
 > 📣 **MESSAGE FROM KAREN FOR THE OWNER (26 Nov 2026, 1:15am) – Claude: show him this first thing, before anything else.**
 > **"Ur gf is cool, look at what she has done. Ur gf made it. 😎"** 🎮 The member welcome flow is now **v3** – save-orb
@@ -175,7 +170,12 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 - [ ] 1 · engine/ops (suggested) · WhatsApp/SMS reminder ~7 days before expiry; Gold/Platinum tiers still unpriced (left out of v5).
 
 **"How easy was booking?" card on You're Booked (Karen, 30 Nov 2026 4pm – design approved, ready to build)**
-- [ ] 2 · "You're booked!" page (`move/index.html`, book.round2.sg/move?ref=…&new=1) + engine + control centre ·
+- [x] (LIVE 30 Nov 5:30pm – move page 771010b: Karen's cute card copied from design/booking/booking-feedback.html (ids fb*), shown only
+  with ?new=1, not on test bookings, once per ref (localStorage r2.fb.<ref>; Skip counts too); engine **17489a02** POST /move/fb (first
+  answer per ref kept, text may be added once, 400 on bad input, list of 400 in DO key 'fb') + staff action fblist; control centre
+  Website › Feedback (round2-tv-launcher 36a6e0b) + Light check step "Booking feedback". Checked at 390px on the live page: looks like
+  the prototype; HARD → score sent at once, box opens "What was hard?", SEND adds the text, thank-you, remembered (sending stubbed –
+  no test answer written, so the first REAL answer is the first real write).) 2 · "You're booked!" page (`move/index.html`, book.round2.sg/move?ref=…&new=1) + engine + control centre ·
   Owner wants ONE question right after paying. Design (prototype, copy its look and words exactly):
   https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp – **HTML file: `design/booking/booking-feedback.html`** (copy its `.fb` CSS, markup and script; the yellow bar is test-only) – project doc `website/booking-feedback.md`.
   - Card under the ticket, above the 4 buttons: "QUICK ONE" + small "Skip"; "How easy was booking?" with 3 boxes HARD / OKAY /
@@ -190,7 +190,14 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - Add a System check step (Light) for it. – owner wants to learn where booking is hard – (30 Nov, design)
 
 **24 Dec 2026 at peak rate (Karen, 30 Nov 2026 1:35pm)**
-- [ ] 3 · pricing (book.round2.sg engine, and anywhere else that decides peak/off-peak, e.g. SimplyBook peak/off-peak services) ·
+- [x] (DONE 30 Nov 5:45pm – SimplyBook special day 24 Dec 2026: peak 29/37/38 open 11:15–23:15, off-peak 28/35/36 day off
+  (public API checked: off-peak no times in any room, peak 11:15–23:15 in every room but Kaeden – renovation); THEN engine
+  **45a5e503** (repo 378def0) `EXTRA_PH = ['2026-12-24']`. Quote 24 Dec: Vale $69, Kai $99, Max $129, all free; Thu 17 Dec stays $49.
+  Control centre + availability board take peak from the engine/SimplyBook – nothing else to change. Full check 48/4/0.
+  **How (for next time):** SimplyBook admin signed in → `GET /v2/rest/worktime/special/service/<id>/date/<yyyy-mm-dd>` →
+  `PUT` the SAME url with that whole object changed (start_time/end_time "HH:MM:SS", is_day_off, special:1, data_source:null) –
+  a partial body says success and saves nothing. Never press "Done" in the day dialog after: it re-saves its own 11:00–24:00.)
+  3 · pricing (book.round2.sg engine, and anywhere else that decides peak/off-peak, e.g. SimplyBook peak/off-peak services) ·
   Owner wants **Thu 24 Dec 2026 (Christmas Eve) charged at the peak (Fri–Sun) rate**. Thursday is normally off-peak and Google's
   SG holiday calendar doesn't list Christmas Eve. Engine: add it to `EXTRA_PH` in `worker/round2-book.js` line 12 →
   `const EXTRA_PH = ['2026-12-24'];` (holidays() already merges it, so quotes/receipts show Peak), deploy with keep_bindings
@@ -199,7 +206,7 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   wrong (lower) price on a busy day – (30 Nov, design – can't edit worker/ or deploy)
 
 **Booking confirmation alignment (Karen, 26 Nov 2026 6:40pm, phone screenshot of a Maximillion booking)**
-- [ ] 1 · "You're booked!" page (book.round2.sg, `worker/round2-book.js` ~line 3250 and the same card in `move/index.html` line 8) ·
+- [x] (DONE 30 Nov – move page dfa3efc (live from GitHub), engine ticket 17489a02 / repo 6b602e4: 72px label column, baseline, line-height 1.4, chips flex + equal height; checked at 390px) 1 · "You're booked!" page (book.round2.sg, `worker/round2-book.js` ~line 3250 and the same card in `move/index.html` line 8) ·
   The Name / Date / Time / Length / Guests / Paid / Ref rows look crooked: the small grey labels (13px) sit at the top of each
   row while the values are bigger (Time is extra big, Ref is pixel font), so labels and values don't line up. Owner asked to align
   them. Suggested CSS (both files): `dl{align-items:baseline;grid-template-columns:72px 1fr;row-gap:10px}` and give `.ref` a
