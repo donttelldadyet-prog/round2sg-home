@@ -623,6 +623,14 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     v6bars. Light check after: 20 ok, 4 old look-ats, 0 failed. (Owner didn't run the check before – mine skipped too.)
   - Lab 0002 + 0003 downloaded + installed on Kaeden (task 387, listing shows both). **Player 4 (16c45cca) = 0003 (tilt ±3°)**.
     Player 3 was signed in → 0002 not set yet (never touch a signed-in profile's theme).
+  - **3:03pm owner: "player 4 shows the tilt"** → `rotation="0 0 r"` on an actor in a case (+ trans_time) WORKS on 13.50. Layered
+    themes = sharp still base + separate wave/ribbon layers that slide, drift, fade AND tilt. Owner on member page: sounds on profile
+    taps work; wants sounds for hold + swipe, "digital cute or arcady".
+  - **Engine 803b49ab (live, 27/3; MEM3_MC_SHA 86c6b35d, member-card.js 631ff82):** pick-up boop-bip (triangle 660/990), a square
+    note per fifth of the swipe (C D E G A), ready sparkle (1047/1319/1568), send zip (sweep 300→1800 Hz .28 s), let-go bwoop (520→330).
+  - ⚠️ **Lesson:** deployed before raw.githubusercontent served the new member-card.js → hash mismatch → the page ran the do-nothing
+    fallback (old crew card) for ~3 min until the engine's 1-minute retry. **Before a MEM3_MC_SHA deploy, fetch the raw file and
+    check its SHA-256 matches first.**
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
