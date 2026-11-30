@@ -34,6 +34,12 @@
 > **NEW 27 Nov 12:40am – the PS4 save screen redesigned to match:** https://raw.githack.com/donttelldadyet-prog/round2sg-home/76f70c36bcc5ee4221563f809e746c741f329cd5/design/tile/save-screen-v2.html
 > (Owner: delete this box once you've seen it.)
 
+> 🎄 **1 Dec 2026, 12:10am – Karen's holiday-season peak tag is LIVE on the booking page** (owner: "make this design live"). Branch
+> `slots-holiday` (db982f6, `slots/index.html` only) fast-forwarded into `main`: picking 24–31 Dec shows a gold "🎄 Holiday season · peak rate"
+> tag in the "You picked" box, and in December the calendar key reads "Peak day (Fri–Sun, public holidays, holiday season 24–31 Dec)".
+> Checked before merging at 375px: 24 Dec → tag + Vale $69 / Deluxe $99 (engine EXTRA_PH); Thu 17 Dec → no tag. Display only – no engine,
+> SimplyBook or price change. The dates are written into the page, so the tag stops by itself after 31 Dec (1 Jan stays peak as a public holiday).
+
 ## READ FIRST – rules for everyone (owner, design, every Claude)
 **Who uses this file:** the owner and his Claude sessions (engine, PS4s, control centre, website), and the admin/design
 team (the owner's girlfriend) and her Claude for the look of things. Newest notes are lower down, by date; this box is the
