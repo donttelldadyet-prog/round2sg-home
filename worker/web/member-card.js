@@ -143,7 +143,7 @@ function v6build(){if(V6.on)return;var si=$('s-in'),ph=v6ph();if(!si||!ph)return
  $('v6slot').onclick=function(){if(v6ph().classList.contains('v6ok')&&!LD)v6unsend()};
  v6drag($('v6card'));v6drag($('v6dk'));
  $('v6card').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(v6can($('v6card')))v6send()}});
- var ov=$('v6ov');ov.addEventListener('pointerdown',function(e){if(V6.sent)return;V6.drag=true;try{ov.setPointerCapture(e.pointerId)}catch(_){}V6.y0=e.clientY;V6.dy=0;V6.t0=performance.now();$('v6big').classList.add('drag')});
+ var ov=$('v6ov');ov.addEventListener('pointerdown',function(e){if(V6.sent)return;V6.drag=true;V6STEP=0;try{ov.setPointerCapture(e.pointerId)}catch(_){}V6.y0=e.clientY;V6.dy=0;V6.t0=performance.now();$('v6big').classList.add('drag')});
  ov.addEventListener('pointermove',function(e){if(!V6.drag)return;var dy=e.clientY-V6.y0;ov.classList.toggle('moving',Math.abs(dy)>10);if(dy>0)dy=dy/3;V6.dy=dy;v6setb(dy);v6prog(-dy/(V6.H*.22))});
  ov.addEventListener('pointerup',v6up);ov.addEventListener('pointercancel',v6up);ph.addEventListener('contextmenu',function(e){if(e.target.closest('.v6mc,.v6ov'))e.preventDefault()});
  var IN={};var io=new IntersectionObserver(function(es){es.forEach(function(e){IN[e.target.id]=e.isIntersecting&&e.intersectionRatio>.6});ph.classList.toggle('v6cardin',!!(IN.v6card||IN.v6slot))},{root:si,threshold:[0,.6,1]});io.observe($('v6card'));io.observe($('v6slot'));
@@ -164,17 +164,17 @@ function v6toast(m,el){var t=$('v6toast'),ph=v6ph();t.textContent=m;var c=(el||$
 function v6drag(el){el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();if(!v6can(el))return;v6open(e,el)})}
 function v6open(e,from){var ov=$('v6ov'),big=$('v6big'),ph=v6ph(),r=from.getBoundingClientRect();V6.H=ph.clientHeight;ov.classList.add('on');var b=big.getBoundingClientRect();
  big.animate([{transform:'translate('+((r.left+r.width/2)-(b.left+b.width/2))+'px,'+((r.top+r.height/2)-(b.top+b.height/2))+'px) scale('+(r.width/b.width)+')'},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,1.1,.3,1)'});
- from.style.visibility='hidden';V6.from=from;V6.at=performance.now();if(navigator.vibrate)navigator.vibrate(8);
+ from.style.visibility='hidden';V6.from=from;V6.at=performance.now();if(navigator.vibrate)navigator.vibrate(8);V6STEP=0;if(e)v6snd([660,990],.06,.06,'triangle');
  if(e){V6.drag=true;try{ov.setPointerCapture(e.pointerId)}catch(_){}V6.y0=e.clientY;V6.dy=0;V6.t0=performance.now();big.classList.add('drag')}}
-function v6prog(p){p=Math.max(0,Math.min(1,p));$('v6obar').style.transform='scaleX('+p+')';$('v6big').style.setProperty('--g',p);$('v6olab').textContent=p>=1?'LET GO TO SEND':'SWIPE UP TO SEND TO THE TV';$('v6ov').classList.toggle('ready',p>=1)}
+function v6prog(p){p=Math.max(0,Math.min(1,p));if(V6.drag){var st=Math.min(5,Math.floor(p*5+.0001));if(st>V6STEP){if(st>=5)v6snd([1047,1319,1568],.04,.05,'triangle');else v6snd([V6NOTE[st-1]],0,.05,'square')}V6STEP=st}$('v6obar').style.transform='scaleX('+p+')';$('v6big').style.setProperty('--g',p);$('v6olab').textContent=p>=1?'LET GO TO SEND':'SWIPE UP TO SEND TO THE TV';$('v6ov').classList.toggle('ready',p>=1)}
 function v6setb(v){var big=$('v6big'),lim=Math.max(30,big.offsetTop-140),t=v<0?-lim*(1-Math.exp(v/lim)):v;big.style.transform='translateY('+t+'px) rotate('+Math.max(-3,Math.min(3,t/50))+'deg)'}
 function v6up(e){if(!V6.drag)return;V6.drag=false;$('v6big').classList.remove('drag');var dy=V6.dy,v=-dy/Math.max(1,performance.now()-V6.t0);
  if(dy<-V6.H*.22||(v>.6&&dy<-40))v6send();else{var quick=performance.now()-(V6.at||0)<300&&Math.abs(dy)<8;v6close();if(quick)v6toast('Hold the card and swipe up')}}
-function v6close(){var ov=$('v6ov'),big=$('v6big'),f=V6.from;if(!ov.classList.contains('on'))return;ov.classList.remove('moving');v6prog(0);
+function v6close(){var ov=$('v6ov'),big=$('v6big'),f=V6.from;if(!ov.classList.contains('on'))return;if(!V6.sent)v6sweep(520,330,.16,'triangle',.1);V6STEP=0;ov.classList.remove('moving');v6prog(0);
  if(f){var cur=big.style.transform||'none';big.style.transform='';var b0=big.getBoundingClientRect(),r=f.getBoundingClientRect();big.animate([{transform:cur,opacity:1},{transform:'translate('+((r.left+r.width/2)-(b0.left+b0.width/2))+'px,'+((r.top+r.height/2)-(b0.top+b0.height/2))+'px) scale('+(r.width/b0.width)+')',opacity:.25}],{duration:280,easing:'cubic-bezier(.4,0,.6,1)'})}
  ov.classList.remove('on');setTimeout(function(){big.style.transform='';if(f)f.style.visibility=''},270)}
 /* send = the old Load button's own code (ticked profiles → the TV, then the PS4's progress fills the badges) */
-function v6send(){var ov=$('v6ov'),big=$('v6big'),ph=v6ph();V6.sent=true;v6save();if(navigator.vibrate)navigator.vibrate([12,40,20]);
+function v6send(){var ov=$('v6ov'),big=$('v6big'),ph=v6ph();V6.sent=true;v6save();v6sweep(300,1800,.28,'square',.07);if(navigator.vibrate)navigator.vibrate([12,40,20]);
  if(!ov.classList.contains('on'))v6open(null,$('v6card'));
  big.classList.remove('drag');big.style.transition='transform .5s cubic-bezier(.5,0,.75,0),opacity .5s';big.style.transform='translateY(-'+(V6.H*1.1)+'px) scale(.35)';big.style.opacity='0';ov.classList.add('going');
  setTimeout(function(){$('v6flash').animate([{opacity:0},{opacity:1},{opacity:0}],{duration:700});ov.classList.remove('on','going','ready','moving');big.style.transition='';big.style.transform='';big.style.opacity='';v6prog(0);
@@ -192,7 +192,11 @@ function v6confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)
 /* little sounds (the iPhone silent switch mutes them) */
 /* 30 Nov (Karen: no sounds on iPhone): Safari only plays WebAudio from a context created/resumed INSIDE a tap – our sounds come from a timer or after the swipe, so unlock on the first touch anywhere (create + resume + one silent blip), resume again if iOS suspended it, and a bit louder (.05 -> .12). Silent switch still mutes, as Karen asked owner to decide. */
 var V6AC=null;function v6unlock(){try{V6AC=V6AC||new (window.AudioContext||window.webkitAudioContext)();if(V6AC.state!=='running')V6AC.resume();var b=V6AC.createBuffer(1,1,22050),s=V6AC.createBufferSource();s.buffer=b;s.connect(V6AC.destination);s.start(0)}catch(e){}}['pointerdown','touchend','click'].forEach(function(ev){document.addEventListener(ev,v6unlock,{capture:true,passive:true})});
-function v6snd(fs,gap,d){try{V6AC=V6AC||new (window.AudioContext||window.webkitAudioContext)();if(V6AC.state!=='running')V6AC.resume()}catch(e){}fs.forEach(function(f,i){try{var t=V6AC.currentTime+i*(gap||0),o=V6AC.createOscillator(),g=V6AC.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.07));o.connect(g);g.connect(V6AC.destination);o.start(t);o.stop(t+(d||.07)+.02)}catch(e){}})}
+/* 30 Nov 3:03pm (owner: "no sounds when holding or swiping up … digital cute or arcady"): chiptune set – pick-up boop-bip, a
+   power-up note per fifth of the swipe, sparkle when ready, a zip on send, a soft bwoop when let go too early */
+function v6sweep(f0,f1,d,ty,vol){try{V6AC=V6AC||new (window.AudioContext||window.webkitAudioContext)();if(V6AC.state!=='running')V6AC.resume();var t=V6AC.currentTime,o=V6AC.createOscillator(),g=V6AC.createGain();o.type=ty||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.08,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(V6AC.destination);o.start(t);o.stop(t+d+.02)}catch(e){}}
+var V6STEP=0,V6NOTE=[523,587,659,784,880];
+function v6snd(fs,gap,d,ty){try{V6AC=V6AC||new (window.AudioContext||window.webkitAudioContext)();if(V6AC.state!=='running')V6AC.resume()}catch(e){}fs.forEach(function(f,i){try{var t=V6AC.currentTime+i*(gap||0),o=V6AC.createOscillator(),g=V6AC.createGain();o.type=ty||'square';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.07));o.connect(g);g.connect(V6AC.destination);o.start(t);o.stop(t+(d||.07)+.02)}catch(e){}})}
 /* eyes: a new mood every 1–3 s */
 function v6eyes(){var MO=['b','b','l','r','u','d','wl','wr','sq','wd','hap','x','lr','b'];if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  (function step(){if($('v6ov').classList.contains('on')||document.hidden){setTimeout(step,900);return}var m=MO[Math.random()*MO.length|0],hold=m==='b'?140:m==='lr'?900:m==='hap'||m==='wd'?1100:700+Math.random()*700,eyes=document.querySelectorAll('.v6stage .v6mc .ey,.v6dk .v6mc .ey');
