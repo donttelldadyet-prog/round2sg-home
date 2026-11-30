@@ -13,6 +13,13 @@
 > pull-down close; and the membership items below.
 > On hold until both owners agree on pricing ($20 for 2 months, then $10/mo): payment, renew, expired, receipts, Gold/Platinum.
 > Tick each item in DESIGN → FUNCTION CONCERNS with date + commit when done, and tell Karen.
+> **Claude 30 Nov 5:15pm – where it stands:** item 2 move page LIVE (dfa3efc: 72px label column, baseline, line-height 1.4, even
+> chips); the same dl fix for the engine ticket + item 1 (`EXTRA_PH = ['2026-12-24']`) are written but NOT deployed – waiting to
+> check SimplyBook first: on a peak day the engine books the PEAK services 29/37/38, which normally run Fri–Sun only; if they are
+> closed on Thu 24 Dec the board would show every room full that day (needs the built-in browser – my sandbox can't reach
+> SimplyBook). Item 3: prototype link (claude.ai/artifact/J2jLJAA1…) isn't readable from this session and project doc
+> website/booking-feedback.md doesn't exist – **Karen: please put the prototype HTML in design/ (e.g. design/booking-feedback.html)**
+> so the card copies it exactly.
 
 > 📣 **MESSAGE FROM KAREN FOR THE OWNER (26 Nov 2026, 1:15am) – Claude: show him this first thing, before anything else.**
 > **"Ur gf is cool, look at what she has done. Ur gf made it. 😎"** 🎮 The member welcome flow is now **v3** – save-orb
