@@ -603,6 +603,10 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - Still to do: a deliberate test with the owner at Kaeden – theme on Player 3 while signed out, sign in, clean slate from the phone
     → expect "left as it is", add-on log "clean slate started" + log-out, no crash, and the pending change done a minute later.
     Lab 0002/0003 hold lifts after that test.
+  - **TESTED 30 Nov 1:55pm with the owner at Kaeden – PASS:** (1) 13:46 clean slate with 7 games, lab theme on Player 3: add-on signed
+    everyone out, themes reset "signed in 0", owner: changed back. (2) 13:54 EMPTY clean slate (= last night's case), Player 3 signed in
+    on the lab theme: run 13:54:40–13:54:51, "spares signed out by the menu add-on", Player 3 theme reset "signed in 0", owner: "no
+    error". **Hold on theme tests lifted.**
 - Theme rules learned: way 1 (tile-style BGFT from /user/data/pkg) installs a theme fPKG on 13.50; the theme lands in
   /user/addcont/I00000002/<content id>/. Still to learn: shown after a restart? (fake themes may need re-applying – the helper can).
 - **Next:** owner looks (sign in Karen Bozz = animated, Player 4 = still) → then member load sets dc01 / clean slate clears it,
