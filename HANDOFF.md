@@ -153,6 +153,21 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   Log out; every sheet closes by pulling it down. Players: tap name = edit (name + picture, Remove), tap badge = skip, Add a player (max 4).
 - [ ] 1 · engine/ops (suggested) · WhatsApp/SMS reminder ~7 days before expiry; Gold/Platinum tiers still unpriced (left out of v5).
 
+**"How easy was booking?" card on You're Booked (Karen, 30 Nov 2026 4pm – design approved, ready to build)**
+- [ ] 2 · "You're booked!" page (`move/index.html`, book.round2.sg/move?ref=…&new=1) + engine + control centre ·
+  Owner wants ONE question right after paying. Design (prototype, copy its look and words exactly):
+  https://claude.ai/artifact/J2jLJAA1q77fj4c3KUFnKp – project doc `website/booking-feedback.md`.
+  - Card under the ticket, above the 4 buttons: "QUICK ONE" + small "Skip"; "How easy was booking?" with 3 boxes HARD / OKAY /
+    EASY (memory-card faces in the room colour). EASY → saved, thank-you, card fades after ~4 s. HARD/OKAY → score saved at once,
+    optional box opens ("What was hard? (optional)" / "What could be easier? (optional)", max 500 chars) + SEND → thank-you.
+  - Show only on the first visit after paying (`new=1`), once per booking ref; never on reschedule/receipt visits. Use `fb…`
+    class names (the page already has `.o` and `.more`).
+  - Save {ref, room, score 1–3, text, time} once per ref (second answer for the same ref ignored). Mind the DO call cap –
+    one write per answer.
+  - **Where answers show (owner chose 30 Nov): control centre** – a Feedback section with this week's count of Hard / Okay /
+    Easy and the comments (newest first, with ref + room). No Telegram.
+  - Add a System check step (Light) for it. – owner wants to learn where booking is hard – (30 Nov, design)
+
 **24 Dec 2026 at peak rate (Karen, 30 Nov 2026 1:35pm)**
 - [ ] 3 · pricing (book.round2.sg engine, and anywhere else that decides peak/off-peak, e.g. SimplyBook peak/off-peak services) ·
   Owner wants **Thu 24 Dec 2026 (Christmas Eve) charged at the peak (Fri–Sun) rate**. Thursday is normally off-peak and Google's
