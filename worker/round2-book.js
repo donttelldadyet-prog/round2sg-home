@@ -2716,6 +2716,12 @@ async function gm(env, req) {
     if (!env.GM_STAFF || f.staff !== env.GM_STAFF) return gmJ({ error: 'Wrong staff code.' });
     try { return gmJ(await mvApi(env, hb, f, new URL(req.url).origin)); } catch (e) { return gmJ({ error: String(e.message || e).slice(0, 200) }); }
   }
+  if (act === 'fblist') {   /* staff: control centre › Feedback (30 Nov) – this week's Hard / Okay / Easy + comments, newest first */
+    if (!env.GM_STAFF || f.staff !== env.GM_STAFF) return gmJ({ error: 'Wrong staff code.' });
+    const L = (await hb.kvGet('fb').catch(() => null)) || [], wk = Date.now() - 7 * 864e5, n = { 1: 0, 2: 0, 3: 0 };
+    for (const x of L) if (x.at > wk) n[x.v]++;
+    return gmJ({ ok: true, week: n, total: L.length, list: L.slice(0, +f.n || 60) });
+  }
   if (/^ps4(list|map|discs|names|clean|update|look|lookres|shot|rel|prof|saves|dns|dnsget|wake|wakekey|reset|resetauto)$|^pkg(send|list|cancel|lap|cat|catset|fold|foldset)$|^memidxset$/.test(act)) {   /* staff: control centre › PS4s (13 Nov; reset + resetauto 17 Nov) */
     if (!env.GM_STAFF || f.staff !== env.GM_STAFF) return gmJ({ error: 'Wrong staff code.' });
     try { return gmJ(await ps4Gm(env, hb, f)); } catch (e) { return gmJ({ error: String(e.message || e).slice(0, 200) }); }
@@ -3247,8 +3253,8 @@ main{max-width:520px;margin:0 auto;padding:28px 16px 40px}.px{font-family:'Press
 .kick{font-size:9px;color:#a79fbd}h1{font-family:'Press Start 2P',monospace;font-size:18px;line-height:1.5;margin:10px 0 18px}
 .ticket{border:1px solid rgba(244,241,251,.14);border-top:4px solid var(--rc);background:#0b0914;padding:18px 18px 14px}
 .room{font-size:26px;font-weight:700;color:var(--rc);margin:0}.type{font-size:12px;color:#a79fbd;text-transform:uppercase;letter-spacing:.1em}
-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 4px}dt{color:#a79fbd;font-size:13px}dd{margin:0;font-weight:600}
-.big{font-size:20px}.ref{font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.08em}
+dl{display:grid;grid-template-columns:72px 1fr;gap:10px 16px;align-items:baseline;margin:16px 0 4px}dt{color:#a79fbd;font-size:13px;line-height:1.4}dd{margin:0;font-weight:600;line-height:1.4}
+.big{font-size:20px}.ref{font-family:'Press Start 2P',monospace;font-size:10px;letter-spacing:.08em;line-height:1.4}
 .card{margin-top:14px;border:1px solid rgba(244,241,251,.14);background:#0b0914;padding:16px 18px}.k{font:9px 'Press Start 2P',monospace;letter-spacing:.1em;color:var(--rc);margin-bottom:8px}
 .card p{margin:0 0 12px}.fine{font-size:12px;color:#a79fbd;margin:10px 0 0!important}ul{margin:0;padding-left:18px}li{margin:4px 0}
 .btn{display:block;text-align:center;padding:13px 14px;font:10px 'Press Start 2P',monospace;letter-spacing:.08em;text-decoration:none;background:var(--rc);color:var(--ri);border:0;margin-top:10px}
@@ -6153,6 +6159,17 @@ const HANDLER = {
       if (u.pathname === '/release' && req.method === 'POST') { const { ref, why } = await req.json(); const r = await safeRelease(env, String(ref || '').replace(/[^A-Z0-9]/g, ''), ['payback', 'cancel', 'timeout'].includes(why) ? why : 'left'); return J(r); }
       /* guest rescheduling (owner, 12 Nov): the page (round2sg-home move/index.html), its rules (the engine's own gLogic) and API */
       if (u.pathname === '/move/logic.js') return new Response('/* Round2 rescheduling rules – the same code the engine charges with */\n' + gLogic.toString(), { headers: { 'content-type': 'application/javascript; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } });
+      /* booking feedback (Karen 30 Nov, owner chose the control centre): one answer per booking ref – {ref, room, v 1 hard / 2 okay /
+         3 easy, t optional text ≤500}; a later call for the same ref may only add the text once. 2 DO calls per answer. */
+      if (u.pathname === '/move/fb' && req.method === 'POST') {
+        const b = await req.json().catch(() => ({})), ref = String(b.ref || '').replace(/[^A-Z0-9]/g, '').slice(0, 14), v = +b.v;
+        if (!ref || ![1, 2, 3].includes(v)) return J({ error: 'bad' }, 400);
+        const rooms = Object.values(ROOMS).map((r) => r[0]), room = rooms.includes(String(b.room)) ? String(b.room) : '';
+        const t = String(b.t || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 500), hb = book(env), L = (await hb.kvGet('fb').catch(() => null)) || [];
+        const old = L.find((x) => x.ref === ref);
+        if (old) { if (t && !old.t) { old.t = t; await hb.kvSet('fb', L); } return J({ ok: true, kept: true }); }
+        L.unshift({ ref, room, v, t, at: Date.now() }); await hb.kvSet('fb', L.slice(0, 400)); return J({ ok: true });
+      }
       if (u.pathname === '/move/api') { const f = req.method === 'POST' ? await req.json().catch(() => ({})) : Object.fromEntries(u.searchParams); try { return J(await gApi(env, f, u.origin)); } catch (e) { return J({ error: 'Something went wrong – try again, or WhatsApp us.', detail: String(e.message || e).slice(0, 160) }); } }
       if (u.pathname === '/move' || u.pathname === '/move/') {
         const c = caches.default, key = new Request('https://r2-cache/move-page'), hit = await c.match(key);
