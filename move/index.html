@@ -71,6 +71,88 @@ table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px das
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pic{display:inline-block;width:1em;height:1em;vertical-align:-.12em}.rm .rnm .pic{width:14px;height:14px;margin-right:7px;vertical-align:-2px}.rm .rnm{font-weight:700}.rm:disabled .rnm{color:inherit!important}
 .pc1{display:flex;align-items:center;gap:4px;margin-top:6px}.pc1 .lv{font-size:7px;padding:3px 4px}.pc1 b{margin-left:auto;font-size:16px;color:#f4f1fb}.pc2{display:block;margin-top:3px;font-size:11px;line-height:1.35;color:var(--mu)}.pc2 .pdf{color:#ffcf5a}.pc2 .pp{color:#F2C21B}.pc2 .psn{color:#9be38f}
 .deals{margin-top:14px}.deals h2{margin:0 0 6px}.deal{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#0e0b16;border:1px solid var(--ln);color:#f4f1fb;font:inherit;font-size:14px;padding:8px 10px;margin:4px 0;cursor:pointer}.deal i{font-style:normal;font-family:'Press Start 2P',monospace;font-size:11px;flex:0 0 18px;text-align:center}.deal span{flex:1}.deal small{display:block;color:var(--mu);font-size:12px}.deal em{font-style:normal;color:var(--mu)}
+
+/* ===== "How easy was booking?" card – Karen's design/booking/booking-feedback.html (30 Nov), shown once per ref right after paying (?new=1) ===== */
+/* ===== NEW: "How easy was booking?" card (only on the first visit after paying, ?new=1) ===== */
+.fb{margin-top:14px;border:1px solid var(--ln);background:#0b0914;padding:16px 18px 14px;position:relative;overflow:hidden}
+.fb h2{display:flex;justify-content:space-between;align-items:center}
+.fb .fbx{font:12px 'Chakra Petch',sans-serif;letter-spacing:.04em;color:var(--mu);background:none;border:0;padding:4px 0 4px 10px;cursor:pointer;text-transform:none}
+.fb .fbq{font-size:18px;font-weight:600;margin:0 0 12px}
+.fb .fbopts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.fb .fbo{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 11px;border:1px solid var(--ln);background:#110f18;color:#f4f1fb;font:600 13px 'Chakra Petch',sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s,transform .12s;-webkit-tap-highlight-color:transparent}
+.fb .fbo:active{transform:scale(.96)}
+.fb .fbo.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,#0b0914)}
+.fb .fbopts.done .fbo:not(.on){opacity:.35}
+/* the memory-card face, same eyes as the member page */
+.fb .fbf{width:58px;height:40px;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 75%,#fff),var(--rc));box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;gap:12px}
+.fb .fbf i{width:6px;height:11px;border-radius:3px;background:#120f16;display:block;transition:transform .2s}
+.fb .fbo[data-v="1"] .fbf i{height:5px;border-radius:1px;transform:translateY(1px) rotate(-18deg)}.fb .fbo[data-v="1"] .fbf i+i{transform:translateY(1px) rotate(18deg)}
+.fb .fbo[data-v="2"] .fbf i{height:3px;width:9px;border-radius:2px}
+.fb .fbo[data-v="3"] .fbf i{width:11px;height:7px;background:transparent;border:3px solid #120f16;border-bottom:0;border-radius:8px 8px 0 0}
+.fb .fbo:hover .fbf i,.fb .fbo.on .fbf i{animation:bl .5s}
+@keyframes bl{40%{transform:scaleY(.2)}}
+.fb .fbm{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.fb .fbm.open{max-height:240px}
+.fb label{display:block;font-size:13px;color:var(--mu);margin:14px 0 6px}
+.fb textarea{width:100%;min-height:76px;resize:vertical;background:#06050a;border:1px solid rgba(244,241,251,.2);color:#f4f1fb;font:15px/1.45 'Chakra Petch',sans-serif;padding:10px 12px;border-radius:0}
+.fb textarea:focus{outline:none;border-color:var(--rc)}
+.fb .btn{margin-top:10px}
+.fb .fbty{display:none;align-items:center;gap:12px;font-size:15px}
+.fb .fbty .fbf{width:46px;height:32px;flex:none;gap:9px}
+.fb .fbty .fbf i{width:9px;height:6px;background:transparent;border:3px solid #120f16;border-bottom:0;border-radius:8px 8px 0 0}
+.fb.thanked .ask{display:none}.fb.thanked .fbty{display:flex;animation:in .35s ease-out}
+.fb.thanked{padding-top:14px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.fb.gone{animation:out .3s ease-in forwards}
+@keyframes out{to{opacity:0;max-height:0;padding:0;margin:0;border-width:0}}
+
+/* ===== CUTE pass (Karen 30 Nov 4:58pm "make it cutee") – overrides the card above ===== */
+.fb{border-radius:16px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--rc) 10%,#0b0914),#0b0914 60%)}
+.fb .fbq{font-size:19px}
+.fb .fbq2{display:block;font-size:12px;font-weight:400;color:var(--mu);margin-top:2px}
+.fb .fbopts{gap:10px}
+.fb .fbo{border-radius:14px;padding:16px 6px 12px;gap:10px;background:#120f1b;transition:border-color .2s,background .2s,transform .2s cubic-bezier(.3,1.6,.5,1)}
+.fb .fbo:hover{transform:translateY(-2px)}
+.fb .fbo.on{transform:translateY(-3px);box-shadow:0 10px 22px -12px var(--rc)}
+/* the face: rounder, rosy cheeks, a little mouth, a gentle idle bob */
+.fb .fbf{position:relative;width:64px;height:46px;border-radius:12px;flex-direction:column;gap:3px;animation:fbbob 2.6s ease-in-out infinite}
+.fb .fbo[data-v="2"] .fbf{animation-delay:.25s}.fb .fbo[data-v="3"] .fbf{animation-delay:.5s}
+@keyframes fbbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.fb .fbf>i{position:absolute;top:13px;left:20px}.fb .fbf>i+i{left:auto;right:20px}
+.fb .fbo[data-v="1"] .fbf>i{top:16px}
+.fb .fbo[data-v="2"] .fbf>i{top:17px}
+.fb .fbo[data-v="3"] .fbf>i{top:14px}
+.fb .fbmo{position:absolute;left:50%;top:28px;transform:translateX(-50%);display:block}
+.fb .fbo[data-v="1"] .fbmo{width:12px;height:6px;border:2.5px solid #120f16;border-bottom:0;border-radius:8px 8px 0 0;top:30px}
+.fb .fbo[data-v="2"] .fbmo{width:10px;height:2.5px;background:#120f16;border-radius:2px;top:31px}
+.fb .fbo[data-v="3"] .fbmo{width:14px;height:7px;background:#120f16;border-radius:0 0 9px 9px;top:28px}
+.fb .fbck{position:absolute;top:24px;left:9px;width:9px;height:5px;border-radius:50%;background:#ff8fb0;opacity:.75;text-decoration:none}
+.fb .fbck.r{left:auto;right:9px}
+.fb .fbo[data-v="1"] .fbck{opacity:.35}
+/* HARD: a little sweat drop */
+.fb .fbsw{position:absolute;top:4px;right:6px;width:6px;height:8px;background:#9fd8ff;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;transform:rotate(15deg);text-decoration:none;animation:fbsw 2.2s ease-in infinite}
+@keyframes fbsw{0%,40%{opacity:0;transform:translateY(-2px) rotate(15deg)}55%{opacity:1}100%{opacity:0;transform:translateY(8px) rotate(15deg)}}
+/* EASY: twinkly sparkles */
+.fb .fbsp{position:absolute;top:-6px;right:-6px;width:8px;height:8px;background:#fff;text-decoration:none;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fbtw 1.6s ease-in-out infinite}
+.fb .fbsp.b{top:auto;bottom:-4px;right:auto;left:-6px;width:6px;height:6px;animation-delay:.8s}
+@keyframes fbtw{0%,100%{transform:scale(.3);opacity:.2}50%{transform:scale(1);opacity:1}}
+/* tap: squish + bounce */
+.fb .fbo.pop .fbf{animation:fbpop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes fbpop{0%{transform:scale(1)}25%{transform:scale(1.18,.82)}55%{transform:scale(.9,1.12)}100%{transform:scale(1)}}
+.fb .fbopts.done .fbo:not(.on){opacity:.4;filter:saturate(.6)}
+/* hearts burst on EASY */
+.fbh{position:absolute;width:10px;height:9px;pointer-events:none;z-index:3;background:#ffc2d6;filter:drop-shadow(0 0 4px rgba(255,140,180,.8));clip-path:path('M5 9 0 4C-1 2 0 0 2.5 0 4 0 5 1.5 5 1.5S6 0 7.5 0C10 0 11 2 10 4Z');animation:fbh .9s ease-out forwards}
+@keyframes fbh{0%{transform:translate(0,0) scale(.4);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.1);opacity:0}}
+/* comment box + thank you */
+.fb textarea{border-radius:12px}
+.fb .btn{border-radius:12px}
+.fb .fbty .fbf{width:50px;height:36px;border-radius:10px;animation:fbhop .7s cubic-bezier(.3,1.6,.5,1) 2}
+.fb .fbty .fbf>i{top:11px;left:15px}.fb .fbty .fbf>i+i{left:auto;right:15px}
+.fb .fbty .fbmo{width:12px;height:6px;background:#120f16;border-radius:0 0 8px 8px;top:21px}
+.fb .fbty .fbck{top:18px;left:6px;width:7px;height:4px}.fb .fbty .fbck.r{left:auto;right:6px}
+@keyframes fbhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-6deg)}70%{transform:translateY(0) rotate(4deg)}}
+@media (prefers-reduced-motion:reduce){.fb *{animation:none!important}}
+
 </style></head><body><main>
 <section id="s-load"><div class="px kick">LOADING SAVE FILE…</div><h1 id="ld-h">ONE MOMENT</h1><div class="card" style="margin-top:0"><p id="ld-p">Getting your booking and the free times.</p><a class="btn ghost hidden" id="ld-wa" href="https://wa.me/6591625767" target="_blank" rel="noopener">WhatsApp us</a></div></section>
 <section id="s-home" class="hidden">
@@ -78,6 +160,19 @@ table{width:100%;border-collapse:collapse}td{padding:7px 0;border-bottom:1px das
 <div class="ticket" id="tk"><p class="room" id="t-room"></p><div class="type" id="t-type"></div>
 <dl><dt>Name</dt><dd id="t-name"></dd><dt>Date</dt><dd id="t-date"></dd><dt>Time</dt><dd class="big" id="t-time"></dd><dt>Length</dt><dd id="t-len"></dd><dt>Guests</dt><dd id="t-pax"></dd><dt>Paid</dt><dd id="t-paid"></dd><dt>Ref</dt><dd class="ref" id="t-ref"></dd></dl>
 <div class="chips" id="chips"></div></div>
+<div class="fb hidden" id="fb" role="region" aria-label="Booking feedback">
+ <div class="ask">
+  <h2>QUICK ONE <button class="fbx" id="fbskip" type="button">Skip</button></h2>
+  <p class="fbq">How easy was booking? <span class="fbq2">tap a face</span></p>
+  <div class="fbopts" id="fbopts" role="radiogroup" aria-label="How easy was booking?">
+   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="1"><span class="fbf"><u class="fbsw"></u><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span>Hard</button>
+   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="2"><span class="fbf"><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span>Okay</button>
+   <button class="fbo" type="button" role="radio" aria-checked="false" data-v="3"><span class="fbf"><u class="fbsp"></u><u class="fbsp b"></u><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span>Easy</button>
+  </div>
+  <div class="fbm" id="fbmore"><label for="fbt" id="fbl">What was confusing? (optional)</label><textarea id="fbt" maxlength="500" placeholder="e.g. couldn’t find the time I wanted"></textarea><button class="btn" id="fbsend" type="button">SEND</button></div>
+ </div>
+ <div class="fbty" aria-live="polite"><span class="fbf"><i></i><i></i><b class="fbmo"></b><s class="fbck"></s><s class="fbck r"></s></span><span id="tyt">Thanks – that helps us make booking easier.</span></div>
+</div>
 <div class="grid">
 <button class="act main" id="a-move"><b><i>RESCHEDULE</i><i>+ HOURS</i><span class="beta">BETA</span></b><span id="a-move-sub"></span></button>
 <a class="act" id="a-tv" href="#" target="_top" style="text-decoration:none"><b>TV MESSAGE</b><span id="a-tv-sub">Birthday or celebration on the big screen</span></a>
@@ -175,9 +270,30 @@ function use(j){C=j.C;INFO=j.info;LG=gLogic(C);ROOMS=LG.ROOMS;OPEN=LG.OPEN;LAST=
  S={moves:C.moves,grace:C.grace,wa:INFO.staff}}
 /* WhatsApp us: ref + name + room, day and time, so staff can find the booking at a glance (owner 16 Nov) */
 function waText(){var t='Hi Round2, about my booking '+REF+(INFO.name?' ('+INFO.name+')':'');try{var o=O();t+='\n'+o.room+' · '+dd(o.day).toLocaleDateString('en-SG',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).replace(/,/g,'')+' · '+hm(o.t)+'–'+hm(o.t+o.h*60)}catch(e){}return t}
+
+/* booking feedback card (Karen 30 Nov, owner: answers to the control centre › Feedback): only on the first visit after paying (?new=1),
+   once per ref (remembered on this phone; the engine also keeps only the first answer per ref) */
+function fbBoot(){var fb=$('fb');if(!fb||!/[?&]new=1/.test(location.search)||INFO.dry)return;try{if(localStorage.getItem('r2.fb.'+REF))return}catch(e){}
+ var opts=$('fbopts'),more=$('fbmore'),T=null,room=($('t-room')||{}).textContent||'';fb.classList.remove('hidden');
+ function mark(){try{localStorage.setItem('r2.fb.'+REF,'1')}catch(e){}}
+ function send(v,txt){mark();try{fetch('/move/fb',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ref:REF,room:room,v:v,t:txt||''}),keepalive:true})}catch(e){}}
+ function thank(v){$('tyt').textContent={1:'Thanks for telling us – we’ll look into it.',2:'Thanks – that helps us make booking easier.',3:'Thanks! Glad it was easy. See you soon.'}[v];fb.classList.add('thanked');
+  clearTimeout(T);T=setTimeout(function(){fb.classList.add('gone')},v===1?6000:4000)}
+ opts.addEventListener('click',function(e){var b=e.target.closest('.fbo');if(!b||fb.classList.contains('thanked'))return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');var v=+b.dataset.v;
+  if(v===3&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){var f=b.querySelector('.fbf'),r=f.getBoundingClientRect(),c=fb.getBoundingClientRect();
+   for(var k=0;k<9;k++){var h=document.createElement('span');h.className='fbh';var a=(k/9)*Math.PI*2-Math.PI/2,d=38+Math.random()*18;
+    h.style.left=(r.left-c.left+r.width/2-5)+'px';h.style.top=(r.top-c.top+r.height/2-4)+'px';h.style.setProperty('--x',Math.cos(a)*d+'px');h.style.setProperty('--y',Math.sin(a)*d-8+'px');
+    fb.appendChild(h);setTimeout(function(x){return function(){x.remove()}}(h),950)}}
+  [].forEach.call(opts.children,function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-checked',x===b)});opts.classList.add('done');
+  if(v===3){send(3);clearTimeout(T);T=setTimeout(function(){thank(3)},450);more.classList.remove('open');return}
+  send(v);$('fbl').textContent=v===1?'What was hard? (optional)':'What could be easier? (optional)';more.classList.add('open');setTimeout(function(){$('fbt').focus({preventScroll:true})},320)});
+ $('fbsend').onclick=function(){var v=+(opts.querySelector('.on')||{dataset:{v:2}}).dataset.v;send(v,$('fbt').value.trim().slice(0,500));thank(v)};
+ $('fbskip').onclick=function(){mark();fb.classList.add('gone')};
+}
 function boot(){go('load');load().then(function(j){if(j.stop){var s=STOP[j.stop]||STOP.gone;return stop(s[0],s[1])}if(!j.C)return stop('SOMETHING WENT WRONG',(j.error||'Try again in a minute.'));use(j);
  $('h-test').classList.toggle('hidden',!INFO.test);if(INFO.dry)$('h-test').textContent='TEST BOOKING · not in our calendar, nothing was charged';
  if(/[?&]new=1/.test(location.search)){$('h-k').textContent='SAVE FILE CREATED';$('h-t').textContent='YOU’RE BOOKED!'}
+ try{fbBoot()}catch(e){}
  var tv=INFO.tv;$('a-tv').href=tv?'https://cue.round2.sg/'+tv:INFO.note?'/c/'+REF+'/tv':'/done/message?ref='+REF;$('a-tv').target=tv?'_top':'_self';$('a-tv-sub').textContent=tv?(INFO.msg&&INFO.msg.title?'“'+INFO.msg.title+'”'+(INFO.msg.after?' · '+INFO.msg.after+' min in':'')+' · edit':'Write or edit your message'):'Birthday or celebration on the big screen';
  $('a-cal').onclick=function(e){e.preventDefault();ics()};$('a-wa').href='https://wa.me/6591625767?text='+encodeURIComponent(waText());
  if(MV){var m=MV,hp=(location.search.match(/[?&]status=([a-z_]+)/i)||[])[1]||'';MV='';try{sessionStorage.removeItem('r2mv')}catch(e){}
