@@ -9,6 +9,9 @@
 >    a Feedback section in the control centre. HTML: `design/booking/booking-feedback.html`.
 > 4. **PS4 save screen v5 onto the TV** (approved 30 Nov 2pm), plus the TV side of the v6 card bars.
 > 5. **Confirm tile 0.23 fixed "LOADING 0/5" on a real TV.**
+> 6. **NEW 30 Nov 6:26pm (Karen): 28, 29, 30, 31 Dec 2026 at peak too** ("festive peak 24 Dec – 1 Jan"). Same as item 1:
+>    add `'2026-12-28','2026-12-29','2026-12-30','2026-12-31'` to `EXTRA_PH`, SimplyBook special days (peak open, off-peak closed),
+>    check quotes. **Bookings already made for those dates at off-peak keep their price.** Details in CONCERNS below.
 > **LATER (Karen 4:21pm: "can do later"):** install helper fix 1.1.157; member page status badges; crew-settings panels
 > pull-down close; and the membership items below.
 > On hold until both owners agree on pricing ($20 for 2 months, then $10/mo): payment, renew, expired, receipts, Gold/Platinum.
@@ -193,6 +196,14 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
   - **Where answers show (owner chose 30 Nov): control centre** – a Feedback section with this week's count of Hard / Okay /
     Easy and the comments (newest first, with ref + room). No Telegram.
   - Add a System check step (Light) for it. – owner wants to learn where booking is hard – (30 Nov, design)
+
+**28–31 Dec 2026 at peak rate – "festive peak 24 Dec – 1 Jan" (Karen, 30 Nov 2026 6:26pm)**
+- [ ] 3 · pricing (engine + SimplyBook) · Owner wants **Mon 28, Tue 29, Wed 30, Thu 31 Dec 2026** at the peak (Fri–Sun) rate, so the
+  whole week Christmas Eve → New Year's Day is peak (25–27 Dec are Fri–Sun, 1 Jan is a public holiday – already peak). Same method as
+  24 Dec: SimplyBook special days first (peak services open, off-peak closed – Kaeden stays blocked), then `EXTRA_PH` += the four dates,
+  deploy with keep_bindings incl. r2_bucket, quote check (e.g. Vale $69, Kai $99, Max $129 on 29 Dec; Mon 4 Jan 2027 back to $49).
+  **Existing off-peak bookings on 28–31 Dec keep the price they paid** (don't re-price, no top-up). Guest wording owner may post:
+  "Festive season rates: 24 Dec – 1 Jan – every day at our weekend rate." – (30 Nov, design)
 
 **24 Dec 2026 at peak rate (Karen, 30 Nov 2026 1:35pm)**
 - [x] (DONE 30 Nov 5:45pm – SimplyBook special day 24 Dec 2026: peak 29/37/38 open 11:15–23:15, off-peak 28/35/36 day off
