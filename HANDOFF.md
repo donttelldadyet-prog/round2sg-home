@@ -1068,6 +1068,11 @@ Read Bella's whole net-fail.log (`/_tail./data/round2/net-fail.log|500` – look
 - Other PS4s' last 8 report lines: Kai none between 27/11 20:18 and 30/11 19:35, Vale none after 28/11 12:29 → 28 Nov looks
   Bella-only, not the whole shop Wi-Fi (not certain – Max/Scarlett tails only reach 1 Dec). Cause of 28 Nov not known (no router
   change logged that day). If it repeats: fixed IP for Bella, or a cable. Bella/Atlas/Vale/Max/Scarlett still on helper 1.1.114.
+- 2:25pm follow-up (owner: "safe to move bella and atlas back to the main round2 wifi?"): Atlas was ON on 28 Nov until ~2:14pm (its
+  slow.log: rest ~14:14 real → woke 29 Nov 10:43) – overlaps the start of Bella's storm (13:35); both reported 192.168.120.2 on 27 Nov,
+  and in rest a PS4 keeps its Wi-Fi + address. 29 Nov ~12:43 BOTH failed in the same minute. So round2-ps4 didn't prove better than
+  round2 (main 2.4 GHz had its own 2 h outage 19 Nov), and costs wake-from-other-PS4s + laptop FTP. Advice given: move both back to
+  round2 on 2.4 GHz AND give each a fixed address (router IP+MAC binding) – the address clash is the strongest suspect either way.
 
 ## ⭐ 27 Nov 2026, 12:55am – Atlas + Bella network check (owner: "pull the logs from atlas and bella, check if network dropped")
 Both PS4s were silent (not checking in), so no look job could run; read the log lines each one last sent the engine (ps4list
