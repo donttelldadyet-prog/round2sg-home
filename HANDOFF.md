@@ -203,6 +203,15 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
     Easy and the comments (newest first, with ref + room). No Telegram.
   - Add a System check step (Light) for it. – owner wants to learn where booking is hard – (30 Nov, design)
 
+**Guest couldn't pay on the booking page (Karen, 1 Dec 2026 9:11am – WhatsApp report)**
+- [ ] 4 · book.round2.sg checkout · A guest tried **Fri 4 Dec 2026, 8:15pm**, first **Atlas** (looked fully booked), then **Kai** (showed
+  free at 8:15pm). The page got to "hold and pay" but tapping it didn't go through ("It appeared to hold and pay i clicked can't"),
+  around **8:30–9:00am 1 Dec**. Karen is helping her on WhatsApp. Please check the engine logs / holds for checkout errors at that
+  time (Kai + Atlas, 4 Dec 20:15) and say which message she got. Suspects from reading `checkout()`: (a) her first (Atlas) hold still
+  open → "We're still checking your earlier payment… wait a minute" when she tried Kai; (b) Vale/Atlas mirror hold; (c) SimplyBook
+  refused the contact ("couldn't save your details"); (d) phone format. If it's a bug, fix + tell Karen. – a paying guest was
+  turned away – (1 Dec, design; no guest details here – Karen has them)
+
 **28–31 Dec 2026 at peak rate – "festive peak 24 Dec – 1 Jan" (Karen, 30 Nov 2026 6:26pm)**
 - [x] (DONE 30 Nov ~6:45pm – SimplyBook special days 28/29/30/31 Dec 2026 first: peak 29/37/38 open 11:15–23:15, off-peak
   28/35/36 day off (read back: all 24 special, as set); THEN engine **5cd2e329** (repo 196e240) `EXTRA_PH` += the four dates,
