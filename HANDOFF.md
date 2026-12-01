@@ -1068,8 +1068,11 @@ Undo = delete that index.txt. Note: Ryan's crew isn't marked staff in the member
   libcobalt.so`, 58 min). SABI string identical to Bella's loader. Kit (core sha 06584d4c…, ad-block web files, install.sh/remove.sh)
   on branch bella-yt-bin/bella-yt-kit.tgz (sha abd5d2db…). install.sh: refuses unless LG loader + core are the tested ones; backs up
   LG's core (.round2-stock) and puts ours in the writable layer; lists added files in round2-adfree.txt. remove.sh undoes.
-- NOT yet installed (waiting for owner + SSH on). Then: 5-min play test, Light check, decide whether the helper re-applies it after
-  YouTube updates (install refuses on a changed loader).
+- First try refused safely: with YouTube closed the host only sees the WRITABLE layer at that path (LG's squashfs merges in only
+  while YouTube runs). Kit v2 adds our core + missing ad-block files to the writable layer while YouTube is closed (LG's files never
+  touched; nothing to back up). **Installed 1 Dec ~5:20pm; owner: "i think it works".** Persists across restarts (writable layer is
+  on disk). Risks: LG store update of YouTube (new starter, maybe new API → our core would cover it → YouTube may not start) and
+  Google's own core update into storage/installation_1/2 (ads come back, still plays). Undo = bella-yt-kit/remove.sh.
 
 ## ⭐ 1 Dec 2026, 2:10pm – Bella network check (owner: "check bella's logs if the helper dropped connections anytime in the past")
 Read Bella's whole net-fail.log (`/_tail./data/round2/net-fail.log|500` – look returns max 200 lines; file 24.8 KB, starts 28 Nov
