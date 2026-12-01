@@ -1057,6 +1057,18 @@ sce_bu_sce_sdmemory; versions 21–22 Nov). The lines point at Karen's stored pi
 moved); Karen's own list unchanged. Ryan's next load puts them on his profile; his own later uploads go to his own folder.
 Undo = delete that index.txt. Note: Ryan's crew isn't marked staff in the member list (memstaff) – ask the owner if it should be.
 
+## ⭐ 1 Dec 2026, 2:10pm – Bella network check (owner: "check bella's logs if the helper dropped connections anytime in the past")
+Read Bella's whole net-fail.log (`/_tail./data/round2/net-fail.log|500` – look returns max 200 lines; file 24.8 KB, starts 28 Nov
+13:35) + the ps4list report of all 7. Bella: helper 1.1.114, round2-ps4 ch6, 80 %, 192.168.120.2. Helper itself never stopped
+(stopped.txt last 16 Nov); the drops are Wi-Fi: path check mostly "shop router no answer/error" = Bella couldn't reach the router.
+- **28 Nov 13:35–22:57 = one bad afternoon/evening:** 37 drops, ~7.9 h offline in total; worst 13:54→18:06 (4 h 12 min, 25 fails),
+  then 20–30 min outages around 18:11, 18:40, 19:09, 19:30, 20:16, 20:42 and 1–9 min ones every few minutes until 22:57.
+- **29 Nov:** 12:44–12:46 (2 min), 12:48 (1 min, "reset by peer"), 16:18 (1 min). **Nothing since 29 Nov 16:19** (on 30 Nov
+  ~10:37–17:18 and 1 Dec 10:33–now; in rest between).
+- Other PS4s' last 8 report lines: Kai none between 27/11 20:18 and 30/11 19:35, Vale none after 28/11 12:29 → 28 Nov looks
+  Bella-only, not the whole shop Wi-Fi (not certain – Max/Scarlett tails only reach 1 Dec). Cause of 28 Nov not known (no router
+  change logged that day). If it repeats: fixed IP for Bella, or a cable. Bella/Atlas/Vale/Max/Scarlett still on helper 1.1.114.
+
 ## ⭐ 27 Nov 2026, 12:55am – Atlas + Bella network check (owner: "pull the logs from atlas and bella, check if network dropped")
 Both PS4s were silent (not checking in), so no look job could run; read the log lines each one last sent the engine (ps4list
 `log`: netfail / slow / boot / stopped – rest.log isn't in the report). Atlas clock ~8 min fast (stamps = PS4 time).
