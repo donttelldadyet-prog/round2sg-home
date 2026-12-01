@@ -1057,6 +1057,20 @@ sce_bu_sce_sdmemory; versions 21–22 Nov). The lines point at Karen's stored pi
 moved); Karen's own list unchanged. Ryan's next load puts them on his profile; his own later uploads go to his own folder.
 Undo = delete that index.txt. Note: Ryan's crew isn't marked staff in the member list (memstaff) – ask the owner if it should be.
 
+## ⭐ 1 Dec 2026 – Bella ad-free YouTube TEST (owner: "lets get no ads on bella tv") – full notes: project doc ideas-on-the-shelf.md
+- Bella TV 192.168.88.27 (LG 75NANO80PTA, webOS 6.6.0, board lm21a). TV app 1.0.291 now shows each LG's IP in About this TV + TVs page.
+- LG's YouTube 1.1.5 = LG loader `cobalt` (certificate via platform "youtube_cert_scope", Widevine) + Google Evergreen core
+  libcobalt.so (Cobalt 23.lts.6, evergreen-arm-softfp, Starboard API 12). App folder = overlay: squashfs (LG, read-only) + writable
+  layer /media/cryptofs/apps/usr/palm/applications/youtube.leanback.v4. Copy (private, never publish): owner's ~/round2-tv/bella-youtube.tgz.
+- Why ad-free apps fail on Bella: homebrew copies don't run as LG's official app → no certificate. RF1705 1.2.5 even used another
+  board's loader (lm21u, API 13).
+- Built our own core: round2-tv-launcher branch bella-yt (workflow bella-yt.yml, RF1705 recipe v1.2.5, `make cobalt-bin/23.lts.6-12/
+  libcobalt.so`, 58 min). SABI string identical to Bella's loader. Kit (core sha 06584d4c…, ad-block web files, install.sh/remove.sh)
+  on branch bella-yt-bin/bella-yt-kit.tgz (sha abd5d2db…). install.sh: refuses unless LG loader + core are the tested ones; backs up
+  LG's core (.round2-stock) and puts ours in the writable layer; lists added files in round2-adfree.txt. remove.sh undoes.
+- NOT yet installed (waiting for owner + SSH on). Then: 5-min play test, Light check, decide whether the helper re-applies it after
+  YouTube updates (install refuses on a changed loader).
+
 ## ⭐ 1 Dec 2026, 2:10pm – Bella network check (owner: "check bella's logs if the helper dropped connections anytime in the past")
 Read Bella's whole net-fail.log (`/_tail./data/round2/net-fail.log|500` – look returns max 200 lines; file 24.8 KB, starts 28 Nov
 13:35) + the ps4list report of all 7. Bella: helper 1.1.114, round2-ps4 ch6, 80 %, 192.168.120.2. Helper itself never stopped
