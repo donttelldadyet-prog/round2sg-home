@@ -1073,6 +1073,10 @@ Undo = delete that index.txt. Note: Ryan's crew isn't marked staff in the member
   touched; nothing to back up). **Installed 1 Dec ~5:20pm; owner: "i think it works".** Persists across restarts (writable layer is
   on disk). Risks: LG store update of YouTube (new starter, maybe new API → our core would cover it → YouTube may not start) and
   Google's own core update into storage/installation_1/2 (ads come back, still plays). Undo = bella-yt-kit/remove.sh.
+- 5:26pm owner: Homebrew Channel "block system updates" ticked + LG auto update unticked on Bella. TV app 1.0.292 (b91c3c7): an LG whose
+  YouTube has the kit marker (round2-adfree.txt + engine in the writable layer) shows NO ADS / Ads Blocked on the YouTube card. Bella
+  updated 5:48pm; Scarlett/Vale get it after their sessions. Light check before 22/3/0 (same 3 old warnings); after-check not run –
+  laptop went offline. Open: helper guard (auto-remove our engine if YouTube's version changes).
 
 ## ⭐ 1 Dec 2026, 2:10pm – Bella network check (owner: "check bella's logs if the helper dropped connections anytime in the past")
 Read Bella's whole net-fail.log (`/_tail./data/round2/net-fail.log|500` – look returns max 200 lines; file 24.8 KB, starts 28 Nov
