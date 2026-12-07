@@ -1271,5 +1271,22 @@ document.addEventListener('pointermove',lean);document.addEventListener('pointer
 var lk='';new MutationObserver(function(){var c=document.querySelector('.r2-tcard');if(!c||!c.offsetParent)return;var k=(c.className.match(/r2-k-\w+/)||[''])[0];if(k&&lk&&k!==lk){c.classList.remove('r2m-swap');void c.offsetWidth;c.classList.add('r2m-swap')}lk=k}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],childList:true});
 })();
 </script>
+<style id="r2-howto-hint">
+/* How to: the Rooms tab hops to show it's step 1 (Karen 7 Dec 2026) */
+@media (prefers-reduced-motion:no-preference){
+nav[aria-label="Main menu"] button.r2-hop{animation:r2hop 2.4s cubic-bezier(.3,1.5,.5,1) .6s infinite;position:relative;z-index:1}
+@keyframes r2hop{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-12px)}16%{transform:translateY(0)}22%{transform:translateY(-6px)}28%{transform:translateY(0)}}
+}
+nav[aria-label="Main menu"] button.r2-hop{box-shadow:0 0 0 2px #F2C21B,0 0 16px rgba(242,194,27,.55)!important}
+</style>
+<script>
+(function(){
+function sync(){[].slice.call(document.querySelectorAll('nav[aria-label="Main menu"]')).forEach(function(nav){
+ var bs=[].slice.call(nav.querySelectorAll('button')),cur=bs.filter(function(b){return b.getAttribute('aria-current')==='true'})[0],
+     onHow=!!cur&&/how\s*to/i.test(cur.textContent);
+ bs.forEach(function(b){var isRooms=/rooms|select\s*room/i.test(b.textContent);b.classList.toggle('r2-hop',onHow&&isRooms)})})}
+new MutationObserver(sync).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['aria-current'],childList:true});sync();
+})();
+</script>
 </body>
 </html>
