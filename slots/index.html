@@ -411,6 +411,10 @@ h3.nm, .nm { color: var(--rc); }
 .picked:has(.hs) { gap: 6px; padding-left: 12px; padding-right: 10px; }
 .picked:has(.hs) > i { margin-right: 2px; }
 .picked:has(.hs) .hs { margin-left: auto; flex: none; letter-spacing: .05em; padding: 3px 6px; }
+
+/* owner 8 Dec 2026: keep the room icon on the same line as its name (Maximillion's car wrapped above when the times were long) */
+.row h3.nm, .room h3.nm { white-space: nowrap; }
+@media (max-width: 640px) { .row { grid-template-columns: max-content minmax(0, 1fr); } .row .when { min-width: 0; } }
 </style>
 </head>
 <body>
