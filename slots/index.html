@@ -666,24 +666,23 @@ h3.nm, .nm { color: var(--rc); }
     if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
     return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> 11am · $35</s> <span class="st">Taken</span></span>' : '';
   }
-  /* owner 8 Dec 2026: tapping 24, 25 or 26 Dec 2026 – a quiet, classy snowfall (soft white + gold flakes) and a gold "Merry Christmas" */
+  /* owner 8 Dec 2026: tapping 24, 25 or 26 Dec 2026 – a light, quiet snowfall (owner: the text + flakes version was too much) */
   var xmLast = 0;
   function xmasBurst() {
     if (Date.now() - xmLast < 1500) return; xmLast = Date.now();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var layer = document.createElement('div'); layer.className = 'nyfx xm'; document.body.appendChild(layer);
-    for (var i = 0; i < 46; i++) {
-      var c = document.createElement('i'), gold = i % 5 === 0, flake = i % 7 === 0;
+    for (var i = 0; i < 18; i++) {
+      var c = document.createElement('i'), gold = i % 4 === 0, flake = false;
       c.className = flake ? 'fl' : gold ? 'au' : 'sn';
       if (flake) { c.textContent = '❄'; c.style.fontSize = (12 + Math.random() * 10) + 'px'; }
       else { var z = 2 + Math.random() * 4; c.style.width = c.style.height = z + 'px'; if (Math.random() < .35) c.style.filter = 'blur(1px)'; }
       c.style.left = (Math.random() * 100) + 'vw';
       c.style.setProperty('--sway', (Math.random() * 50 - 25) + 'px');
-      c.style.animationDuration = (3.6 + Math.random() * 2.2) + 's';
+      c.style.animationDuration = (4.5 + Math.random() * 2) + 's';
       c.style.animationDelay = (Math.random() * 900) + 'ms';
       layer.appendChild(c);
     }
-    var t = document.createElement('div'); t.className = 'xmt'; t.innerHTML = '<small>SEASON’S GREETINGS</small>Merry Christmas'; layer.appendChild(t);
     setTimeout(function () { layer.remove(); }, 6800);
   }
   /* owner 8 Dec 2026: tapping 1 Jan 2027 sets off a little confetti + fireworks burst (once per tap) */
