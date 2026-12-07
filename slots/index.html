@@ -386,19 +386,6 @@ h3.nm, .nm { color: var(--rc); }
 /* holiday season tag (Karen 30 Nov: 24–31 Dec at peak) */
 .picked:has(.hs) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .picked .hs { margin-left: auto; font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #F2C21B; border: 1px solid rgba(242,194,27,.5); padding: 3px 7px; white-space: nowrap; }
-
-/* owner 8 Dec 2026: Earliest-time view made calmer – one slim early-bird banner, a small pill on the row instead of a big pixel header,
-   time big on the right, button full width on phones */
-.ebnote { display: flex; align-items: center; gap: 12px; margin: 6px 0 12px; padding: 12px 14px; border: 1px solid rgba(102,199,255,.35); background: linear-gradient(90deg, rgba(102,199,255,.12), rgba(102,199,255,.03)); }
-.ebnote .dia { flex: none; width: 10px; height: 10px; background: var(--eb); transform: rotate(45deg); box-shadow: 0 0 10px rgba(102,199,255,.6); }
-.ebnote b { display: block; margin: 0 0 2px; font: 600 15px 'Chakra Petch', sans-serif; letter-spacing: .01em; color: var(--ink); }
-.ebnote span { font-size: 13px; color: var(--eb); }
-.row.ebrow { background: var(--panel); border-color: var(--line); border-left-color: var(--rc); }
-.row .when { text-align: right; }
-.row .when b { display: block; font: 700 22px/1.1 'Chakra Petch', sans-serif; color: var(--ink); }
-.row .when small { margin-top: 3px; }
-.ebtag { display: inline-block; margin: 0 0 5px; padding: 2px 8px; font: 600 11px 'Chakra Petch', sans-serif; letter-spacing: .04em; color: #0b2238; background: var(--eb); }
-@media (max-width: 640px) { .row .pickb { justify-self: stretch; text-align: center; } }
 </style>
 </head>
 <body>
@@ -832,11 +819,11 @@ h3.nm, .nm { color: var(--rc); }
     rows.sort(function (a, b) { return a[1].m - b[1].m || a[1].prices[3] - b[1].prices[3]; });
     /* early bird hunters: say up front which rooms still have it, and flag those rows */
     var ebs = rows.filter(function (r) { return r[1].eb; }).map(function (r) { return ROOMS[r[0]][0]; });
-    var top = ebs.length ? '<div class="ebnote"><i class="dia"></i><div><b>Early bird still open in ' + (ebs.length === 1 ? ebs[0] : ebs.length + ' rooms') + '</b><span>11am start · $35 / 3 hours</span></div></div>' : '';   /* owner 8 Dec: calmer, one short banner */
+    var top = ebs.length ? '<div class="ebnote"><b>EARLY BIRD AVAILABLE</b> 11am start · $35 for 3 hours · ' + (ebs.length === rows.length ? 'All rooms' : ebs.join(', ')) + '</div>' : '';   /* owner 8 Dec: say "All rooms" instead of listing every one */
     return top + rows.map(function (r) {
       var uid = r[0], o = r[1], R = ROOMS[uid];
       return '<div class="row' + (o.eb ? ' ebrow' : '') + '" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '" data-u="' + uid + '" data-m="' + o.m + '" role="button" tabindex="0"><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty" style="color:' + R[1] + '">' + R[2] + '</div></div>' +
-        '<div class="when">' + (o.eb ? '<span class="ebtag">Early bird</span>' : '') + '<b>' + clock(o.m) + '</b><small>' + money(o.prices[3]) + ' / 3 hours · up to ' + o.maxH + 'h</small></div>' +
+        '<div class="when">' + (o.eb ? '<span class="ebtag">EARLY BIRD AVAILABLE</span>' : '') + clock(o.m) + '<small>' + money(o.prices[3]) + ' for 3 hours · up to ' + o.maxH + ' hours</small></div>' +
         '<button class="pickb" type="button" data-u="' + uid + '" data-m="' + o.m + '">Start at ' + clock(o.m) + ' ›</button></div>';
     }).join('');
   }
