@@ -112,6 +112,13 @@ h3.nm, .nm { color: var(--rc); }
 .room.locked .lock svg { width: 16px; height: 16px; flex: none; }
 .full.ny { border-color: #FFD23F; background: rgba(255,210,63,.08); }
 .full.ny b { color: #FFD23F; line-height: 1.6; }
+.full.ny { animation: nyPop .5s cubic-bezier(.2,1.6,.4,1) both; }
+@keyframes nyPop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.nyfx { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.nyfx i { position: absolute; border-radius: 2px; animation: nyFly 2.2s cubic-bezier(.15,.7,.3,1) forwards; }
+.nyfx i.em { font-style: normal; font-size: 26px; }
+@keyframes nyFly { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 260px)) rotate(var(--rot)) scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .full.ny { animation: none; } }
 .full a { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 10px 14px; border: 1px solid var(--acc); color: var(--acc); text-decoration: none; margin-top: 2px; }
 .load { font-size: 9px; color: var(--acc); }
 @media (max-width: 640px) { .room { grid-template-columns: 1fr; gap: 8px; } h1 { font-size: 16px; } }
@@ -652,12 +659,32 @@ h3.nm, .nm { color: var(--rc); }
     if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
     return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> 11am · $35</s> <span class="st">Taken</span></span>' : '';
   }
+  /* owner 8 Dec 2026: tapping 1 Jan 2027 sets off a little confetti + fireworks burst (once per tap) */
+  var nyLast = 0;
+  function nyBurst() {
+    if (Date.now() - nyLast < 1500) return; nyLast = Date.now();
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = document.querySelector('.full.ny'); var r = box ? box.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
+    var layer = document.createElement('div'); layer.className = 'nyfx'; document.body.appendChild(layer);
+    var cols = ['#FFD23F', '#FF5C7A', '#7C5CFF', '#2EC4A6', '#5BC8FF', '#ffffff'], bits = ['🎉', '✨', '🥂', '🎆'];
+    for (var i = 0; i < 70; i++) {
+      var c = document.createElement('i'), big = i < 8;
+      var x = r.left + r.width / 2, y = r.top + 30, a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 220;
+      c.style.left = x + 'px'; c.style.top = y + 'px';
+      if (big) { c.textContent = bits[i % bits.length]; c.className = 'em'; }
+      else { c.style.background = cols[i % cols.length]; c.style.width = (5 + Math.random() * 5) + 'px'; c.style.height = (8 + Math.random() * 8) + 'px'; }
+      c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', (Math.sin(a) * d - 120) + 'px');
+      c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg'); c.style.animationDelay = (Math.random() * 120) + 'ms';
+      layer.appendChild(c);
+    }
+    setTimeout(function () { layer.remove(); }, 2600);
+  }
   function render() {
     var res = data, any = false;
     Object.keys(res.rooms).forEach(function (uid) { if (res.rooms[uid].list.length) any = true; });
     Array.prototype.forEach.call($('views').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view)); });
     $('tiers').innerHTML = '<span>3–6 hour sessions</span><span><i style="background:var(--eb)"></i>Early bird 11am · $35</span>';   /* review 20 Nov: one short line; peak days are already dotted on the calendar */
-    if (day === '2027-01-01') { $('board').innerHTML = '<div class="full ny" role="status"><b>🎉 HAPPY NEW YEAR!</b><p>We’re closed on 1 Jan for New Year’s Day.<br>Thanks for a great year – see you from 2 Jan!</p><a href="http://wa.me/6591625767" target="_blank" rel="noopener">WHATSAPP US</a></div>'; return; }   /* owner 8 Dec 2026: shop closed New Year's Day */
+    if (day === '2027-01-01') { $('board').innerHTML = '<div class="full ny" role="status"><b>🎉 HAPPY NEW YEAR!</b><p>We’re closed on 1 Jan for New Year’s Day.<br>Thanks for a great year – see you from 2 Jan!</p><a href="http://wa.me/6591625767" target="_blank" rel="noopener">WHATSAPP US</a></div>'; nyBurst(); return; }   /* owner 8 Dec 2026: shop closed New Year's Day */
     if (!any) { $('board').innerHTML = noneMsg(); return; }
     $('board').innerHTML = view === 'time' ? byTime() : view === 'early' ? byEarliest() : byRoom();
     var sel = $('board').querySelector('.hours button[aria-pressed="true"]'); if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
