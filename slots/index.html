@@ -405,10 +405,11 @@ h3.nm, .nm { color: var(--rc); }
 .row .rbtns > button:only-child, .room .btns > button:only-child { grid-column: 1 / -1; }
 @media (max-width: 640px) { .row .rbtns { grid-column: 1 / -1; } }
 /* owner 8 Dec 2026: holiday "You picked" box – stacked and calmer */
-.picked.hol { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border: 1px solid rgba(233,196,106,.45); background: linear-gradient(135deg, rgba(18,48,32,.7), rgba(233,196,106,.07)); }
+.picked.hol { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid #5BE37D; background: rgba(91,227,125,.08); }
 .picked.hol > i { flex: none; width: 36px; height: 36px; margin: 0; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(91,227,125,.55); background: rgba(91,227,125,.1); font-size: 16px; }
 .picked.hol .pk small { display: block; font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: var(--mute); }
-.picked.hol .pk b { display: block; font-size: 22px; line-height: 1.15; margin: 3px 0 9px; }
+.picked.hol .pk b { display: block; font-size: 20px; line-height: 1.15; margin-top: 3px; }
+.picked.hol .pk .hs { margin-top: 9px; }
 .picked.hol .hs { margin-left: 0; display: inline-block; }
 </style>
 </head>
@@ -662,8 +663,9 @@ h3.nm, .nm { color: var(--rc); }
     $('picked').hidden = !day;
     var hol = day && day >= '2026-12-24' && day <= '2026-12-31', dl = day ? (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') : '';
     /* owner 8 Dec 2026: holiday days get a prettier stacked box – small "YOU PICKED", big date, gold tag under it */
-    $('picked').classList.toggle('hol', !!hol);
-    $('picked').innerHTML = !day ? '' : hol ? '<i>✓</i><div class="pk"><small>You picked</small><b>' + dl + '</b><em class="hs">🎄 Holiday season · peak rate</em></div>' : '<i>✓</i>You picked <b>' + dl + '</b>';
+    /* owner 8 Dec: same stacked layout on every date, so holiday days don't look like a different box – they only add the tag (+ snow) */
+    $('picked').classList.toggle('hol', !!day);
+    $('picked').innerHTML = !day ? '' : '<i>✓</i><div class="pk"><small>You picked</small><b>' + dl + '</b>' + (hol ? '<em class="hs">🎄 Holiday season · peak rate</em>' : '') + '</div>';
     $('toToday').hidden = calM === first && day === today;
   }
   function dayLabel(d) { var dt = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()]; }
