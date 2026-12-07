@@ -110,14 +110,18 @@ h3.nm, .nm { color: var(--rc); }
   background: repeating-linear-gradient(135deg, rgba(244,241,251,.04) 0 6px, transparent 6px 12px), var(--panel); }
 .room.locked .lock { display: flex; align-items: center; gap: 10px; font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; line-height: 1.7; color: var(--mute); text-align: right; }
 .room.locked .lock svg { width: 16px; height: 16px; flex: none; }
-.full.ny { border-color: #FFD23F; background: rgba(255,210,63,.08); }
+.full.ny { border: 1px solid rgba(233,196,106,.55); background: linear-gradient(180deg, rgba(233,196,106,.10), rgba(233,196,106,.03)); padding: 22px 16px; }
 .full.ny b { color: #FFD23F; line-height: 1.6; }
-.full.ny { animation: nyPop .5s cubic-bezier(.2,1.6,.4,1) both; }
-@keyframes nyPop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+.full.ny { animation: nyPop .6s ease-out both; }
+@keyframes nyPop { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.full.ny .nyk { font: 500 10px/1 system-ui, sans-serif; letter-spacing: .32em; color: rgba(255,255,255,.6); }
+.full.ny .nyh { font: italic 400 34px/1.05 Georgia, 'Times New Roman', serif; letter-spacing: .01em; color: #E9C46A; text-shadow: 0 0 16px rgba(233,196,106,.35); }
+.full.ny .nyy { font: 500 12px/1 system-ui, sans-serif; font-style: normal; letter-spacing: .5em; color: #E9C46A; margin: -4px 0 4px .5em; }
 .nyfx { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-.nyfx i { position: absolute; border-radius: 2px; animation: nyFly 2.2s cubic-bezier(.15,.7,.3,1) forwards; }
-.nyfx i.em { font-style: normal; font-size: 26px; }
-@keyframes nyFly { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 260px)) rotate(var(--rot)) scale(1); opacity: 0; } }
+.nyfx i.fw { position: absolute; width: 3px; height: 3px; border-radius: 50%; box-shadow: 0 0 6px currentColor; opacity: 0; animation: nyFw 1.6s cubic-bezier(.1,.8,.3,1) forwards; }
+@keyframes nyFw { 0% { transform: translate(-50%,-50%); opacity: 1; } 70% { opacity: .9; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 28px)); opacity: 0; } }
+.nyfx i.flash { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: radial-gradient(rgba(255,240,200,.55), transparent 70%); opacity: 0; animation: nyFl .5s ease-out forwards; }
+@keyframes nyFl { 0% { opacity: 0; transform: scale(.3); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.6); } }
 .nyfx.xm i { font-style: normal; line-height: 1; color: rgba(255,255,255,.75); text-shadow: 0 0 6px rgba(255,255,255,.35); opacity: 0; animation-name: xmSnow; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
 .nyfx.xm i.au { color: rgba(233,196,106,.85); text-shadow: 0 0 6px rgba(233,196,106,.45); }
 @keyframes xmSnow {
@@ -690,32 +694,35 @@ h3.nm, .nm { color: var(--rc); }
     }
     setTimeout(function () { layer.remove(); }, 9500);
   }
-  /* owner 8 Dec 2026: tapping 1 Jan 2027 sets off a little confetti + fireworks burst (once per tap) */
+  /* owner 8 Dec 2026: tapping 1 Jan 2027 – a few soft gold fireworks bursting behind the New Year box (classy, no confetti) */
   var nyLast = 0;
   function nyBurst() {
     if (Date.now() - nyLast < 1500) return; nyLast = Date.now();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var box = document.querySelector('.full.ny'); var r = box ? box.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0 };
+    var box = document.querySelector('.full.ny'); var r = box ? box.getBoundingClientRect() : { left: 0, top: innerHeight / 3, width: innerWidth, height: 200 };
     var layer = document.createElement('div'); layer.className = 'nyfx'; document.body.appendChild(layer);
-    var cols = ['#FFD23F', '#FF5C7A', '#7C5CFF', '#2EC4A6', '#5BC8FF', '#ffffff'], bits = ['🎉', '✨', '🥂', '🎆'];
-    for (var i = 0; i < 70; i++) {
-      var c = document.createElement('i'), big = i < 8;
-      var x = r.left + r.width / 2, y = r.top + 30, a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 220;
-      c.style.left = x + 'px'; c.style.top = y + 'px';
-      if (big) { c.textContent = bits[i % bits.length]; c.className = 'em'; }
-      else { c.style.background = cols[i % cols.length]; c.style.width = (5 + Math.random() * 5) + 'px'; c.style.height = (8 + Math.random() * 8) + 'px'; }
-      c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', (Math.sin(a) * d - 120) + 'px');
-      c.style.setProperty('--rot', (Math.random() * 900 - 450) + 'deg'); c.style.animationDelay = (Math.random() * 120) + 'ms';
-      layer.appendChild(c);
-    }
-    setTimeout(function () { layer.remove(); }, 2600);
+    var spots = [[.22, -.15, 0], [.78, -.05, 450], [.5, -.35, 900], [.3, .9, 1350], [.72, .75, 1750]];
+    var cols = ['#F3D58A', '#E9C46A', '#FFF4D6', '#ffffff'];
+    spots.forEach(function (sp, k) {
+      var x = r.left + r.width * sp[0], y = r.top + r.height * sp[1], n = 26, R = 55 + Math.random() * 35;
+      for (var i = 0; i < n; i++) {
+        var c = document.createElement('i'), a = (i / n) * Math.PI * 2 + Math.random() * .15, d = R * (.75 + Math.random() * .35);
+        c.className = 'fw'; c.style.left = x + 'px'; c.style.top = y + 'px';
+        c.style.background = cols[(i + k) % cols.length]; c.style.color = c.style.background;
+        c.style.setProperty('--dx', Math.cos(a) * d + 'px'); c.style.setProperty('--dy', Math.sin(a) * d + 'px');
+        c.style.animationDelay = sp[2] + 'ms';
+        layer.appendChild(c);
+      }
+      var f = document.createElement('i'); f.className = 'flash'; f.style.left = x + 'px'; f.style.top = y + 'px'; f.style.animationDelay = sp[2] + 'ms'; layer.appendChild(f);
+    });
+    setTimeout(function () { layer.remove(); }, 4200);
   }
   function render() {
     var res = data, any = false;
     Object.keys(res.rooms).forEach(function (uid) { if (res.rooms[uid].list.length) any = true; });
     Array.prototype.forEach.call($('views').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view)); });
     $('tiers').innerHTML = '<span>3–6 hour sessions</span><span><i style="background:var(--eb)"></i>Early bird 11am · $35</span>';   /* review 20 Nov: one short line; peak days are already dotted on the calendar */
-    if (day === '2027-01-01') { $('board').innerHTML = '<div class="full ny" role="status"><b>🎉 HAPPY NEW YEAR!</b><p>We’re closed on 1 Jan for New Year’s Day.<br>Thanks for a great year – see you from 2 Jan!</p><a href="http://wa.me/6591625767" target="_blank" rel="noopener">WHATSAPP US</a></div>'; nyBurst(); return; }   /* owner 8 Dec 2026: shop closed New Year's Day */
+    if (day === '2027-01-01') { $('board').innerHTML = '<div class="full ny" role="status"><small class="nyk">CLOSED · 1 JAN</small><b class="nyh">Happy New Year</b><i class="nyy">2027</i><p>We’re taking New Year’s Day off.<br>Thanks for a great year – see you from 2&nbsp;Jan!</p><a href="http://wa.me/6591625767" target="_blank" rel="noopener">WHATSAPP US</a></div>'; nyBurst(); return; }   /* owner 8 Dec 2026: shop closed New Year's Day */
     if (!any) { $('board').innerHTML = noneMsg(); return; }
     $('board').innerHTML = view === 'time' ? byTime() : view === 'early' ? byEarliest() : byRoom();
     var sel = $('board').querySelector('.hours button[aria-pressed="true"]'); if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
