@@ -405,6 +405,12 @@ h3.nm, .nm { color: var(--rc); }
 .row .rbtns, .room .btns { grid-template-columns: repeat(2, minmax(0, 138px)); width: auto; gap: 8px; }
 .row .rbtns > button, .room .btns > button { min-height: 42px; font-size: 13px; padding: 0 8px; gap: 5px; }
 .row .rbtns > button:only-child, .room .btns > button:only-child { grid-column: auto; }
+
+/* owner 8 Dec 2026: "You picked …" and the holiday tag on one line */
+.picked:has(.hs) { flex-wrap: wrap; white-space: nowrap; }   /* stays on one line when it fits; wraps only on very narrow phones */
+.picked:has(.hs) { gap: 6px; padding-left: 12px; padding-right: 10px; }
+.picked:has(.hs) > i { margin-right: 2px; }
+.picked:has(.hs) .hs { margin-left: auto; flex: none; letter-spacing: .05em; padding: 3px 6px; }
 </style>
 </head>
 <body>
@@ -655,7 +661,7 @@ h3.nm, .nm { color: var(--rc); }
     $('days').innerHTML = h;
     /* the chosen day, confirmed under the calendar: "✓ You picked Today · Sat 7 Nov" */
     $('picked').hidden = !day;
-    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs">🎄 Holiday season · peak rate</em>' : '') : '';
+    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs">🎄 Holiday peak</em>' : '') : '';
     $('toToday').hidden = calM === first && day === today;
   }
   function dayLabel(d) { var dt = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()]; }
