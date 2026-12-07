@@ -118,15 +118,15 @@ h3.nm, .nm { color: var(--rc); }
 .nyfx i { position: absolute; border-radius: 2px; animation: nyFly 2.2s cubic-bezier(.15,.7,.3,1) forwards; }
 .nyfx i.em { font-style: normal; font-size: 26px; }
 @keyframes nyFly { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 260px)) rotate(var(--rot)) scale(1); opacity: 0; } }
-.nyfx.xm i { border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 6px rgba(255,255,255,.5); opacity: 0; animation-name: xmSnow; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
-.nyfx.xm i.au { background: #E9C46A; box-shadow: 0 0 6px rgba(233,196,106,.7); }
+.nyfx.xm i { font-style: normal; line-height: 1; color: rgba(255,255,255,.75); text-shadow: 0 0 6px rgba(255,255,255,.35); opacity: 0; animation-name: xmSnow; animation-timing-function: ease-in-out; animation-fill-mode: forwards; }
+.nyfx.xm i.au { color: rgba(233,196,106,.85); text-shadow: 0 0 6px rgba(233,196,106,.45); }
 @keyframes xmSnow {
-  0%   { transform: translate(0, 0); opacity: 0; }
-  15%  { opacity: .9; }
-  25%  { transform: translate(var(--sw), calc(var(--fall) * .25)); }
-  50%  { transform: translate(calc(var(--sw) * -0.6), calc(var(--fall) * .5)); }
-  75%  { transform: translate(var(--sw), calc(var(--fall) * .75)); opacity: .85; }
-  100% { transform: translate(0, var(--fall)); opacity: 0; }
+  0%   { transform: translate(0, 0) rotate(0); opacity: 0; }
+  15%  { opacity: .85; }
+  25%  { transform: translate(var(--sw), calc(var(--fall) * .25)) rotate(calc(var(--spin) * .25)); }
+  50%  { transform: translate(calc(var(--sw) * -0.6), calc(var(--fall) * .5)) rotate(calc(var(--spin) * .5)); }
+  75%  { transform: translate(var(--sw), calc(var(--fall) * .75)) rotate(calc(var(--spin) * .75)); opacity: .8; }
+  100% { transform: translate(0, var(--fall)) rotate(var(--spin)); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .full.ny { animation: none; } }
 .full a { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 10px 14px; border: 1px solid var(--acc); color: var(--acc); text-decoration: none; margin-top: 2px; }
@@ -676,14 +676,14 @@ h3.nm, .nm { color: var(--rc); }
     if (Date.now() - xmLast < 1500) return; xmLast = Date.now();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var layer = document.createElement('div'); layer.className = 'nyfx xm'; document.body.appendChild(layer);
-    for (var i = 0; i < 34; i++) {
-      var c = document.createElement('i'), z = 2 + Math.random() * 4, near = z > 4.5;
-      c.className = i % 6 === 0 ? 'au' : 'sn';
-      c.style.width = c.style.height = z + 'px';
-      if (!near && Math.random() < .5) c.style.filter = 'blur(.8px)';
-      c.style.left = (Math.random() * 100) + 'vw'; c.style.top = (Math.random() * 85) + 'vh';
+    for (var i = 0; i < 22; i++) {   /* owner 8 Dec: round dots looked like the calendar's peak-day dots – use real flake shapes */
+      var c = document.createElement('i'), z = 10 + Math.random() * 12, near = z > 17;
+      c.className = i % 6 === 0 ? 'au' : 'sn'; c.textContent = '❄\uFE0E';   /* text style, so iPhones don't swap in the blue emoji */
+      c.style.fontSize = z + 'px';
+      c.style.left = (Math.random() * 96) + 'vw'; c.style.top = (Math.random() * 85) + 'vh';
       var sw = 10 + Math.random() * 22; c.style.setProperty('--sw', (Math.random() < .5 ? -sw : sw) + 'px');
-      c.style.setProperty('--fall', (near ? 22 : 12) + Math.random() * 10 + 'vh');   /* bigger (nearer) flakes fall a little further */
+      c.style.setProperty('--fall', (near ? 22 : 12) + Math.random() * 10 + 'vh');
+      c.style.setProperty('--spin', (Math.random() < .5 ? -1 : 1) * (60 + Math.random() * 120) + 'deg');
       c.style.animationDuration = (5 + Math.random() * 2.5) + 's';
       c.style.animationDelay = (Math.random() * 1400) + 'ms';
       layer.appendChild(c);
