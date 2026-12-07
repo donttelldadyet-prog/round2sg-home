@@ -393,6 +393,13 @@ h3.nm, .nm { color: var(--rc); }
 .row .photob:hover { border-color: var(--rc); color: var(--rc); }
 .row .photob svg { width: 13px; height: 13px; }
 @media (max-width: 640px) { .row .rbtns { grid-column: 1 / -1; } }
+
+/* owner 8 Dec 2026: neat buttons – "Start at …" / "Choose a time" and "Room preview" always two equal halves, same height, text centred */
+.row .rbtns, .room .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.row .rbtns > button, .room .btns > button { width: 100%; min-height: 48px; margin: 0; padding: 0 10px; justify-content: center; text-align: center; white-space: nowrap; display: inline-flex; align-items: center; }
+.row .rbtns > button, .room .btns > button { grid-column: auto; justify-self: stretch; }
+.row .rbtns > button:only-child, .room .btns > button:only-child { grid-column: 1 / -1; }
+@media (max-width: 640px) { .row .rbtns { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
