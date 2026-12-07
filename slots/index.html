@@ -426,7 +426,8 @@ h3.nm, .nm { color: var(--rc); }
 .picked.xmas .hs.hs { border-top-color: rgba(224,64,64,.35); }
 .picked.xmas .hs { color: #FFD23F; }
 @media (prefers-reduced-motion: reduce) { .picked.xmas .hst { animation: none; } }
-.picked.xmas > *:not(.bxsnow) { position: relative; z-index: 1; }
+.picked.snowy { position: relative; overflow: hidden; }
+.picked.snowy > *:not(.bxsnow) { position: relative; z-index: 1; }
 .bxsnow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 /* the tree shines: a soft gold glow that breathes, plus a little twinkle star */
 .picked.xmas .hst { position: relative; display: inline-block; animation: treeGlow 2.2s ease-in-out infinite; }
@@ -691,7 +692,8 @@ h3.nm, .nm { color: var(--rc); }
     $('picked').hidden = !day;
     $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + '<i class="dot">·</i>Peak rate</em>' : '') : '';
     /* owner 8 Dec 2026: 24–26 Dec box is merrier – its own name on the tag, a twinkling string of lights along the top, a red-green glow */
-    $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) boxSnow($('picked'));
+    var snowy = !!day && day >= '2026-12-24' && day <= '2026-12-31';   /* owner 8 Dec: snow on every holiday-season day, 24–31 Dec */
+    $('picked').classList.toggle('xmas', !!XMAS[day]); $('picked').classList.toggle('snowy', snowy); if (snowy) boxSnow($('picked'));
     $('toToday').hidden = calM === first && day === today;
   }
   function dayLabel(d) { var dt = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()]; }
