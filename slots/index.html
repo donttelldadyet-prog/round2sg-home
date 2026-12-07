@@ -414,6 +414,12 @@ h3.nm, .nm { color: var(--rc); }
 /* owner 8 Dec 2026: keep the room icon on the same line as its name (Maximillion's car wrapped above when the times were long) */
 .row h3.nm, .room h3.nm { white-space: nowrap; }
 @media (max-width: 640px) { .row { grid-template-columns: max-content minmax(0, 1fr); } .row .when { min-width: 0; } }
+
+/* owner 8 Dec 2026: two lines – "You picked …" on top, a thin gold rule, then "🎄 HOLIDAY SEASON · PEAK RATE" lined up under the text */
+.picked:has(.hs) { flex-wrap: wrap; align-items: center; row-gap: 0; padding-bottom: 12px; }
+.picked:has(.hs) .hs.hs { flex: 0 0 100%; margin: 10px 0 0; padding: 9px 0 0 0; border: 0; border-top: 1px solid rgba(242,194,27,.28); background: none; display: flex; align-items: center; gap: 8px; font-size: 11px; letter-spacing: .12em; color: #F2C21B; white-space: nowrap; }
+.picked:has(.hs) .hs .hst { font-size: 15px; line-height: 1; letter-spacing: 0; }
+.picked .hs .dot { color: rgba(242,194,27,.55); font-style: normal; margin: 0; }
 </style>
 </head>
 <body>
@@ -664,7 +670,7 @@ h3.nm, .nm { color: var(--rc); }
     $('days').innerHTML = h;
     /* the chosen day, confirmed under the calendar: "✓ You picked Today · Sat 7 Nov" */
     $('picked').hidden = !day;
-    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs">🎄 Holiday peak</em>' : '') : '';
+    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>Holiday season<i class="dot">·</i>Peak rate</em>' : '') : '';
     $('toToday').hidden = calM === first && day === today;
   }
   function dayLabel(d) { var dt = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()]; }
