@@ -386,6 +386,13 @@ h3.nm, .nm { color: var(--rc); }
 /* holiday season tag (Karen 30 Nov: 24–31 Dec at peak) */
 .picked:has(.hs) { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
 .picked .hs { margin-left: auto; font-style: normal; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #F2C21B; border: 1px solid rgba(242,194,27,.5); padding: 3px 7px; white-space: nowrap; }
+
+/* owner 8 Dec 2026: Room preview button on Start time / Earliest time rows, next to Start at … */
+.row .rbtns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.row .photob { font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: .02em; padding: 0 14px; min-height: 44px; background: transparent; color: var(--mute); border: 1px solid var(--line); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.row .photob:hover { border-color: var(--rc); color: var(--rc); }
+.row .photob svg { width: 13px; height: 13px; }
+@media (max-width: 640px) { .row .rbtns { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -806,7 +813,7 @@ h3.nm, .nm { color: var(--rc); }
         var o = list[0], R = ROOMS[uid];
         inner += '<div class="row" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '" data-u="' + uid + '" data-m="' + o.m + '" role="button" tabindex="0"><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty">' + R[2] + '</div></div>' +
           '<div class="when">' + list.map(function (x) { return clock(x.m); }).join(' · ') + '<small>' + (o.eb ? 'Early bird · ' : '') + 'from ' + money(o.prices[3]) + ' · up to ' + o.maxH + ' hours</small></div>' +
-          '<button class="pickb" type="button" data-u="' + uid + '" data-m="' + o.m + '">Start at ' + clock(o.m) + ' ›</button></div>';
+          '<div class="rbtns"><button class="pickb" type="button" data-u="' + uid + '" data-m="' + o.m + '">Start at ' + clock(o.m) + ' ›</button>' + photoBtn(uid) + '</div></div>';   /* owner 8 Dec: room preview here too */
       });
       if (inner) html += tierBox(g, inner);
     });
@@ -824,7 +831,7 @@ h3.nm, .nm { color: var(--rc); }
       var uid = r[0], o = r[1], R = ROOMS[uid];
       return '<div class="row' + (o.eb ? ' ebrow' : '') + '" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '" data-u="' + uid + '" data-m="' + o.m + '" role="button" tabindex="0"><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty" style="color:' + R[1] + '">' + R[2] + '</div></div>' +
         '<div class="when">' + (o.eb ? '<span class="ebtag">EARLY BIRD AVAILABLE</span>' : '') + clock(o.m) + '<small>' + money(o.prices[3]) + ' for 3 hours · up to ' + o.maxH + ' hours</small></div>' +
-        '<button class="pickb" type="button" data-u="' + uid + '" data-m="' + o.m + '">Start at ' + clock(o.m) + ' ›</button></div>';
+        '<div class="rbtns"><button class="pickb" type="button" data-u="' + uid + '" data-m="' + o.m + '">Start at ' + clock(o.m) + ' ›</button>' + photoBtn(uid) + '</div></div>';   /* owner 8 Dec: room preview here too */
     }).join('');
   }
 
