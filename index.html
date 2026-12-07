@@ -1272,19 +1272,34 @@ var lk='';new MutationObserver(function(){var c=document.querySelector('.r2-tcar
 })();
 </script>
 <style id="r2-howto-hint">
-/* How to: the Rooms tab hops to show it's step 1 (Karen 7 Dec 2026) */
+/* How to → step 1 is obvious (Karen 7 Dec 2026): step 01 lit + tappable, the Rooms tab glows and hops */
 @media (prefers-reduced-motion:no-preference){
-nav[aria-label="Main menu"] button.r2-hop{animation:r2hop 2.4s cubic-bezier(.3,1.5,.5,1) .6s infinite;position:relative;z-index:1}
-@keyframes r2hop{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-12px)}16%{transform:translateY(0)}22%{transform:translateY(-6px)}28%{transform:translateY(0)}}
+nav[aria-label="Main menu"] button.r2-hop{animation:r2hop 2.6s cubic-bezier(.3,1.5,.5,1) .8s infinite}
+@keyframes r2hop{0%,40%,100%{transform:translateY(0)}8%{transform:translateY(-10px)}16%{transform:translateY(0)}22%{transform:translateY(-5px)}28%{transform:translateY(0)}}
+.r2-step1go{animation:r2go 1.6s ease-in-out infinite}
+@keyframes r2go{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 }
-nav[aria-label="Main menu"] button.r2-hop{box-shadow:0 0 0 2px #F2C21B,0 0 16px rgba(242,194,27,.55)!important}
+nav[aria-label="Main menu"] button.r2-hop{position:relative;z-index:2;overflow:visible!important;box-shadow:0 0 0 2px #F2C21B,0 0 16px rgba(242,194,27,.5)!important}
+.r2-in ol>li.r2-step1{cursor:pointer;margin-left:-10px;margin-right:-10px;padding:10px!important;border:1px solid rgba(242,194,27,.55);background:rgba(242,194,27,.07)}
+.r2-in ol>li.r2-step1>span:first-child{color:#F2C21B!important}
+.r2-step1go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:8px/1 "Press Start 2P",monospace;letter-spacing:.08em;color:#0b0914;background:#F2C21B;padding:8px 10px;border:0;cursor:pointer}
+.r2-in ol>li:not(.r2-step1){opacity:.72}
 </style>
 <script>
 (function(){
-function sync(){[].slice.call(document.querySelectorAll('nav[aria-label="Main menu"]')).forEach(function(nav){
- var bs=[].slice.call(nav.querySelectorAll('button')),cur=bs.filter(function(b){return b.getAttribute('aria-current')==='true'})[0],
-     onHow=!!cur&&/how\s*to/i.test(cur.textContent);
- bs.forEach(function(b){var isRooms=/rooms|select\s*room/i.test(b.textContent);b.classList.toggle('r2-hop',onHow&&isRooms)})})}
+function navs(){return [].slice.call(document.querySelectorAll('nav[aria-label="Main menu"]')).filter(function(n){return n.offsetParent})}
+function roomsBtn(){var n=navs()[0];if(!n)return null;return [].slice.call(n.querySelectorAll('button')).filter(function(b){return /rooms|select\s*room/i.test(b.textContent)})[0]}
+var busy=false;
+function sync(){if(busy)return;busy=true;
+ [].slice.call(document.querySelectorAll('nav[aria-label="Main menu"]')).forEach(function(nav){
+  var bs=[].slice.call(nav.querySelectorAll('button')),cur=bs.filter(function(b){return b.getAttribute('aria-current')==='true'})[0],
+      onHow=!!cur&&/how\s*to/i.test(cur.textContent);
+  bs.forEach(function(b){b.classList.toggle('r2-hop',onHow&&/rooms|select\s*room/i.test(b.textContent))})});
+ /* step 01 on the How to page: lit, tappable, with a "PICK A ROOM" button */
+ [].slice.call(document.querySelectorAll('.r2-in ol')).forEach(function(ol){var li=ol.querySelector('li');if(!li||!/character|room/i.test(li.textContent))return;
+  if(!li.classList.contains('r2-step1')){li.classList.add('r2-step1');li.setAttribute('role','link');li.addEventListener('click',function(){var r=roomsBtn();if(r)r.click()})}
+  var box=li.lastElementChild||li;if(!li.querySelector('.r2-step1go')){var g=document.createElement('button');g.type='button';g.className='r2-step1go';g.textContent='PICK A ROOM \u203a';(li.children[1]||li).appendChild(g)}});
+ busy=false}
 new MutationObserver(sync).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['aria-current'],childList:true});sync();
 })();
 </script>
