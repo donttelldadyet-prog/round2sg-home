@@ -118,9 +118,13 @@ h3.nm, .nm { color: var(--rc); }
 .nyfx i { position: absolute; border-radius: 2px; animation: nyFly 2.2s cubic-bezier(.15,.7,.3,1) forwards; }
 .nyfx i.em { font-style: normal; font-size: 26px; }
 @keyframes nyFly { 0% { transform: translate(-50%,-50%) scale(.4); opacity: 1; } 55% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 260px)) rotate(var(--rot)) scale(1); opacity: 0; } }
-.nyfx.xm i { top: -40px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px rgba(255,255,255,.8); animation-name: xmFall; animation-timing-function: linear; animation-fill-mode: forwards; }
-.nyfx.xm i.em { background: none; box-shadow: none; font-size: 26px; }
-@keyframes xmFall { 0% { transform: translate(0,0) rotate(0); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(var(--sway), 55vh) rotate(var(--rot)); } 85% { opacity: 1; } 100% { transform: translate(0, 110vh) rotate(calc(var(--rot) * -1)); opacity: 0; } }
+.nyfx.xm i { top: -30px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 8px rgba(255,255,255,.6); animation-name: xmFall; animation-timing-function: linear; animation-fill-mode: forwards; opacity: 0; }
+.nyfx.xm i.au { background: #E9C46A; box-shadow: 0 0 8px rgba(233,196,106,.8); }
+.nyfx.xm i.fl { background: none; box-shadow: none; color: rgba(255,255,255,.85); text-shadow: 0 0 8px rgba(255,255,255,.5); }
+@keyframes xmFall { 0% { transform: translate(0,0); opacity: 0; } 12% { opacity: 1; } 50% { transform: translate(var(--sway), 55vh) rotate(90deg); } 88% { opacity: .9; } 100% { transform: translate(0, 110vh) rotate(180deg); opacity: 0; } }
+.xmt { position: absolute; left: 0; right: 0; top: 38%; text-align: center; color: #E9C46A; font: italic 400 40px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: .02em; text-shadow: 0 0 18px rgba(233,196,106,.45), 0 2px 12px rgba(0,0,0,.7); animation: xmText 4.6s ease-in-out .3s both; }
+.xmt small { display: block; font: 500 11px/1 system-ui, sans-serif; font-style: normal; letter-spacing: .38em; color: rgba(255,255,255,.8); margin-bottom: 12px; }
+@keyframes xmText { 0% { opacity: 0; transform: translateY(10px); filter: blur(4px); } 22% { opacity: 1; transform: none; filter: none; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .full.ny { animation: none; } }
 .full a { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 10px 14px; border: 1px solid var(--acc); color: var(--acc); text-decoration: none; margin-top: 2px; }
 .load { font-size: 9px; color: var(--acc); }
@@ -662,25 +666,25 @@ h3.nm, .nm { color: var(--rc); }
     if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
     return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> 11am · $35</s> <span class="st">Taken</span></span>' : '';
   }
-  /* owner 8 Dec 2026: tapping 24, 25 or 26 Dec 2026 makes snow + Christmas emojis fall across the screen */
+  /* owner 8 Dec 2026: tapping 24, 25 or 26 Dec 2026 – a quiet, classy snowfall (soft white + gold flakes) and a gold "Merry Christmas" */
   var xmLast = 0;
   function xmasBurst() {
     if (Date.now() - xmLast < 1500) return; xmLast = Date.now();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     var layer = document.createElement('div'); layer.className = 'nyfx xm'; document.body.appendChild(layer);
-    var bits = ['🎄', '🎅', '🎁', '⛄', '🦌', '🔔'];
-    for (var i = 0; i < 60; i++) {
-      var c = document.createElement('i'), em = i < 12;
-      c.className = em ? 'em' : 'sn';
-      if (em) c.textContent = bits[i % bits.length]; else { var z = 4 + Math.random() * 7; c.style.width = c.style.height = z + 'px'; }
+    for (var i = 0; i < 46; i++) {
+      var c = document.createElement('i'), gold = i % 5 === 0, flake = i % 7 === 0;
+      c.className = flake ? 'fl' : gold ? 'au' : 'sn';
+      if (flake) { c.textContent = '❄'; c.style.fontSize = (12 + Math.random() * 10) + 'px'; }
+      else { var z = 2 + Math.random() * 4; c.style.width = c.style.height = z + 'px'; if (Math.random() < .35) c.style.filter = 'blur(1px)'; }
       c.style.left = (Math.random() * 100) + 'vw';
-      c.style.setProperty('--sway', (Math.random() * 80 - 40) + 'px');
-      c.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
-      c.style.animationDuration = (2.2 + Math.random() * 1.6) + 's';
-      c.style.animationDelay = (Math.random() * 700) + 'ms';
+      c.style.setProperty('--sway', (Math.random() * 50 - 25) + 'px');
+      c.style.animationDuration = (3.6 + Math.random() * 2.2) + 's';
+      c.style.animationDelay = (Math.random() * 900) + 'ms';
       layer.appendChild(c);
     }
-    setTimeout(function () { layer.remove(); }, 4800);
+    var t = document.createElement('div'); t.className = 'xmt'; t.innerHTML = '<small>SEASON’S GREETINGS</small>Merry Christmas'; layer.appendChild(t);
+    setTimeout(function () { layer.remove(); }, 6800);
   }
   /* owner 8 Dec 2026: tapping 1 Jan 2027 sets off a little confetti + fireworks burst (once per tap) */
   var nyLast = 0;
