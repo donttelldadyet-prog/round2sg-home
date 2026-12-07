@@ -414,6 +414,7 @@ h3.nm, .nm { color: var(--rc); }
 /* owner 8 Dec 2026: keep the room icon on the same line as its name (Maximillion's car wrapped above when the times were long) */
 .row h3.nm, .room h3.nm { white-space: nowrap; }
 @media (max-width: 640px) { .row { grid-template-columns: max-content minmax(0, 1fr); } .row .when { min-width: 0; } }
+.row .when { text-align: right; justify-self: end; }   /* owner 8 Dec: times + price line up on the right edge */
 
 /* owner 8 Dec 2026: two lines – "You picked …" on top, a thin gold rule, then "🎄 HOLIDAY SEASON · PEAK RATE" lined up under the text */
 .picked:has(.hs) { flex-wrap: wrap; align-items: center; row-gap: 0; padding-bottom: 12px; }
