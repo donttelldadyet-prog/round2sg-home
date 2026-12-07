@@ -169,6 +169,9 @@ h3.nm, .nm { color: var(--rc); }
 .room:hover { border-color: rgba(244,241,251,.3); }
 .room .free { font-size: 13px; color: var(--rc, var(--free)); margin-top: 6px; }
 .room .free.no { color: var(--mute); }
+/* Karen 7 Dec: the start-time line bold, the FROM price under it regular */
+.room .free { font-weight: 600; }
+.room .free > span { font-weight: 400; }
 .room .pickb { font: 600 13px 'Chakra Petch', sans-serif; letter-spacing: .02em; padding: 6px 12px; margin-top: 10px; background: transparent; color: var(--ink); border: 1px solid var(--line); }
 .room:hover .pickb, .room .pickb:hover { border-color: var(--rc); color: var(--rc); }
 .room .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
