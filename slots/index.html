@@ -462,20 +462,39 @@ h3.nm, .nm { color: var(--rc); }
 .track .tail { position: absolute; top: 3px; bottom: 3px; background: var(--rc, var(--tc)); opacity: .55; border-radius: 0 3px 3px 0; pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.12)); mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.12)); }
 
-/* owner 8 Dec 2026: Valentine's 13–14 Feb 2027 – rose box, hearts drifting up, heart chocolate box in the corner that beats */
+/* owner 8 Dec 2026: Valentine's 13–14 Feb 2027 – rose box, hearts drifting up, love letter in the corner */
 .picked.val { border-color: rgba(255,111,142,.7); background: radial-gradient(120% 140% at 0% 0%, rgba(255,111,142,.20), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(176,32,58,.22), transparent 60%), rgba(22,10,16,.92); }
 .picked.val > i { color: #FF8FA8; }
 .picked.val .hs.hs { color: #FFB3C4; border-top-color: rgba(255,111,142,.35); padding-right: 52px; }
 .picked.val .hst { display: inline-block; animation: valBeat 2.6s ease-in-out infinite; }
-.picked.snowy.val > .choc.choc { position: absolute; right: 12px; bottom: 7px; width: 38px; height: 36px; z-index: 1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2038%27%3E%20%3Cpath%20d%3D%27M20%2036%20C8%2027%202%2020%202%2012.5%202%206.5%206.6%202%2012.2%202%2015.6%202%2018.4%203.8%2020%206.5%2021.6%203.8%2024.4%202%2027.8%202%2033.4%202%2038%206.5%2038%2012.5%2038%2020%2032%2027%2020%2036z%27%20fill%3D%27%23B0203A%27/%3E%20%3Cpath%20d%3D%27M20%2031%20C11%2024%206.5%2019%206.5%2013%206.5%208.8%209.6%206%2013%206%2015.6%206%2018%207.6%2020%2010.5%2022%207.6%2024.4%206%2027%206%2030.4%206%2033.5%208.8%2033.5%2013%2033.5%2019%2029%2024%2020%2031z%27%20fill%3D%27%23E23D5C%27/%3E%20%3Cpath%20d%3D%27M20%202.5%20V36%27%20stroke%3D%27%23F2C2CC%27%20stroke-width%3D%272.4%27/%3E%3Cpath%20d%3D%27M2.5%2014%20H37.5%27%20stroke%3D%27%23F2C2CC%27%20stroke-width%3D%272.4%27/%3E%20%3Cpath%20d%3D%27M20%2014c-3-5-9-6-8.5-2.6.6%203%205.6%202.6%208.5%202.6zM20%2014c3-5%209-6%208.5-2.6-.6%203-5.6%202.6-8.5%202.6z%27%20fill%3D%27%23FFE1E8%27/%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2714%27%20r%3D%271.9%27%20fill%3D%27%23F2A7B8%27/%3E%3C/svg%3E") no-repeat center / contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,.6)); transform: rotate(-14deg); animation: chocBeat 2.6s ease-in-out infinite; }
 @keyframes valBeat { 0%, 62%, 100% { transform: scale(1); } 70% { transform: scale(1.22); } 78% { transform: scale(.96); } 86% { transform: scale(1.12); } }
-@keyframes chocBeat { 0%, 62%, 100% { transform: rotate(-14deg) scale(1); } 70% { transform: rotate(-14deg) scale(1.12); } 78% { transform: rotate(-14deg) scale(.97); } 86% { transform: rotate(-14deg) scale(1.07); } }
-@media (prefers-reduced-motion: reduce) { .picked.val .hst, .picked.snowy.val > .choc.choc { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .picked.val .hst, .picked .env i { animation: none !important; } }
 
 /* owner 8 Dec 2026: 14 Feb hearts burst */
 .nyfx.hb i { position: absolute; font-style: normal; line-height: 1; opacity: 0; text-shadow: 0 0 8px rgba(255,111,142,.6); animation: hbRise 2s cubic-bezier(.2,.7,.3,1) forwards; }
 @keyframes hbRise { 0% { transform: translate(-50%, 0) scale(.4) rotate(0); opacity: 0; } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1.1) rotate(0); }
   70% { opacity: .9; } 100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(.9) rotate(var(--rot)); opacity: 0; } }
+
+/* owner 8 Dec 2026: Valentine's corner = a little love letter: the flap opens, a note with a heart pops up, tucks back, closes – every ~6.5s */
+.picked.snowy.val > .env { position: absolute; right: 14px; bottom: 9px; width: 46px; height: 30px; z-index: 1; pointer-events: none; transform: rotate(-9deg); perspective: 160px; filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
+.env i { position: absolute; left: 0; right: 0; display: block; }
+.env .eback { top: 0; bottom: 0; background: #F3C7D1; border-radius: 3px; z-index: 0; }
+.env .elet { left: 4px; right: 4px; top: 3px; height: 24px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2038%2030%27%3E%3Crect%20width%3D%2738%27%20height%3D%2730%27%20rx%3D%271.5%27%20fill%3D%27%23FFFDF8%27/%3E%3Cpath%20d%3D%27M19%2013.5%20C15.6%2011.2%2014%209.4%2014%207.6%2014%206.2%2015.1%205.2%2016.4%205.2%2017.4%205.2%2018.4%205.8%2019%206.8%2019.6%205.8%2020.6%205.2%2021.6%205.2%2022.9%205.2%2024%206.2%2024%207.6%2024%209.4%2022.4%2011.2%2019%2013.5z%27%20fill%3D%27%23E23D5C%27/%3E%3Crect%20x%3D%278%27%20y%3D%2717%27%20width%3D%2722%27%20height%3D%271.6%27%20rx%3D%27.8%27%20fill%3D%27%23F0C9D2%27/%3E%3Crect%20x%3D%2710%27%20y%3D%2721%27%20width%3D%2718%27%20height%3D%271.6%27%20rx%3D%27.8%27%20fill%3D%27%23F0C9D2%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; border-radius: 1.5px; z-index: 1; animation: envLetter 6.5s ease-in-out infinite; }
+.env .efront { top: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2046%2030%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%204%20L23%2019%20L46%204%20V30%20H0z%27%20fill%3D%27%23FBE3E8%27/%3E%3Cpath%20d%3D%27M0%2030%20L18%2015%20M46%2030%20L28%2015%27%20stroke%3D%27%23EFC6D0%27%20stroke-width%3D%271.1%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; border-radius: 0 0 3px 3px; z-index: 2; }
+.env .eflap { top: 0; height: 17px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2046%2017%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M0%200%20H46%20L23%2017z%27%20fill%3D%27%23F6CFD8%27/%3E%3Cpath%20d%3D%27M0%200%20L23%2017%20L46%200%27%20fill%3D%27none%27%20stroke%3D%27%23E8B4C0%27%20stroke-width%3D%271%27/%3E%3C/svg%3E") no-repeat center / 100% 100%; transform-origin: 50% 0; z-index: 3; animation: envFlap 6.5s ease-in-out infinite; }
+.env .eflap::after { content: ''; position: absolute; left: 50%; top: 11px; width: 10px; height: 9px; margin-left: -5px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%2011%27%3E%3Cpath%20d%3D%27M6%2010.5%20C2%208%20.5%206%20.5%204%20.5%202.3%201.8%201%203.4%201%204.5%201%205.4%201.6%206%202.6%206.6%201.6%207.5%201%208.6%201%2010.2%201%2011.5%202.3%2011.5%204%2011.5%206%2010%208%206%2010.5z%27%20fill%3D%27%23D6304F%27/%3E%3C/svg%3E") no-repeat center / contain; backface-visibility: hidden; }
+@keyframes envFlap {
+  0%, 40% { transform: rotateX(0); z-index: 3; }
+  48% { transform: rotateX(180deg); z-index: 3; }
+  49%, 84% { transform: rotateX(180deg); z-index: 0; }
+  85% { transform: rotateX(180deg); z-index: 3; }
+  93%, 100% { transform: rotateX(0); z-index: 3; } }
+@keyframes envLetter {
+  0%, 50% { transform: translateY(0) rotate(0); }
+  58% { transform: translateY(-19px) rotate(-3deg); }
+  62% { transform: translateY(-16px) rotate(2deg); }
+  66%, 74% { transform: translateY(-17px) rotate(0); }
+  82%, 100% { transform: translateY(0) rotate(0); } }
 </style>
 </head>
 <body>
@@ -729,7 +748,7 @@ h3.nm, .nm { color: var(--rc); }
     $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + '<i class="dot">·</i>Peak rate</em>' : VAL[day] ? '<em class="hs"><span class="hst">' + VAL[day][0] + '</span>' + VAL[day][1] + '</em>' : '') : '';
     /* owner 8 Dec 2026: 24–26 Dec box is merrier – its own name on the tag, a twinkling string of lights along the top, a red-green glow */
     var snowy = !!day && day >= '2026-12-24' && day <= '2026-12-31';   /* owner 8 Dec: snow on every holiday-season day, 24–31 Dec */
-    $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="choc" aria-hidden="true"></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
+    $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="env" aria-hidden="true"><i class="eback"></i><i class="elet"></i><i class="efront"></i><i class="eflap"></i></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
     $('picked').classList.toggle('snowy', snowy); if (snowy) (VAL[day] ? boxHearts : boxSnow)($('picked'));
     $('toToday').hidden = calM === first && day === today;
   }
