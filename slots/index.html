@@ -551,8 +551,10 @@ h3.nm, .nm { color: var(--rc); }
 .f-natday .fdec b { left: 3px; top: -6px; width: 2.5px; height: 56px; border-radius: 2px; background: linear-gradient(90deg, #8d8a96, #f2f0f7 45%, #7a7784); }
 .f-natday .fdec b::before { content: ''; position: absolute; left: -2px; top: -5px; width: 7px; height: 7px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFF2B3, #D4A017 70%); }
 .f-natday .fdec i { display: none; }
-.f-natday .fdec canvas.flag { position: absolute; left: 5px; top: -4px; width: 52px; height: 36px; }
-.picked.snowy.f-natday > .fdec { width: 60px; }
+.f-natday .fdec canvas.flag { position: absolute; left: 5px; top: -6px; width: 52px; height: 42px; }
+.picked.snowy.f-natday > .fdec { width: 60px; transform-origin: 4px 100%; animation: ndSway 4.5s ease-in-out infinite; }   /* owner 9 Dec: leaning pole that sways, not stiff */
+@keyframes ndSway { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(-9deg); } }
+@media (prefers-reduced-motion: reduce) { .picked.snowy.f-natday > .fdec { animation: none; transform: rotate(-12deg); } }
 .picked.f-natday::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 30px; z-index: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%2040%27%20preserveAspectRatio%3D%27none%27%3E%3Cg%20fill%3D%27%23000%27%20opacity%3D%27.55%27%3E%20%3Crect%20x%3D%270%27%20y%3D%2726%27%20width%3D%27400%27%20height%3D%2714%27/%3E%20%3Crect%20x%3D%278%27%20y%3D%2714%27%20width%3D%2710%27%20height%3D%2726%27/%3E%3Crect%20x%3D%2720%27%20y%3D%278%27%20width%3D%278%27%20height%3D%2732%27/%3E%3Crect%20x%3D%2730%27%20y%3D%2718%27%20width%3D%2712%27%20height%3D%2722%27/%3E%20%3Ccircle%20cx%3D%2770%27%20cy%3D%2720%27%20r%3D%2714%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.6%27/%3E%3Cpath%20d%3D%27M70%2020%20L70%2040%20M62%2040%20L70%2022%20L78%2040%27%20stroke%3D%27%23000%27%20stroke-width%3D%271.4%27/%3E%20%3Crect%20x%3D%27100%27%20y%3D%2716%27%20width%3D%279%27%20height%3D%2724%27/%3E%3Crect%20x%3D%27112%27%20y%3D%274%27%20width%3D%277%27%20height%3D%2736%27/%3E%3Crect%20x%3D%27121%27%20y%3D%2712%27%20width%3D%2710%27%20height%3D%2728%27/%3E%3Crect%20x%3D%27133%27%20y%3D%2720%27%20width%3D%278%27%20height%3D%2720%27/%3E%20%3Cpath%20d%3D%27M170%2040%20L172%2012%20L178%2012%20L180%2040z%27/%3E%3Cpath%20d%3D%27M186%2040%20L188%2012%20L194%2012%20L196%2040z%27/%3E%3Cpath%20d%3D%27M202%2040%20L204%2012%20L210%2012%20L212%2040z%27/%3E%20%3Cpath%20d%3D%27M164%2012%20C175%208%20205%208%20220%2011%20L220%2013%20L164%2014z%27/%3E%20%3Crect%20x%3D%27240%27%20y%3D%2718%27%20width%3D%2710%27%20height%3D%2722%27/%3E%3Crect%20x%3D%27252%27%20y%3D%2710%27%20width%3D%278%27%20height%3D%2730%27/%3E%3Crect%20x%3D%27262%27%20y%3D%2722%27%20width%3D%2714%27%20height%3D%2718%27/%3E%20%3Cpath%20d%3D%27M290%2040%20C294%2026%20302%2024%20306%2040z%27/%3E%3Cpath%20d%3D%27M300%2040%20C304%2028%20312%2026%20316%2040z%27/%3E%20%3Crect%20x%3D%27330%27%20y%3D%2714%27%20width%3D%279%27%20height%3D%2726%27/%3E%3Crect%20x%3D%27341%27%20y%3D%276%27%20width%3D%277%27%20height%3D%2734%27/%3E%3Crect%20x%3D%27350%27%20y%3D%2716%27%20width%3D%2712%27%20height%3D%2724%27/%3E%3Crect%20x%3D%27366%27%20y%3D%2722%27%20width%3D%2710%27%20height%3D%2718%27/%3E%3Crect%20x%3D%27380%27%20y%3D%2712%27%20width%3D%278%27%20height%3D%2728%27/%3E%20%3C/g%3E%3C/svg%3E") no-repeat bottom / 100% 100%; opacity: .9; }
 .picked.f-natday .hs.hs { padding-right: 66px; }
 .picked.f-deepa { border-color: rgba(255,182,39,.75); background: radial-gradient(120% 140% at 0% 0%, rgba(255,182,39,.16), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(201,101,43,.35), transparent 60%), rgba(28,14,6,.92); }
@@ -947,7 +949,7 @@ h3.nm, .nm { color: var(--rc); }
   /* owner 8 Dec 2026: National Day – a realistic Singapore flag (2:3, crescent + five stars) drawn on a canvas and waved in slices with light/shade */
   function waveFlag(box) {
     var d = box.querySelector('.fdec'); if (!d) return;
-    var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 52, H = 36, FW = 45, FH = 30;
+    var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2), W = 52, H = 42, FW = 45, FH = 30;
     cv.className = 'flag'; cv.width = W * dpr; cv.height = H * dpr; d.appendChild(cv);
     var g = cv.getContext('2d'); g.scale(dpr, dpr);
     var src = document.createElement('canvas'); src.width = FW * 4; src.height = FH * 4; var s = src.getContext('2d'); s.scale(4, 4);
@@ -966,7 +968,7 @@ h3.nm, .nm { color: var(--rc); }
       var t = reduce ? 0 : (now - t0) / 1000, N = 90, sw = FW / N;
       g.clearRect(0, 0, W, H);
       for (var i = 0; i < N; i++) {
-        var x = i * sw, amp = 2.6 * (x / FW), ph = x * .22 - t * 5.2, y = Math.sin(ph) * amp, sh = Math.cos(ph) * (x / FW);
+        var x = i * sw, f = x / FW, amp = 4.2 * f + .4, ph = x * .2 - t * 4.6, ph2 = x * .45 - t * 7.3, y = Math.sin(ph) * amp + Math.sin(ph2) * 1.1 * f + f * f * 2.2, sh = (Math.cos(ph) * .8 + Math.cos(ph2) * .35) * f;
         g.drawImage(src, i * sw * 4, 0, sw * 4, FH * 4, x, 3 + y, sw + .35, FH);
         g.fillStyle = sh > 0 ? 'rgba(255,255,255,' + (sh * .22) + ')' : 'rgba(0,0,0,' + (-sh * .3) + ')';
         g.fillRect(x, 3 + y, sw + .35, FH);
