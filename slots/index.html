@@ -534,7 +534,7 @@ h3.nm, .nm { color: var(--rc); }
 @media (prefers-reduced-motion: reduce) { .cnyd i, .cnyd .aflap { animation: none !important; } }
 
 /* owner 8 Dec 2026: festive boxes for the 2027 weekday public holidays */
-.picked.fest .hs.hs { padding-right: 60px; }
+.picked.fest .hs.hs { padding-right: 54px; letter-spacing: .08em; white-space: normal; flex-wrap: wrap; row-gap: 2px; }   /* wraps instead of running under the corner decoration on narrow phones */
 .picked.snowy.fest > .fdec { position: absolute; right: 12px; bottom: 6px; width: 46px; height: 46px; z-index: 1; pointer-events: none; filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
 .fdec i, .fdec b { position: absolute; display: block; background: no-repeat center / contain; }
 .picked.f-raya, .picked.f-haji { border-color: rgba(242,201,76,.7); background: radial-gradient(120% 140% at 0% 0%, rgba(242,201,76,.14), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(62,155,79,.32), transparent 60%), rgba(8,26,16,.92); }
@@ -809,7 +809,7 @@ h3.nm, .nm { color: var(--rc); }
     $('days').innerHTML = h;
     /* the chosen day, confirmed under the calendar: "✓ You picked Today · Sat 7 Nov" */
     $('picked').hidden = !day;
-    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + '<i class="dot">·</i>Peak rate</em>' : VAL[day] ? '<em class="hs"><span class="hst">' + VAL[day][0] + '</span>' + VAL[day][1] + '</em>' : CNY[day] ? '<em class="hs"><span class="hst">🧧</span>' + CNY[day] + '</em>' : FEST[day] ? '<em class="hs"><span class="hst">' + FEST[day][1] + '</span>' + FEST[day][2] + '</em>' : '') : '';
+    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + '<i class="dot">·</i>Peak rate</em>' : VAL[day] ? '<em class="hs"><span class="hst">' + VAL[day][0] + '</span>' + VAL[day][1] + '</em>' : CNY[day] ? '<em class="hs"><span class="hst">🧧</span>' + CNY[day] + '</em>' : FEST[day] ? '<em class="hs"><span class="hst">' + FEST[day][1] + '</span>' + FEST[day][2] + '<i class="dot">·</i>Peak rate</em>' : '') : '';
     /* owner 8 Dec 2026: 24–26 Dec box is merrier – its own name on the tag, a twinkling string of lights along the top, a red-green glow */
     var snowy = !!day && day >= '2026-12-24' && day <= '2026-12-31';   /* owner 8 Dec: snow on every holiday-season day, 24–31 Dec */
     $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"><b class="lid"></b></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="env" aria-hidden="true"><i class="eback"></i><i class="elet"></i><i class="efront"></i><i class="eflap"></i></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
@@ -837,7 +837,7 @@ h3.nm, .nm { color: var(--rc); }
   }
 
   /* owner 8 Dec 2026: festive looks for the 2027 weekday public holidays – [kind, emoji, label] */
-  var FEST = { '2027-03-10': ['raya', '🌙', 'Selamat Hari Raya Aidilfitri'], '2027-05-17': ['haji', '🌙', 'Selamat Hari Raya Haji'], '2027-05-20': ['vesak', '🪷', 'Happy Vesak Day'],
+  var FEST = { '2027-03-10': ['raya', '🌙', 'Selamat Hari Raya'], '2027-05-17': ['haji', '🌙', 'Selamat Hari Raya Haji'], '2027-05-20': ['vesak', '🪷', 'Happy Vesak Day'],
     '2027-08-09': ['natday', '🇸🇬', 'Happy National Day'], '2027-10-28': ['deepa', '🪔', 'Happy Deepavali'] };
   var CNY = { '2027-02-06': 'Happy Chinese New Year', '2027-02-07': 'Chinese New Year', '2027-02-08': 'CNY holiday' };   /* owner 8 Dec: look only – weekday peak decided later */
   var VAL = { '2027-02-13': ['💕', 'Valentine’s weekend'], '2027-02-14': ['💝', 'Valentine’s Day'] };

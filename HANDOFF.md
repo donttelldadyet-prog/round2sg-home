@@ -114,6 +114,8 @@ phones) in this file or in design files.
   open the FRI–SUN services (+ early bird) as special days on every Mon–Thu public holiday in 2027. **Karen 8 Dec 3:56pm: "please
   open" – Wed 10 Mar, Mon 17 May, Thu 20 May, Mon 9 Aug, Thu 28 Oct 2027 all show as closed.** Also
   Mon 8 Feb (CNY in lieu) if Google lists it or it's added to EXTRA_PH (Karen: weekday CNY pricing still to be decided).
+  **Karen 8 Dec 11:36pm: the 5 weekday PHs stay PEAK** (page now says "· Peak rate" on them) → open SimplyBook services 29/37/38 (+ EB 32/33/34)
+  on those dates with the normal Fri–Sun hours. CNY 6–8 Feb: undecided, page shows no "Peak rate" there.
 
 - **FYI, no action needed (Karen, 7–8 Dec 2026): small design tweaks made live on `slots/index.html` at Karen's request** – all
   look/wording only, no engine or price changes: 1 Jan 2027 shows a "Happy New Year · closed" box + gold fireworks (shop closed);
