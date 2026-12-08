@@ -456,6 +456,11 @@ h3.nm, .nm { color: var(--rc); }
 .row { padding: 16px 16px 16px 18px; row-gap: 14px; }
 .row .when { line-height: 1.3; }
 .row .when small { margin-top: 4px; }
+
+/* owner 8 Dec 2026: soft fading tail after each start window = until when a 3-hour session from the last start runs */
+.track .seg { border-radius: 3px 0 0 3px; }
+.track .tail { position: absolute; top: 3px; bottom: 3px; background: var(--rc, var(--tc)); opacity: .55; border-radius: 0 3px 3px 0; pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.12)); mask-image: linear-gradient(90deg, #000, rgba(0,0,0,.12)); }
 </style>
 </head>
 <body>
@@ -817,8 +822,14 @@ h3.nm, .nm { color: var(--rc); }
       g[1].forEach(function (uid) {
         var R = ROOMS[uid], info = res.rooms[uid] || { list: [], ranges: [], starts: {} }, segs = '';
         var day3 = info.list.filter(function (o) { return !o.eb; });
-        info.ranges.forEach(function (r) { if (r[2]) return; var w = 100 * (r[1] - r[0] + STEP) / span;   
-          segs += '<span class="seg" style="left:' + pos(r[0]) + ';width:calc(' + w.toFixed(2) + '% - 1px)">' + '' + '</span>'; });
+        /* owner 8 Dec 2026: solid bar = when you can START; a soft fading tail after it = how far a 3-hour session from the
+           last start runs (last start + 3h). Tail never runs into the next start window, and never past the track. */
+        var rgx = info.ranges.filter(function (r) { return !r[2]; });
+        rgx.forEach(function (r, k) {
+          var a = r[0], b = Math.max(r[1], r[0] + STEP), next = rgx[k + 1] ? rgx[k + 1][0] : hi, e = Math.min(r[1] + 180, next, hi);
+          segs += '<span class="seg" style="left:' + pos(a) + ';width:' + (100 * (b - a) / span).toFixed(2) + '%"></span>';
+          if (e > b) segs += '<span class="tail" aria-hidden="true" style="left:' + pos(b) + ';width:calc(' + (100 * (e - b) / span).toFixed(2) + '% - 1px)"></span>';
+        });
         var from = day3.length ? Math.min.apply(null, day3.map(function (o) { return o.price; })) : 0;
         /* the times are START times, not when the session ends: "starting anytime from 2:15pm to 8:15pm" */
         var rgs = info.ranges.filter(function (r) { return !r[2]; });
