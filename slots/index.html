@@ -428,7 +428,7 @@ h3.nm, .nm { color: var(--rc); }
 .picked.xmas .hs { color: #FFD23F; }
 @media (prefers-reduced-motion: reduce) { .picked.snowy:not(.val):not(.cny):not(.fest) .hst { animation: none; } }
 .picked.snowy { position: relative; overflow: hidden; }
-.picked.snowy > *:not(.bxsnow):not(.gifts):not(.xtree):not(.sleigh):not(.xbank) { position: relative; z-index: 1; }
+.picked.snowy > :where(:not(.bxsnow):not(.gifts):not(.xtree):not(.sleigh):not(.xbank)) {   /* :where keeps this weak so each holiday's corner decoration keeps its own position */ position: relative; z-index: 1; }
 .bxsnow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 /* the tree shines: a soft gold glow that breathes, plus a little twinkle star */
 .picked.snowy:not(.val):not(.cny):not(.fest) .hst { position: relative; display: inline-block; animation: treeGlow 2.2s ease-in-out infinite; }
