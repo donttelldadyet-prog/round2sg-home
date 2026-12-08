@@ -905,7 +905,7 @@ h3.nm, .nm { color: var(--rc); }
     var grp = info.list.some(function (o) { return o.m < 1020; }) && info.list.some(function (o) { return o.m >= 1020; }), lastG = '';
     $('pTimes').innerHTML = info.list.map(function (o) {
       var g = o.m >= 1020 ? 'EVENING' : 'DAYTIME', hd = grp && g !== lastG ? '<div class="tgrp">' + g + '<span>' + (g === 'EVENING' ? 'from 5pm' : 'before 5pm') + '</span></div>' : ''; lastG = g;
-      return hd + '<button type="button" data-m="' + o.m + '" class="' + (o.eb ? 'eb' : '') + '" aria-pressed="' + (o.m === cur.start) + '">' + clock(o.m) + '<small>' + (o.eb ? 'Early bird' : money(o.price) + ' for 3h') + '</small></button>';
+      return hd + '<button type="button" data-m="' + o.m + '" class="' + (o.eb ? 'eb' : '') + '" aria-pressed="' + (o.m === cur.start) + '">' + clock(o.m) + '<small>' + (o.eb ? 'Early bird' : 'from ' + money(o.price))   /* owner 8 Dec: back to "from $69" in the time grid */ + '</small></button>';
     }).join('');
     step('pick'); drawLens(); $('modal').hidden = false; document.body.style.overflow = 'hidden';
     count('board_pick'); count('board_room_' + GM[uid]);
