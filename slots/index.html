@@ -471,6 +471,11 @@ h3.nm, .nm { color: var(--rc); }
 @keyframes valBeat { 0%, 62%, 100% { transform: scale(1); } 70% { transform: scale(1.22); } 78% { transform: scale(.96); } 86% { transform: scale(1.12); } }
 @keyframes chocBeat { 0%, 62%, 100% { transform: rotate(-14deg) scale(1); } 70% { transform: rotate(-14deg) scale(1.12); } 78% { transform: rotate(-14deg) scale(.97); } 86% { transform: rotate(-14deg) scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { .picked.val .hst, .picked.snowy.val > .choc.choc { animation: none; } }
+
+/* owner 8 Dec 2026: 14 Feb hearts burst */
+.nyfx.hb i { position: absolute; font-style: normal; line-height: 1; opacity: 0; text-shadow: 0 0 8px rgba(255,111,142,.6); animation: hbRise 2s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes hbRise { 0% { transform: translate(-50%, 0) scale(.4) rotate(0); opacity: 0; } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1.1) rotate(0); }
+  70% { opacity: .9; } 100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(.9) rotate(var(--rot)); opacity: 0; } }
 </style>
 </head>
 <body>
@@ -808,6 +813,25 @@ h3.nm, .nm { color: var(--rc); }
     var info = data.rooms[uid], o = info && info.starts[EB];
     if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> · 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
     return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> · 11am · $35</s> <span class="st">Taken</span></span>' : '';
+  }
+  /* owner 8 Dec 2026: tapping 14 Feb 2027 – a soft burst of pink hearts rising from the "You picked" box, once, then gone (~2.5s) */
+  var hbLast = 0;
+  function heartBurst() {
+    if (Date.now() - hbLast < 1500) return; hbLast = Date.now();
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var box = $('picked'), r = box ? box.getBoundingClientRect() : { left: 0, top: innerHeight / 2, width: innerWidth, height: 0 };
+    var layer = document.createElement('div'); layer.className = 'nyfx hb'; document.body.appendChild(layer);
+    var cols = ['#FF6F8E', '#FF8FA8', '#E23D5C', '#FFC2D1'];
+    for (var i = 0; i < 18; i++) {
+      var c = document.createElement('i'), z = Math.random();
+      c.textContent = '\u2665\uFE0E'; c.style.color = cols[i % cols.length]; c.style.fontSize = (12 + z * 16) + 'px';
+      c.style.left = (r.left + r.width * (.15 + Math.random() * .7)) + 'px'; c.style.top = (r.top + r.height * .5) + 'px';
+      c.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); c.style.setProperty('--dy', -(90 + Math.random() * 140) + 'px');
+      c.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
+      c.style.animationDelay = (Math.random() * 450) + 'ms'; c.style.animationDuration = (1.6 + Math.random() * .8) + 's';
+      layer.appendChild(c);
+    }
+    setTimeout(function () { layer.remove(); }, 3200);
   }
   /* owner 8 Dec 2026: tapping 1 Jan 2027 – a few soft gold fireworks bursting behind the New Year box (classy, no confetti) */
   var nyLast = 0;
@@ -1158,7 +1182,7 @@ h3.nm, .nm { color: var(--rc); }
   $('days').addEventListener('click', function (e) {
     var st = e.target.closest('button[data-step]'); if (st) { calM = addMonth(calM, +st.getAttribute('data-step')); drawDays(); return; }
     if (e.target.closest('[data-today]')) { calM = null; show(sgDate(0)); return; }
-    var b = e.target.closest('button[data-d]'); if (b && !b.disabled) show(b.getAttribute('data-d'));   /* owner 8 Dec 2026: Christmas snow removed */
+    var b = e.target.closest('button[data-d]'); if (b && !b.disabled) { show(b.getAttribute('data-d')); if (b.getAttribute('data-d') === '2027-02-14') heartBurst(); }   /* owner 8 Dec 2026: soft hearts burst when 14 Feb is tapped */
   });
   $('toToday').addEventListener('click', function () { calM = null; show(sgDate(0)); });
   /* public holidays for the peak dots */
