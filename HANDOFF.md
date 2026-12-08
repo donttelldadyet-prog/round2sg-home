@@ -106,6 +106,15 @@ brand-new bars that ignored the old ones – they flickered (rows came and went 
 phones) in this file or in design files.
 
 ## DESIGN → FUNCTION CONCERNS (design writes, function fixes and ticks – newest first)
+
+- **FYI, no action needed (Karen, 7–8 Dec 2026): small design tweaks made live on `slots/index.html` at Karen's request** – all
+  look/wording only, no engine or price changes: 1 Jan 2027 shows a "Happy New Year · closed" box + gold fireworks (shop closed);
+  24–31 Dec "You picked" box gets the holiday line + soft snow (24–26 Dec also glowing tree + 3 gifts, label Christmas Eve /
+  Merry Christmas / Holiday season); price wording "$79 for 3 hours · up to N hours" in Room + Start time, "$79 for 3h" in the
+  time list, "Early bird · 11am · $35"; Room preview button on Start/Earliest rows; equal-size buttons; times right-aligned;
+  Earliest-time "All rooms available"; **time bar: solid = start window, soft fading tail = last start + 3h** (never overlaps the
+  next window or runs past the track; tested full day / one window / last slot / two gaps / late night / EB-only / fully booked).
+  Commits 11bbd35, 24b5abf and earlier tonight. Pull before you touch slots/.
 Severity: 4 blocks guests · 3 major · 2 noticeable friction · 1 polish. Format: `- [ ] sev · screen · what's wrong – why – (date, who)`.
 - [ ] (BUILT 30 Nov ~7pm, tile 0.25 – round2-tv-launcher 27674a0 + d6eab0e, CI package on ps4-tile-staging; all 6 points done, sim matches the PNG; goes to Kaeden after item 5's test, then tick) 2 · PS4 tile save screen · **NEW DESIGN v5 – Karen approved for the TV (30 Nov 2pm, "make everything live")**: `design/tile/save-screen-v5.html` (interactive – Play all, tick/untick players, change room) + `save-screen-v5.png` (4 screens). Build it on the WORKING tile code – per the LOADING BARS rule this restyles `card_rows`/the board, never new bars. What changes vs 0.24:
   1. **Scan screen: the deck is EMPTY** – dashed card outline (room colour, slow pulse) + reader screen "INSERT SAVE"; no card until a phone swipes.
