@@ -880,7 +880,7 @@ h3.nm, .nm { color: var(--rc); }
     '2027-03-26': ['goodfri', '🕊️', 'Good Friday', 1], '2027-05-01': ['labour', '🛠️', 'Happy Labour Day', 1] };
   var CNY = { '2027-02-06': 'Happy Chinese New Year', '2027-02-07': 'Chinese New Year', '2027-02-08': 'CNY holiday' };   /* owner 8 Dec: look only – weekday peak decided later */
   var VAL = { '2027-02-13': ['💕', 'Valentine’s weekend'], '2027-02-14': ['💝', 'Valentine’s Day'] };
-  var XMAS = { '2026-12-24': 'Christmas Eve', '2026-12-25': 'Merry Christmas', '2026-12-26': 'Holiday season', '2027-12-25': 'Merry Christmas' };   /* owner: 26th just says Holiday season */
+  var XMAS = { '2026-12-24': 'Christmas Eve', '2026-12-25': 'Merry Christmas', '2026-12-26': 'Holiday season', '2027-12-24': 'Christmas Eve', '2027-12-25': 'Merry Christmas' };   /* owner: 26th just says Holiday season */
   /* owner 8 Dec 2026: Valentine's 13–14 Feb – little pink hearts drifting UP inside the "You picked" box, fading near the top */
   function boxHearts(box) {
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -1467,7 +1467,7 @@ h3.nm, .nm { color: var(--rc); }
   $('days').addEventListener('click', function (e) {
     var st = e.target.closest('button[data-step]'); if (st) { calM = addMonth(calM, +st.getAttribute('data-step')); drawDays(); return; }
     if (e.target.closest('[data-today]')) { calM = null; show(sgDate(0)); return; }
-    var b = e.target.closest('button[data-d]'); if (b && !b.disabled) { show(b.getAttribute('data-d')); if (b.getAttribute('data-d') === '2027-02-14') heartBurst(); if (/^2026-12-2[456]$|^2027-12-25$/.test(b.getAttribute('data-d'))) giftBurst(); if (b.getAttribute('data-d') === '2027-02-06') angbaoBurst(); }   /* owner 8 Dec 2026: soft hearts burst when 14 Feb is tapped */
+    var b = e.target.closest('button[data-d]'); if (b && !b.disabled) { show(b.getAttribute('data-d')); if (b.getAttribute('data-d') === '2027-02-14') heartBurst(); if (/^2026-12-2[456]$|^2027-12-2[45]$/.test(b.getAttribute('data-d'))) giftBurst(); if (b.getAttribute('data-d') === '2027-02-06') angbaoBurst(); }   /* owner 8 Dec 2026: soft hearts burst when 14 Feb is tapped */
   });
   $('toToday').addEventListener('click', function () { calM = null; show(sgDate(0)); });
   /* public holidays for the peak dots */
