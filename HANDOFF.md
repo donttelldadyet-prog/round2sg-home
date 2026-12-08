@@ -111,7 +111,8 @@ phones) in this file or in design files.
   confirmed – SimplyBook isn't reachable from the design session): 10 Mar is Hari Raya Puasa, so `dayBoard` treats it as peak and
   asks SimplyBook for the FRI–SUN services, which are closed on Wednesdays unless a special day is set
   (docs/simplybook-early-bird.md "Public-holiday overrides"). 24 Dec / 28–31 Dec work, so those overrides were done. Please check and
-  open the FRI–SUN services (+ early bird) as special days on every Mon–Thu public holiday in 2027 – at least 10 Mar; also
+  open the FRI–SUN services (+ early bird) as special days on every Mon–Thu public holiday in 2027. **Karen 8 Dec 3:56pm: "please
+  open" – Wed 10 Mar, Mon 17 May, Thu 20 May, Mon 9 Aug, Thu 28 Oct 2027 all show as closed.** Also
   Mon 8 Feb (CNY in lieu) if Google lists it or it's added to EXTRA_PH (Karen: weekday CNY pricing still to be decided).
 
 - **FYI, no action needed (Karen, 7–8 Dec 2026): small design tweaks made live on `slots/index.html` at Karen's request** – all
