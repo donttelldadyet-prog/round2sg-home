@@ -107,6 +107,13 @@ phones) in this file or in design files.
 
 ## DESIGN → FUNCTION CONCERNS (design writes, function fixes and ticks – newest first)
 
+- [ ] **Karen, 8 Dec 2026: Wed 10 Mar 2027 shows "Fully booked" on the booking page – every room, all day.** Likely cause (not
+  confirmed – SimplyBook isn't reachable from the design session): 10 Mar is Hari Raya Puasa, so `dayBoard` treats it as peak and
+  asks SimplyBook for the FRI–SUN services, which are closed on Wednesdays unless a special day is set
+  (docs/simplybook-early-bird.md "Public-holiday overrides"). 24 Dec / 28–31 Dec work, so those overrides were done. Please check and
+  open the FRI–SUN services (+ early bird) as special days on every Mon–Thu public holiday in 2027 – at least 10 Mar; also
+  Mon 8 Feb (CNY in lieu) if Google lists it or it's added to EXTRA_PH (Karen: weekday CNY pricing still to be decided).
+
 - **FYI, no action needed (Karen, 7–8 Dec 2026): small design tweaks made live on `slots/index.html` at Karen's request** – all
   look/wording only, no engine or price changes: 1 Jan 2027 shows a "Happy New Year · closed" box + gold fireworks (shop closed);
   24–31 Dec "You picked" box gets the holiday line + soft snow (24–26 Dec also glowing tree + 3 gifts, label Christmas Eve /
