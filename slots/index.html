@@ -761,8 +761,8 @@ h3.nm, .nm { color: var(--rc); }
   function ebPossible() { var n = sgNow(); return day > sgDate(0) || (n.getUTCHours() * 60 + n.getUTCMinutes()) < EB - 15; }
   function ebChip(uid) {
     var info = data.rooms[uid], o = info && info.starts[EB];
-    if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
-    return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> 11am · $35</s> <span class="st">Taken</span></span>' : '';
+    if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> · 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
+    return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> · 11am · $35</s> <span class="st">Taken</span></span>' : '';
   }
   /* owner 8 Dec 2026: tapping 1 Jan 2027 – a few soft gold fireworks bursting behind the New Year box (classy, no confetti) */
   var nyLast = 0;
@@ -832,7 +832,7 @@ h3.nm, .nm { color: var(--rc); }
         }
         inner += '<div class="room" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '"' + (info.list.length ? ' data-u="' + uid + '" role="button" tabindex="0" aria-label="' + esc(R[0] + ': ' + (txt ? lead + txt : 'early bird')) + '"' : '') + '><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty">' + R[2] + '</div>' + ebChip(uid) + '</div><div>' +
           '<div class="track">' + lines + segs + '</div><div class="ticks">' + ticks + '</div>' +
-          (day3.length ? '<div class="free">' + (one ? '🔥 ' : '') + lead + esc(txt) + '<br><span style="opacity:.85;text-transform:uppercase;letter-spacing:.06em;font-size:12px">' + money(from) + ' / 3 hours' + '</span></div><div class="btns"><button class="pickb" type="button" data-u="' + uid + '">Choose a time ›</button>' + photoBtn(uid) + '</div>'
+          (day3.length ? '<div class="free">' + (one ? '🔥 ' : '') + lead + esc(txt) + '<br><span style="opacity:.85;font-size:13px;font-weight:400">' + money(from) + ' for 3 hours · up to ' + Math.max.apply(null, day3.map(function (o) { return o.maxH; })) + ' hours' + '</span></div><div class="btns"><button class="pickb" type="button" data-u="' + uid + '">Choose a time ›</button>' + photoBtn(uid) + '</div>'
             : info.list.length ? '<div class="free">Only the early bird is free</div><div class="btns">' + photoBtn(uid) + '</div>' : '<div class="free no">Fully booked</div>') + '</div></div>';
       });
       /* review 20 Nov: a whole tier with nothing free folds into one line */
@@ -858,7 +858,7 @@ h3.nm, .nm { color: var(--rc); }
         var list = hours[hourSel] && hours[hourSel][uid]; if (!list) return;
         var o = list[0], R = ROOMS[uid];
         inner += '<div class="row" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '" data-u="' + uid + '" data-m="' + o.m + '" role="button" tabindex="0"><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty">' + R[2] + '</div></div>' +
-          '<div class="when">' + list.map(function (x) { return clock(x.m); }).join(' · ') + '<small>' + (o.eb ? 'Early bird · ' : '') + 'from ' + money(o.prices[3]) + ' · up to ' + o.maxH + ' hours</small></div>' +
+          '<div class="when">' + list.map(function (x) { return clock(x.m); }).join(' · ') + '<small>' + (o.eb ? 'Early bird · ' : '') + money(o.prices[3]) + ' for 3 hours · up to ' + o.maxH + ' hours</small></div>' +
           '<div class="rbtns"><button class="pickb" type="button" data-u="' + uid + '" data-m="' + o.m + '">Start at ' + clock(o.m) + ' ›</button>' + photoBtn(uid) + '</div></div>';   /* owner 8 Dec: room preview here too */
       });
       if (inner) html += tierBox(g, inner);
@@ -894,7 +894,7 @@ h3.nm, .nm { color: var(--rc); }
     var grp = info.list.some(function (o) { return o.m < 1020; }) && info.list.some(function (o) { return o.m >= 1020; }), lastG = '';
     $('pTimes').innerHTML = info.list.map(function (o) {
       var g = o.m >= 1020 ? 'EVENING' : 'DAYTIME', hd = grp && g !== lastG ? '<div class="tgrp">' + g + '<span>' + (g === 'EVENING' ? 'from 5pm' : 'before 5pm') + '</span></div>' : ''; lastG = g;
-      return hd + '<button type="button" data-m="' + o.m + '" class="' + (o.eb ? 'eb' : '') + '" aria-pressed="' + (o.m === cur.start) + '">' + clock(o.m) + '<small>' + (o.eb ? 'Early bird' : 'from ' + money(o.price)) + '</small></button>';
+      return hd + '<button type="button" data-m="' + o.m + '" class="' + (o.eb ? 'eb' : '') + '" aria-pressed="' + (o.m === cur.start) + '">' + clock(o.m) + '<small>' + (o.eb ? 'Early bird' : money(o.price) + ' for 3h') + '</small></button>';
     }).join('');
     step('pick'); drawLens(); $('modal').hidden = false; document.body.style.overflow = 'hidden';
     count('board_pick'); count('board_room_' + GM[uid]);
