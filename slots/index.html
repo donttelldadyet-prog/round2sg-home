@@ -471,9 +471,9 @@ h3.nm, .nm { color: var(--rc); }
 @media (prefers-reduced-motion: reduce) { .picked.val .hst, .picked .env i { animation: none !important; } }
 
 /* owner 8 Dec 2026: 14 Feb hearts burst */
-.nyfx.hb i { position: absolute; font-style: normal; line-height: 1; opacity: 0; text-shadow: 0 0 8px rgba(255,111,142,.6); animation: hbRise 2s cubic-bezier(.2,.7,.3,1) forwards; }
-@keyframes hbRise { 0% { transform: translate(-50%, 0) scale(.4) rotate(0); opacity: 0; } 15% { opacity: 1; transform: translate(calc(-50% + var(--dx) * .12), calc(var(--dy) * .12)) scale(1.1) rotate(0); }
-  70% { opacity: .9; } 100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(.9) rotate(var(--rot)); opacity: 0; } }
+.nyfx.hb i { position: absolute; /* owner 8 Dec: see-through so they don't block the page */ font-style: normal; line-height: 1; opacity: 0; text-shadow: 0 0 8px rgba(255,111,142,.6); animation: hbRise 2s cubic-bezier(.2,.7,.3,1) forwards; }
+@keyframes hbRise { 0% { transform: translate(-50%, 0) scale(.4) rotate(0); opacity: 0; } 15% { opacity: .55; transform: translate(calc(-50% + var(--dx) * .12), calc(var(--dy) * .12)) scale(1.1) rotate(0); }
+  70% { opacity: .45; } 100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(.9) rotate(var(--rot)); opacity: 0; } }
 
 /* owner 8 Dec 2026: Valentine's corner = a little love letter: the flap opens, a note with a heart pops up, tucks back, closes – every ~6.5s */
 .picked.snowy.val > .env { position: absolute; right: 14px; bottom: 9px; width: 46px; height: 30px; z-index: 1; pointer-events: none; transform: rotate(-9deg); perspective: 160px; filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
