@@ -532,6 +532,33 @@ h3.nm, .nm { color: var(--rc); }
 @keyframes orngRock { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }   /* owner 8 Dec: constant cute left-right wiggle */
 .nyfx.ab i.coin { border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFE58A, #F2C21B 55%, #C99400); box-shadow: inset 0 0 0 1px rgba(160,110,0,.6); }
 @media (prefers-reduced-motion: reduce) { .cnyd i, .cnyd .aflap { animation: none !important; } }
+
+/* owner 8 Dec 2026: festive boxes for the 2027 weekday public holidays */
+.picked.fest .hs.hs { padding-right: 60px; }
+.picked.snowy.fest > .fdec { position: absolute; right: 12px; bottom: 6px; width: 46px; height: 46px; z-index: 1; pointer-events: none; filter: drop-shadow(0 2px 5px rgba(0,0,0,.55)); }
+.fdec i, .fdec b { position: absolute; display: block; background: no-repeat center / contain; }
+.picked.f-raya, .picked.f-haji { border-color: rgba(242,201,76,.7); background: radial-gradient(120% 140% at 0% 0%, rgba(242,201,76,.14), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(62,155,79,.32), transparent 60%), rgba(8,26,16,.92); }
+.picked.f-raya > i, .picked.f-haji > i, .picked.f-raya .hs.hs, .picked.f-haji .hs.hs { color: #F2C94C; }
+.picked.f-raya .hs.hs, .picked.f-haji .hs.hs { border-top-color: rgba(242,201,76,.35); }
+.f-raya .fdec i { left: 8px; top: -14px; width: 30px; height: 46px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2030%2046%27%3E%3Cpath%20d%3D%27M15%200%20V12%27%20stroke%3D%27%23C9A227%27%20stroke-width%3D%271.2%27/%3E%20%3Cpath%20d%3D%27M15%2012%20L28%2025%20L15%2038%20L2%2025z%27%20fill%3D%27%233E9B4F%27/%3E%3Cpath%20d%3D%27M15%2012%20L28%2025%20L15%2038%20L2%2025z%27%20fill%3D%27none%27%20stroke%3D%27%23E8C766%27%20stroke-width%3D%271%27/%3E%20%3Cpath%20d%3D%27M8.5%2018.5%20L21.5%2031.5%20M21.5%2018.5%20L8.5%2031.5%20M15%2012%20L15%2038%20M2%2025%20L28%2025%27%20stroke%3D%27%23E8C766%27%20stroke-width%3D%27.9%27%20opacity%3D%27.8%27/%3E%20%3Cpath%20d%3D%27M15%2038%20q-3%204%20-1%208%20M15%2038%20q3%204%201%208%27%20stroke%3D%27%233E9B4F%27%20stroke-width%3D%271.6%27%20fill%3D%27none%27/%3E%3C/svg%3E"); transform-origin: 50% 0; animation: fSway 3.2s ease-in-out infinite alternate; }
+.f-haji .fdec i { left: 4px; top: 2px; width: 38px; height: 38px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2040%27%3E%3Cpath%20d%3D%27M24%204%20A16%2016%200%201%200%2036%2028%20A12.5%2012.5%200%201%201%2024%204z%27%20fill%3D%27%23F2C94C%27/%3E%20%3Cpath%20d%3D%27M31%209%20l1.4%203%203.2.4-2.4%202.2.7%203.2-2.9-1.6-2.9%201.6.7-3.2-2.4-2.2%203.2-.4z%27%20fill%3D%27%23FFE9A8%27/%3E%3C/svg%3E"); animation: fGlow 3s ease-in-out infinite; }
+.picked.f-vesak { border-color: rgba(249,193,214,.7); background: radial-gradient(120% 140% at 0% 0%, rgba(255,227,163,.14), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(247,168,196,.25), transparent 60%), rgba(20,12,26,.92); }
+.picked.f-vesak > i, .picked.f-vesak .hs.hs { color: #FFC2D8; } .picked.f-vesak .hs.hs { border-top-color: rgba(249,193,214,.35); }
+.f-vesak .fdec i { left: 0; bottom: 0; width: 46px; height: 31px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2032%27%3E%3Cpath%20d%3D%27M24%2030%20C14%2030%208%2024%206%2018%20C14%2019%2019%2023%2024%2030z%27%20fill%3D%27%23F7A8C4%27/%3E%3Cpath%20d%3D%27M24%2030%20C34%2030%2040%2024%2042%2018%20C34%2019%2029%2023%2024%2030z%27%20fill%3D%27%23F7A8C4%27/%3E%20%3Cpath%20d%3D%27M24%2030%20C17%2025%2015%2016%2017%209%20C21%2014%2023%2021%2024%2030z%27%20fill%3D%27%23F9C1D6%27/%3E%3Cpath%20d%3D%27M24%2030%20C31%2025%2033%2016%2031%209%20C27%2014%2025%2021%2024%2030z%27%20fill%3D%27%23F9C1D6%27/%3E%20%3Cpath%20d%3D%27M24%2030%20C21%2022%2021%2012%2024%203%20C27%2012%2027%2022%2024%2030z%27%20fill%3D%27%23FFDCE8%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2730.5%27%20rx%3D%2713%27%20ry%3D%271.6%27%20fill%3D%27%233E8E5A%27%20opacity%3D%27.8%27/%3E%3C/svg%3E"); animation: fBob 3.6s ease-in-out infinite; }
+.picked.f-natday { border-color: rgba(239,51,64,.75); background: radial-gradient(120% 140% at 0% 0%, rgba(255,255,255,.10), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(239,51,64,.32), transparent 60%), rgba(26,8,12,.92); }
+.picked.f-natday > i { color: #fff; } .picked.f-natday .hs.hs { color: #FF6B75; border-top-color: rgba(239,51,64,.4); }
+.f-natday .fdec b { left: 6px; top: 2px; width: 2px; height: 42px; background: #d9d4e4; border-radius: 1px; }
+.f-natday .fdec i { left: 8px; top: 3px; width: 34px; height: 22px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2036%2024%27%3E%3Crect%20width%3D%2736%27%20height%3D%2712%27%20fill%3D%27%23EF3340%27/%3E%3Crect%20y%3D%2712%27%20width%3D%2736%27%20height%3D%2712%27%20fill%3D%27%23FFFFFF%27/%3E%20%3Ccircle%20cx%3D%279%27%20cy%3D%276.2%27%20r%3D%274.2%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2710.6%27%20cy%3D%276.2%27%20r%3D%274.2%27%20fill%3D%27%23EF3340%27/%3E%20%3Cg%20fill%3D%27%23fff%27%3E%3Ccircle%20cx%3D%2712.2%27%20cy%3D%273.6%27%20r%3D%27.75%27/%3E%3Ccircle%20cx%3D%2714.6%27%20cy%3D%275.2%27%20r%3D%27.75%27/%3E%3Ccircle%20cx%3D%2713.7%27%20cy%3D%278%27%20r%3D%27.75%27/%3E%3Ccircle%20cx%3D%2710.8%27%20cy%3D%278%27%20r%3D%27.75%27/%3E%3Ccircle%20cx%3D%279.9%27%20cy%3D%275.2%27%20r%3D%27.75%27/%3E%3C/g%3E%3C/svg%3E"); transform-origin: 0 50%; animation: fWave 1.6s ease-in-out infinite alternate; }
+.picked.f-deepa { border-color: rgba(255,182,39,.75); background: radial-gradient(120% 140% at 0% 0%, rgba(255,182,39,.16), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(201,101,43,.35), transparent 60%), rgba(28,14,6,.92); }
+.picked.f-deepa > i, .picked.f-deepa .hs.hs { color: #FFB627; } .picked.f-deepa .hs.hs { border-top-color: rgba(255,182,39,.35); }
+.f-deepa .fdec i { left: 1px; bottom: 2px; width: 44px; height: 24px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2044%2024%27%3E%3Cpath%20d%3D%27M2%208%20C6%2022%2038%2022%2042%208%20C32%2012%2012%2012%202%208z%27%20fill%3D%27%23C9652B%27/%3E%3Cpath%20d%3D%27M2%208%20C12%2012%2032%2012%2042%208%20C32%206%2012%206%202%208z%27%20fill%3D%27%23E08A44%27/%3E%20%3Cpath%20d%3D%27M6%2011%20C12%2017%2032%2017%2038%2011%27%20stroke%3D%27%23F2C94C%27%20stroke-width%3D%271.2%27%20fill%3D%27none%27%20stroke-dasharray%3D%272%202%27/%3E%3Cpath%20d%3D%27M40%208%20L44%206%20L42%209z%27%20fill%3D%27%23C9652B%27/%3E%3C/svg%3E"); }
+.f-deepa .fdec b { left: 17px; bottom: 17px; width: 11px; height: 18px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%2020%27%3E%3Cpath%20d%3D%27M6%200%20C9%206%2012%209%2012%2013%20A6%206%200%200%201%200%2013%20C0%209%203%206%206%200z%27%20fill%3D%27%23FFB627%27/%3E%3Cpath%20d%3D%27M6%207%20C7.5%2010%209%2011.5%209%2014%20A3%203%200%200%201%203%2014%20C3%2011.5%204.5%2010%206%207z%27%20fill%3D%27%23FFF3B0%27/%3E%3C/svg%3E"); transform-origin: 50% 100%; filter: drop-shadow(0 0 6px rgba(255,182,39,.9)); animation: fFlick .9s ease-in-out infinite alternate; }
+@keyframes fSway { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes fGlow { 0%, 100% { filter: drop-shadow(0 0 2px rgba(242,201,76,.4)); } 50% { filter: drop-shadow(0 0 9px rgba(242,201,76,.95)); } }
+@keyframes fBob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+@keyframes fWave { from { transform: skewY(-5deg) scaleX(.96); } to { transform: skewY(4deg) scaleX(1); } }
+@keyframes fFlick { 0% { transform: scale(1, 1) rotate(-3deg); } 50% { transform: scale(.92, 1.1) rotate(2deg); } 100% { transform: scale(1.05, .94) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { .fdec i, .fdec b { animation: none !important; } }
 </style>
 </head>
 <body>
@@ -782,12 +809,15 @@ h3.nm, .nm { color: var(--rc); }
     $('days').innerHTML = h;
     /* the chosen day, confirmed under the calendar: "✓ You picked Today · Sat 7 Nov" */
     $('picked').hidden = !day;
-    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + '<i class="dot">·</i>Peak rate</em>' : VAL[day] ? '<em class="hs"><span class="hst">' + VAL[day][0] + '</span>' + VAL[day][1] + '</em>' : CNY[day] ? '<em class="hs"><span class="hst">🧧</span>' + CNY[day] + '</em>' : '') : '';
+    $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + (day >= '2026-12-24' && day <= '2026-12-31' ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + '<i class="dot">·</i>Peak rate</em>' : VAL[day] ? '<em class="hs"><span class="hst">' + VAL[day][0] + '</span>' + VAL[day][1] + '</em>' : CNY[day] ? '<em class="hs"><span class="hst">🧧</span>' + CNY[day] + '</em>' : FEST[day] ? '<em class="hs"><span class="hst">' + FEST[day][1] + '</span>' + FEST[day][2] + '</em>' : '') : '';
     /* owner 8 Dec 2026: 24–26 Dec box is merrier – its own name on the tag, a twinkling string of lights along the top, a red-green glow */
     var snowy = !!day && day >= '2026-12-24' && day <= '2026-12-31';   /* owner 8 Dec: snow on every holiday-season day, 24–31 Dec */
     $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"><b class="lid"></b></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="env" aria-hidden="true"><i class="eback"></i><i class="elet"></i><i class="efront"></i><i class="eflap"></i></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
     $('picked').classList.toggle('cny', !!CNY[day]); if (CNY[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="cnyd" aria-hidden="true"><i class="orng"></i><i class="abao"><b class="aflap"></b></i></span>'); snowy = true; }   /* owner 8 Dec: CNY 6–8 Feb 2027 */
-    $('picked').classList.toggle('snowy', snowy); if (snowy) (VAL[day] ? boxHearts : CNY[day] ? boxPetals : boxSnow)($('picked'));
+    ['raya', 'haji', 'vesak', 'natday', 'deepa'].forEach(function (k) { $('picked').classList.toggle('f-' + k, !!FEST[day] && FEST[day][0] === k); });
+    $('picked').classList.toggle('fest', !!FEST[day]);
+    if (FEST[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="fdec" aria-hidden="true"><i></i><b></b></span>'); snowy = true; }
+    $('picked').classList.toggle('snowy', snowy); if (snowy) (FEST[day] ? function (b) { boxFest(b, FEST[day][0]); } : VAL[day] ? boxHearts : CNY[day] ? boxPetals : boxSnow)($('picked'));
     $('toToday').hidden = calM === first && day === today;
   }
   function dayLabel(d) { var dt = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][dt.getUTCDay()] + ' ' + dt.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getUTCMonth()]; }
@@ -806,6 +836,9 @@ h3.nm, .nm { color: var(--rc); }
     }).catch(function () { $('board').innerHTML = '<p class="state">Couldn’t reach the booking calendar. <a style="color:var(--acc)" href="https://www.round2.sg/booknow">Book here instead</a>.</p>'; });
   }
 
+  /* owner 8 Dec 2026: festive looks for the 2027 weekday public holidays – [kind, emoji, label] */
+  var FEST = { '2027-03-10': ['raya', '🌙', 'Selamat Hari Raya Aidilfitri'], '2027-05-17': ['haji', '🌙', 'Selamat Hari Raya Haji'], '2027-05-20': ['vesak', '🪷', 'Happy Vesak Day'],
+    '2027-08-09': ['natday', '🇸🇬', 'Happy National Day'], '2027-10-28': ['deepa', '🪔', 'Happy Deepavali'] };
   var CNY = { '2027-02-06': 'Happy Chinese New Year', '2027-02-07': 'Chinese New Year', '2027-02-08': 'CNY holiday' };   /* owner 8 Dec: look only – weekday peak decided later */
   var VAL = { '2027-02-13': ['💕', 'Valentine’s weekend'], '2027-02-14': ['💝', 'Valentine’s Day'] };
   var XMAS = { '2026-12-24': 'Christmas Eve', '2026-12-25': 'Merry Christmas', '2026-12-26': 'Holiday season' };   /* owner: 26th just says Holiday season */
@@ -871,6 +904,40 @@ h3.nm, .nm { color: var(--rc); }
     var info = data.rooms[uid], o = info && info.starts[EB];
     if (o) return '<button type="button" class="ebchip" data-u="' + uid + '" data-m="' + EB + '"><b>Early bird</b> · 11am · ' + money(o.prices[3]) + ' <span class="st">Available</span></button>';
     return ebPossible() ? '<span class="ebchip gone"><s><b>Early bird</b> · 11am · $35</s> <span class="st">Taken</span></span>' : '';
+  }
+  /* owner 8 Dec 2026: gentle particles for the weekday public holidays – gold sparkles (Raya / Haji), rising lantern glows (Vesak),
+     red + white stars (National Day), rising golden embers (Deepavali) */
+  function boxFest(box, k) {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.className = 'bxsnow'; box.insertBefore(cv, box.firstChild);
+    var g = cv.getContext('2d'), W = 0, H = 0, fl = [], up = k === 'vesak' || k === 'deepa';
+    var cols = { raya: ['#F2C94C', '#FFE9A8'], haji: ['#F2C94C', '#FFE9A8'], vesak: ['#FFE3A3', '#FFC2D8'], natday: ['#EF3340', '#FFFFFF'], deepa: ['#FFB627', '#FF7A1A', '#FFE08A'] }[k];
+    function size() { W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size();
+    for (var i = 0; i < 16; i++) { var z = Math.random(); fl.push({ x: Math.random() * W, y: Math.random() * H, s: 1.5 + z * 2.5, z: z, v: 5 + z * 9, ph: Math.random() * 6.3, sw: 3 + z * 5, c: cols[i % cols.length], rot: Math.random() * 6.3 }); }
+    function star(r, n, inner) { g.beginPath(); for (var j = 0; j < n * 2; j++) { var a = j * Math.PI / n - Math.PI / 2, rr = j % 2 ? r * inner : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); }
+    var last = performance.now(), t0 = last;
+    function tick(now) {
+      if (!cv.isConnected) return;
+      if (box.clientWidth !== W || box.clientHeight !== H) size();
+      var dt = Math.min(.05, (now - last) / 1000), a = Math.min(1, (now - t0) / 600); last = now;
+      g.clearRect(0, 0, W, H);
+      fl.forEach(function (f) {
+        f.y += (up ? -1 : 1) * f.v * dt; f.ph += dt * (.8 + f.z * .6); f.rot += dt * .6;
+        if (up && f.y < -6) { f.y = H + 6; f.x = Math.random() * W; } if (!up && f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+        var tw = k === 'raya' || k === 'haji' ? .45 + .55 * Math.abs(Math.sin(f.ph * 1.7)) : k === 'deepa' ? .5 + .5 * Math.abs(Math.sin(f.ph * 3)) : 1;
+        var fade = up ? Math.max(0, Math.min(1, f.y / (H * .45))) : 1;
+        g.save(); g.translate(f.x + Math.sin(f.ph) * f.sw, f.y); g.globalAlpha = a * (.3 + f.z * .45) * tw * fade; g.fillStyle = f.c;
+        g.shadowColor = f.c; g.shadowBlur = k === 'vesak' ? 8 : 4;
+        if (k === 'raya' || k === 'haji') { g.rotate(f.rot); star(f.s * 1.6, 4, .35); }
+        else if (k === 'natday') { g.rotate(f.rot); star(f.s * 1.5, 5, .45); }
+        else { g.beginPath(); g.arc(0, 0, k === 'vesak' ? f.s * 1.2 : f.s * .8, 0, 6.3); g.fill(); }
+        g.restore();
+      });
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
   }
   /* owner 8 Dec 2026: CNY 6–8 Feb – soft plum-blossom petals drifting down and turning inside the "You picked" box */
   function boxPetals(box) {
