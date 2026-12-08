@@ -472,7 +472,7 @@ h3.nm, .nm { color: var(--rc); }
 
 /* owner 8 Dec 2026: 14 Feb hearts burst */
 .nyfx.hb i { position: absolute; font-style: normal; line-height: 1; opacity: 0; text-shadow: 0 0 8px rgba(255,111,142,.6); animation: hbRise 2s cubic-bezier(.2,.7,.3,1) forwards; }
-@keyframes hbRise { 0% { transform: translate(-50%, 0) scale(.4) rotate(0); opacity: 0; } 15% { opacity: 1; transform: translate(-50%, -10px) scale(1.1) rotate(0); }
+@keyframes hbRise { 0% { transform: translate(-50%, 0) scale(.4) rotate(0); opacity: 0; } 15% { opacity: 1; transform: translate(calc(-50% + var(--dx) * .12), calc(var(--dy) * .12)) scale(1.1) rotate(0); }
   70% { opacity: .9; } 100% { transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(.9) rotate(var(--rot)); opacity: 0; } }
 
 /* owner 8 Dec 2026: Valentine's corner = a little love letter: the flap opens, a note with a heart pops up, tucks back, closes – every ~6.5s */
@@ -495,6 +495,12 @@ h3.nm, .nm { color: var(--rc); }
   62% { transform: translateY(-16px) rotate(2deg); }
   66%, 74% { transform: translateY(-17px) rotate(0); }
   82%, 100% { transform: translateY(0) rotate(0); } }
+
+/* owner 8 Dec: on the 14 Feb tap the letter opens straight away as the hearts fly out, then carries on its normal loop */
+.picked.snowy.val > .env.pop .eflap { animation: envFlapPop 1.6s ease-in-out 1, envFlap 6.5s ease-in-out 1.6s infinite; }
+.picked.snowy.val > .env.pop .elet { animation: envLetPop 1.6s ease-in-out 1, envLetter 6.5s ease-in-out 1.6s infinite; }
+@keyframes envFlapPop { 0% { transform: rotateX(0); z-index: 3; } 20% { transform: rotateX(180deg); z-index: 3; } 22%, 78% { transform: rotateX(180deg); z-index: 0; } 80% { transform: rotateX(180deg); z-index: 3; } 100% { transform: rotateX(0); z-index: 3; } }
+@keyframes envLetPop { 0%, 18% { transform: translateY(0); } 32% { transform: translateY(-17px) rotate(-3deg); } 40%, 64% { transform: translateY(-15px) rotate(1deg); } 78%, 100% { transform: translateY(0); } }
 </style>
 </head>
 <body>
@@ -838,18 +844,22 @@ h3.nm, .nm { color: var(--rc); }
   function heartBurst() {
     if (Date.now() - hbLast < 1500) return; hbLast = Date.now();
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var box = $('picked'), r = box ? box.getBoundingClientRect() : { left: 0, top: innerHeight / 2, width: innerWidth, height: 0 };
+    /* owner 8 Dec: hearts come OUT of the love letter in the corner and fly off sideways (up and to the left, along its tilt) */
+    var env = document.querySelector('#picked .env'), box = $('picked');
+    var r = (env || box) ? (env || box).getBoundingClientRect() : { left: innerWidth - 60, top: innerHeight / 2, width: 46, height: 30 };
+    var ox = r.left + r.width * .5, oy = r.top + r.height * .25;
     var layer = document.createElement('div'); layer.className = 'nyfx hb'; document.body.appendChild(layer);
     var cols = ['#FF6F8E', '#FF8FA8', '#E23D5C', '#FFC2D1'];
     for (var i = 0; i < 18; i++) {
-      var c = document.createElement('i'), z = Math.random();
-      c.textContent = '\u2665\uFE0E'; c.style.color = cols[i % cols.length]; c.style.fontSize = (12 + z * 16) + 'px';
-      c.style.left = (r.left + r.width * (.15 + Math.random() * .7)) + 'px'; c.style.top = (r.top + r.height * .5) + 'px';
-      c.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px'); c.style.setProperty('--dy', -(90 + Math.random() * 140) + 'px');
-      c.style.setProperty('--rot', (Math.random() * 40 - 20) + 'deg');
-      c.style.animationDelay = (Math.random() * 450) + 'ms'; c.style.animationDuration = (1.6 + Math.random() * .8) + 's';
+      var c = document.createElement('i'), z = Math.random(), ang = (-150 + Math.random() * 70) * Math.PI / 180, d = 70 + Math.random() * 150;
+      c.textContent = '\u2665\uFE0E'; c.style.color = cols[i % cols.length]; c.style.fontSize = (11 + z * 15) + 'px';
+      c.style.left = ox + 'px'; c.style.top = oy + 'px';
+      c.style.setProperty('--dx', Math.cos(ang) * d + 'px'); c.style.setProperty('--dy', Math.sin(ang) * d + 'px');
+      c.style.setProperty('--rot', (Math.random() * 50 - 35) + 'deg');
+      c.style.animationDelay = (Math.random() * 500) + 'ms'; c.style.animationDuration = (1.5 + Math.random() * .8) + 's';
       layer.appendChild(c);
     }
+    if (env) { env.classList.remove('pop'); void env.offsetWidth; env.classList.add('pop'); }
     setTimeout(function () { layer.remove(); }, 3200);
   }
   /* owner 8 Dec 2026: tapping 1 Jan 2027 – a few soft gold fireworks bursting behind the New Year box (classy, no confetti) */
