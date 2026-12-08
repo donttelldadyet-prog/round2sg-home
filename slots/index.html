@@ -1058,7 +1058,9 @@ h3.nm, .nm { color: var(--rc); }
       if (k === 'natday' || k === 'deepa') {   /* small red / white / gold fireworks (Deepavali: golden sparkler bursts) popping over the skyline every ~1.3s */
         if (now - t0 > nextB) { nextB = now - t0 + (k === 'natday' ? 650 + Math.random() * 650 : 900 + Math.random() * 900); var bc = (k === 'deepa' ? ['#FFD166', '#FFB627', '#FF7AC6'] : ['#EF3340', '#FFFFFF', '#FFD166'])[Math.floor(Math.random() * 3)], ps = [];
           for (var q = 0; q < 22; q++) { var an = q / 22 * 6.283, sp = 28 + Math.random() * 14; ps.push([Math.cos(an) * sp, Math.sin(an) * sp]); }
-          bursts.push(k === 'natday' ? { x: W * (-.02 + Math.random() * .9), y: -40 + Math.random() * (H * .55 + 40), t: 0, c: bc, ps: ps, sc: 1.3 + Math.random() * .5 } : { x: W * (.08 + Math.random() * .7), y: H * (.2 + Math.random() * .35), t: 0, c: bc, ps: ps, sc: 1 }); }
+          bursts.push(k === 'natday' ? (Math.random() < .5   /* owner 9 Dec: half pop inside the box (behind the text), half burst out above it */
+            ? { x: W * (.06 + Math.random() * .7), y: H * (.2 + Math.random() * .4), t: 0, c: bc, ps: ps, sc: .8 + Math.random() * .35, inside: 1 }
+            : { x: W * (-.02 + Math.random() * .9), y: -38 + Math.random() * 34, t: 0, c: bc, ps: ps, sc: 1.3 + Math.random() * .5 }) : { x: W * (.08 + Math.random() * .7), y: H * (.2 + Math.random() * .35), t: 0, c: bc, ps: ps, sc: 1 }); }
         bursts = bursts.filter(function (b) { return b.t < 1.4; });
         var G = g, ox = 0, oy = 0;
         if (k === 'natday') {   /* owner 9 Dec: National Day fireworks burst out past the box edges – drawn on a bigger canvas over it */
@@ -1067,9 +1069,10 @@ h3.nm, .nm { color: var(--rc); }
           fwg.clearRect(0, 0, FWW, FWH); G = fwg; ox = 30; oy = 80;
         }
         bursts.forEach(function (b) { b.t += dt; var e = 1 - Math.pow(1 - Math.min(1, b.t / .9), 3), al = Math.max(0, 1 - b.t / 1.4);
+          var G0 = G, ox0 = ox, oy0 = oy; if (b.inside) { G = g; ox = 0; oy = 0; }
           G.save(); G.fillStyle = b.c; G.shadowColor = b.c; G.shadowBlur = 6; G.globalAlpha = a * al * .85;
           b.ps.forEach(function (p) { G.beginPath(); G.arc(ox + b.x + p[0] * e * b.sc, oy + b.y + p[1] * e * b.sc + b.t * b.t * 10, b.sc > 1 ? 1.6 : 1.3, 0, 6.3); G.fill(); });
-          G.restore(); });
+          G.restore(); G = G0; ox = ox0; oy = oy0; });
       }
       fl.forEach(function (f) {
         f.y += (up ? -1 : 1) * f.v * dt; f.ph += dt * (.8 + f.z * .6); f.rot += dt * .6;
