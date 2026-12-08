@@ -428,7 +428,7 @@ h3.nm, .nm { color: var(--rc); }
 .picked.xmas .hs { color: #FFD23F; }
 @media (prefers-reduced-motion: reduce) { .picked.snowy:not(.val):not(.cny):not(.fest) .hst { animation: none; } }
 .picked.snowy { position: relative; overflow: hidden; }
-.picked.snowy > :where(:not(.bxsnow):not(.gifts):not(.xtree):not(.sleigh):not(.xbank)) {   /* :where keeps this weak so each holiday's corner decoration keeps its own position */ position: relative; z-index: 1; }
+.picked.snowy > :where(:not(.bxsnow):not(.gifts):not(.xtree):not(.sleigh):not(.xbank):not(.vbunt):not(.varrow):not(.vrose):not(.fwcv)) {   /* :where keeps this weak so each holiday's corner decoration keeps its own position */ position: relative; z-index: 1; }
 .bxsnow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 /* the tree shines: a soft gold glow that breathes, plus a little twinkle star */
 .picked.snowy:not(.val):not(.cny):not(.fest) .hst { position: relative; display: inline-block; animation: treeGlow 2.2s ease-in-out infinite; }
@@ -465,7 +465,7 @@ h3.nm, .nm { color: var(--rc); }
 /* owner 8 Dec 2026: Valentine's 13–14 Feb 2027 – rose box, hearts drifting up, love letter in the corner */
 .picked.val { border-color: rgba(255,111,142,.7); background: radial-gradient(120% 140% at 0% 0%, rgba(255,111,142,.20), transparent 55%), radial-gradient(120% 140% at 100% 100%, rgba(176,32,58,.22), transparent 60%), rgba(22,10,16,.92); }
 .picked.val > i { color: #FF8FA8; }
-.picked.val .hs.hs { color: #FFB3C4; border-top-color: rgba(255,111,142,.35); padding-right: 52px; }
+.picked.val .hs.hs { color: #FFB3C4; border-top-color: rgba(255,111,142,.35); padding-right: 96px; }
 .picked.val .hst { display: inline-block; animation: valBeat 2.6s ease-in-out infinite; }
 @keyframes valBeat { 0%, 62%, 100% { transform: scale(1); } 70% { transform: scale(1.22); } 78% { transform: scale(.96); } 86% { transform: scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .picked.val .hst, .picked .env i { animation: none !important; } }
@@ -626,6 +626,22 @@ h3.nm, .nm { color: var(--rc); }
 .picked .xbank { position: absolute; left: -4px; right: -4px; bottom: -6px; height: 14px; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 18px 9px at 10% 100%, #fff 60%, transparent 62%), radial-gradient(ellipse 26px 10px at 35% 100%, #f4f6ff 60%, transparent 62%), radial-gradient(ellipse 22px 8px at 62% 100%, #fff 60%, transparent 62%), radial-gradient(ellipse 30px 11px at 90% 100%, #eef2ff 60%, transparent 62%); opacity: .5; filter: blur(.4px); }
 .picked.xmas .hs.hs { padding-right: 92px; }
 @media (prefers-reduced-motion: reduce) { .picked .xtree i, .picked .xtree b, .picked .sleigh, .picked .sleigh::before { animation: none; } }
+
+/* owner 9 Dec 2026: more special Valentine's (13–14 Feb) – heart bunting along the top, a red rose beside the love letter, rose petals
+   tumbling among the rising hearts, and Cupid's arrow shooting across now and then */
+.picked .vbunt { position: absolute; left: 0; right: 0; top: 0; height: 12px; z-index: 2; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2014%27%3E%3Cpath%20d%3D%27M0%201.5%20Q24%207%2048%201.5%27%20stroke%3D%27%23FFC2D1%27%20stroke-width%3D%27.8%27%20fill%3D%27none%27/%3E%20%3Cpath%20d%3D%27M8%203.2%20C6%201%202.8%201.6%203.2%204%20C3.6%206.2%206%207.6%208%209.5%20C10%207.6%2012.4%206.2%2012.8%204%20C13.2%201.6%2010%201%208%203.2z%27%20fill%3D%27%23FF4D6D%27/%3E%20%3Cpath%20d%3D%27M24%205.6%20C22%203.4%2018.8%204%2019.2%206.4%20C19.6%208.6%2022%2010%2024%2011.9%20C26%2010%2028.4%208.6%2028.8%206.4%20C29.2%204%2026%203.4%2024%205.6z%27%20fill%3D%27%23FFB3C4%27/%3E%20%3Cpath%20d%3D%27M40%203.2%20C38%201%2034.8%201.6%2035.2%204%20C35.6%206.2%2038%207.6%2040%209.5%20C42%207.6%2044.4%206.2%2044.8%204%20C45.2%201.6%2042%201%2040%203.2z%27%20fill%3D%27%23FF8FA8%27/%3E%3C/svg%3E") repeat-x left top / 48px 14px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+.picked.val { padding-top: 16px; }
+.picked .vrose { position: absolute; right: 56px; bottom: -2px; width: 30px; height: 44px; z-index: 1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2040%2056%27%3E%3Cdefs%3E%20%3CradialGradient%20id%3D%27r%27%20cx%3D%27.4%27%20cy%3D%27.35%27%20r%3D%27.75%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FF6F8E%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%23D6204A%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%238C0F2E%27/%3E%3C/radialGradient%3E%20%3ClinearGradient%20id%3D%27st%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%235BAA5E%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%232C6B3A%27/%3E%3C/linearGradient%3E%3C/defs%3E%20%3Cpath%20d%3D%27M20%2024%20C21%2034%2019%2044%2016%2055%27%20stroke%3D%27url%28%23st%29%27%20stroke-width%3D%272.4%27%20fill%3D%27none%27%20stroke-linecap%3D%27round%27/%3E%20%3Cpath%20d%3D%27M19.5%2038%20C12%2037%208%2032%207%2027%20C14%2027%2018%2031%2019.5%2038z%27%20fill%3D%27%234FA56C%27/%3E%3Cpath%20d%3D%27M12%2031.5%20L17%2035%27%20stroke%3D%27%232C6B3A%27%20stroke-width%3D%27.6%27/%3E%20%3Cpath%20d%3D%27M18.5%2046%20C25%2045%2029%2041%2030%2037%20C24%2037%2020%2041%2018.5%2046z%27%20fill%3D%27%233E8E5A%27/%3E%20%3Cpath%20d%3D%27M20%2027%20C9%2027%205%2018%208%209%20C11%2012%2014%2011%2016%207%20C18%203%2022%203%2024%207%20C26%2011%2029%2012%2032%209%20C35%2018%2031%2027%2020%2027z%27%20fill%3D%27url%28%23r%29%27/%3E%20%3Cpath%20d%3D%27M20%2024%20C13%2024%2011%2018%2013%2013%20C16%2016%2019%2015%2020%2011%20C21%2015%2024%2016%2027%2013%20C29%2018%2027%2024%2020%2024z%27%20fill%3D%27%23E23D5C%27/%3E%20%3Cpath%20d%3D%27M20%2020%20C16.5%2020%2015.5%2017%2017%2014.5%20C18.5%2016%2021.5%2016%2023%2014.5%20C24.5%2017%2023.5%2020%2020%2020z%27%20fill%3D%27%23FF6F8E%27/%3E%20%3Cpath%20d%3D%27M17%2014.5%20C18%2012%2022%2012%2023%2014.5%27%20stroke%3D%27%238C0F2E%27%20stroke-width%3D%27.7%27%20fill%3D%27none%27/%3E%20%3Cpath%20d%3D%27M11%2013%20Q13%2010%2015.5%209%27%20stroke%3D%27%23fff%27%20stroke-width%3D%271%27%20fill%3D%27none%27%20opacity%3D%27.45%27%20stroke-linecap%3D%27round%27/%3E%3C/svg%3E") no-repeat center bottom / contain; transform: rotate(-24deg); transform-origin: 40% 100%; filter: drop-shadow(0 2px 4px rgba(0,0,0,.55)); animation: vRose 4.5s ease-in-out infinite; }
+@keyframes vRose { 0%, 100% { transform: rotate(-24deg); } 50% { transform: rotate(-18deg); } }
+.picked .varrow { position: absolute; top: 46px; left: 0; width: 56px; height: 11px; z-index: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2080%2016%27%3E%3Cpath%20d%3D%27M4%208%20H66%27%20stroke%3D%27%23F2C94C%27%20stroke-width%3D%271.6%27/%3E%20%3Cpath%20d%3D%27M66%203%20L78%208%20L66%2013%20L69%208z%27%20fill%3D%27%23F2C94C%27/%3E%20%3Cpath%20d%3D%27M4%208%20L0%203%20H8%20L12%208z%20M4%208%20L0%2013%20H8%20L12%208z%27%20fill%3D%27%23FFB3C4%27/%3E%3Cpath%20d%3D%27M10%208%20L6%203%20H12%20L16%208z%20M10%208%20L6%2013%20H12%20L16%208z%27%20fill%3D%27%23FF8FA8%27/%3E%20%3Cpath%20d%3D%27M54%208%20C51%204%2046%204%2047%207%20C47.8%209.5%2051%209%2054%208z%20M54%208%20C51%2012%2046%2012%2047%209%20C47.8%206.5%2051%207%2054%208z%27%20fill%3D%27%23FF4D6D%27%20opacity%3D%270%27/%3E%20%3C/svg%3E") no-repeat center / contain; opacity: 0; animation: vArrow 9s cubic-bezier(.35,.1,.25,1) 2s infinite; filter: drop-shadow(0 0 4px rgba(255,200,120,.6)); }
+.picked .varrow::after { content: ''; position: absolute; right: 95%; top: 4px; width: 90px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255,143,168,.55)); }
+@keyframes vArrow { 0% { transform: translate(-80px, 8px) rotate(-6deg); opacity: 0; } 3% { opacity: .85; } 15% { opacity: .85; } 18% { transform: translate(420px, -10px) rotate(-6deg); opacity: 0; } 100% { transform: translate(420px, -10px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .picked .vrose, .picked .varrow { animation: none; } }
+
+/* owner 9 Dec 2026: National Day box lets its fireworks spill out over the edges */
+.picked.f-natday { overflow: visible; }
+.picked.f-natday > .bxsnow { border-radius: inherit; }
+.picked .fwcv { position: absolute; left: -30px; top: -80px; width: calc(100% + 60px); height: calc(100% + 90px); z-index: 3; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -879,7 +895,7 @@ h3.nm, .nm { color: var(--rc); }
     $('picked').innerHTML = day ? '<i>✓</i>You picked <b>' + (day === today ? 'Today · ' : '') + dayLabel(day) + (day.slice(0, 4) !== today.slice(0, 4) ? ' ' + day.slice(0, 4) : '') + '</b>' + ((day >= '2026-12-24' && day <= '2026-12-31') || XMAS[day] ? '<em class="hs"><span class="hst">🎄</span>' + (XMAS[day] || 'Holiday season') + (day < '2027' ? '<i class="dot">·</i>Peak rate' : '') + '</em>' : VAL[day] ? '<em class="hs"><span class="hst">' + VAL[day][0] + '</span>' + VAL[day][1] + '</em>' : CNY[day] ? '<em class="hs"><span class="hst">🧧</span>' + CNY[day] + '</em>' : FEST[day] ? '<em class="hs"><span class="hst">' + FEST[day][1] + '</span>' + FEST[day][2] + (FEST[day][3] ? '' : '<i class="dot">·</i>Peak rate') + '</em>' : '') : '';
     /* owner 8 Dec 2026: 24–26 Dec box is merrier – its own name on the tag, a twinkling string of lights along the top, a red-green glow */
     var snowy = !!day && ((day >= '2026-12-24' && day <= '2026-12-31') || !!XMAS[day]);   /* owner 8 Dec: snow on every holiday-season day, 24–31 Dec */
-    $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="xbank" aria-hidden="true"></span><span class="sleigh" aria-hidden="true"></span><span class="xtree" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"><b class="lid"></b></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="env" aria-hidden="true"><i class="eback"></i><i class="elet"></i><i class="efront"></i><i class="eflap"></i></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
+    $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="xbank" aria-hidden="true"></span><span class="sleigh" aria-hidden="true"></span><span class="xtree" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"><b class="lid"></b></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="vbunt" aria-hidden="true"></span><span class="varrow" aria-hidden="true"></span><span class="vrose" aria-hidden="true"></span><span class="env" aria-hidden="true"><i class="eback"></i><i class="elet"></i><i class="efront"></i><i class="eflap"></i></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
     $('picked').classList.toggle('cny', !!CNY[day]); if (CNY[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="cnyd" aria-hidden="true"><i class="orng"></i><i class="abao"><b class="aflap"></b></i></span>'); snowy = true; }   /* owner 8 Dec: CNY 6–8 Feb 2027 */
     ['raya', 'haji', 'vesak', 'natday', 'deepa', 'goodfri', 'labour'].forEach(function (k) { $('picked').classList.toggle('f-' + k, !!FEST[day] && FEST[day][0] === k); });
     $('picked').classList.toggle('fest', !!FEST[day]);
@@ -919,7 +935,7 @@ h3.nm, .nm { color: var(--rc); }
     var g = cv.getContext('2d'), W = 0, H = 0, fl = [];
     function size() { W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size();
-    for (var i = 0; i < 14; i++) { var z = Math.random(); fl.push({ x: Math.random() * W, y: Math.random() * H, s: 3 + z * 4, z: z, vy: 6 + z * 9, ph: Math.random() * 6.3, sw: 3 + z * 5 }); }
+    for (var i = 0; i < 18; i++) { var z = Math.random(); fl.push({ x: Math.random() * W, y: Math.random() * H, s: 3 + z * 4, z: z, vy: 6 + z * 9, ph: Math.random() * 6.3, sw: 3 + z * 5, pet: i % 3 === 0, rot: Math.random() * 6.3 }); }   /* owner 9 Dec: every third one is a rose petal falling */
     function heart(x, y, sz, a) {
       g.save(); g.translate(x, y); g.scale(sz / 10, sz / 10); g.globalAlpha = a; g.fillStyle = '#FF6F8E'; g.shadowColor = 'rgba(255,111,142,.7)'; g.shadowBlur = 6;
       g.beginPath(); g.moveTo(0, 3); g.bezierCurveTo(-6, -2, -6, -8, -2.5, -8); g.bezierCurveTo(-1, -8, 0, -6.5, 0, -5.5); g.bezierCurveTo(0, -6.5, 1, -8, 2.5, -8); g.bezierCurveTo(6, -8, 6, -2, 0, 3); g.fill(); g.restore();
@@ -931,7 +947,15 @@ h3.nm, .nm { color: var(--rc); }
       var dt = Math.min(.05, (now - last) / 1000), a = Math.min(1, (now - t0) / 600); last = now;
       g.clearRect(0, 0, W, H);
       fl.forEach(function (f) {
-        f.y -= f.vy * dt; f.ph += dt * (.7 + f.z * .4);
+        f.ph += dt * (.7 + f.z * .4);
+        if (f.pet) {   /* rose petal: falls, tumbles, flips */
+          f.y += f.vy * .8 * dt; f.rot += dt * 1.4; if (f.y > H + 8) { f.y = -8; f.x = Math.random() * W; }
+          g.save(); g.translate(f.x + Math.sin(f.ph) * f.sw * 1.5, f.y); g.rotate(f.rot); g.scale(1, .45 + .55 * Math.abs(Math.sin(f.ph * 1.6)));
+          g.globalAlpha = a * (.35 + f.z * .4); var pg = g.createRadialGradient(-1, -1, 0, 0, 0, f.s * 1.2); pg.addColorStop(0, '#FF6F8E'); pg.addColorStop(1, '#B3163C'); g.fillStyle = pg;
+          g.beginPath(); g.moveTo(0, -f.s); g.bezierCurveTo(f.s * 1.1, -f.s * .6, f.s * .9, f.s * .8, 0, f.s); g.bezierCurveTo(-f.s * .9, f.s * .8, -f.s * 1.1, -f.s * .6, 0, -f.s); g.fill(); g.restore();
+          return;
+        }
+        f.y -= f.vy * dt;
         if (f.y < -8) { f.y = H + 8; f.x = Math.random() * W; }
         heart(f.x + Math.sin(f.ph) * f.sw, f.y, f.s, a * (.25 + f.z * .45) * Math.max(0, Math.min(1, f.y / (H * .5))));
       });
@@ -1017,21 +1041,27 @@ h3.nm, .nm { color: var(--rc); }
     size();
     for (var i = 0; i < (k === 'natday' || k === 'goodfri' ? 8 : k === 'deepa' ? 12 : 16); i++) { var z = Math.random(); fl.push({ x: Math.random() * W, y: Math.random() * H, s: 1.5 + z * 2.5, z: z, v: 5 + z * 9, ph: Math.random() * 6.3, sw: 3 + z * 5, c: cols[i % cols.length], rot: Math.random() * 6.3 }); }
     function star(r, n, inner) { g.beginPath(); for (var j = 0; j < n * 2; j++) { var a = j * Math.PI / n - Math.PI / 2, rr = j % 2 ? r * inner : r; g.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } g.closePath(); g.fill(); }
-    var last = performance.now(), t0 = last, bursts = [], nextB = 400;
+    var last = performance.now(), t0 = last, bursts = [], nextB = 400, fw = null, fwg = null;
     function tick(now) {
       if (!cv.isConnected) return;
       if (box.clientWidth !== W || box.clientHeight !== H) size();
       var dt = Math.min(.05, (now - last) / 1000), a = Math.min(1, (now - t0) / 600); last = now;
       g.clearRect(0, 0, W, H);
       if (k === 'natday' || k === 'deepa') {   /* small red / white / gold fireworks (Deepavali: golden sparkler bursts) popping over the skyline every ~1.3s */
-        if (now - t0 > nextB) { nextB = now - t0 + 900 + Math.random() * 900; var bc = (k === 'deepa' ? ['#FFD166', '#FFB627', '#FF7AC6'] : ['#EF3340', '#FFFFFF', '#FFD166'])[Math.floor(Math.random() * 3)], ps = [];
+        if (now - t0 > nextB) { nextB = now - t0 + (k === 'natday' ? 650 + Math.random() * 650 : 900 + Math.random() * 900); var bc = (k === 'deepa' ? ['#FFD166', '#FFB627', '#FF7AC6'] : ['#EF3340', '#FFFFFF', '#FFD166'])[Math.floor(Math.random() * 3)], ps = [];
           for (var q = 0; q < 22; q++) { var an = q / 22 * 6.283, sp = 28 + Math.random() * 14; ps.push([Math.cos(an) * sp, Math.sin(an) * sp]); }
-          bursts.push({ x: W * (.08 + Math.random() * .7), y: H * (.2 + Math.random() * .35), t: 0, c: bc, ps: ps }); }
+          bursts.push(k === 'natday' ? { x: W * (-.02 + Math.random() * .9), y: -40 + Math.random() * (H * .55 + 40), t: 0, c: bc, ps: ps, sc: 1.3 + Math.random() * .5 } : { x: W * (.08 + Math.random() * .7), y: H * (.2 + Math.random() * .35), t: 0, c: bc, ps: ps, sc: 1 }); }
         bursts = bursts.filter(function (b) { return b.t < 1.4; });
+        var G = g, ox = 0, oy = 0;
+        if (k === 'natday') {   /* owner 9 Dec: National Day fireworks burst out past the box edges – drawn on a bigger canvas over it */
+          if (!fw || !fw.isConnected) { fw = document.createElement('canvas'); fw.className = 'fwcv'; box.appendChild(fw); fwg = fw.getContext('2d'); }
+          var FWW = W + 60, FWH = H + 90; if (fw.width !== Math.round(FWW * dpr)) { fw.width = FWW * dpr; fw.height = FWH * dpr; fwg.setTransform(dpr, 0, 0, dpr, 0, 0); }
+          fwg.clearRect(0, 0, FWW, FWH); G = fwg; ox = 30; oy = 80;
+        }
         bursts.forEach(function (b) { b.t += dt; var e = 1 - Math.pow(1 - Math.min(1, b.t / .9), 3), al = Math.max(0, 1 - b.t / 1.4);
-          g.save(); g.fillStyle = b.c; g.shadowColor = b.c; g.shadowBlur = 6; g.globalAlpha = a * al * .8;
-          b.ps.forEach(function (p) { g.beginPath(); g.arc(b.x + p[0] * e, b.y + p[1] * e + b.t * b.t * 10, 1.3, 0, 6.3); g.fill(); });
-          g.restore(); });
+          G.save(); G.fillStyle = b.c; G.shadowColor = b.c; G.shadowBlur = 6; G.globalAlpha = a * al * .85;
+          b.ps.forEach(function (p) { G.beginPath(); G.arc(ox + b.x + p[0] * e * b.sc, oy + b.y + p[1] * e * b.sc + b.t * b.t * 10, b.sc > 1 ? 1.6 : 1.3, 0, 6.3); G.fill(); });
+          G.restore(); });
       }
       fl.forEach(function (f) {
         f.y += (up ? -1 : 1) * f.v * dt; f.ph += dt * (.8 + f.z * .6); f.rot += dt * .6;
