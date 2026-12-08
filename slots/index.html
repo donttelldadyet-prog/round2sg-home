@@ -507,11 +507,13 @@ h3.nm, .nm { color: var(--rc); }
 .picked .gifts .g2.pop { animation: none; }
 .picked .gifts .g2.pop .lid { animation: lidPop 2.2s cubic-bezier(.3,1.4,.5,1) 1; }
 @keyframes lidPop { 0% { transform: none; } 12% { transform: translate(-2px, -9px) rotate(-28deg); } 70% { transform: translate(-2px, -8px) rotate(-24deg); } 88% { transform: translate(0, 1px) rotate(2deg); } 100% { transform: none; } }
-.nyfx.gb i { position: absolute; font-style: normal; line-height: 1; border-radius: 1px; opacity: 0; animation: gbFly 1.8s cubic-bezier(.2,.7,.3,1) forwards; }
+.nyfx.gb i { position: absolute; font-style: normal; line-height: 1; border-radius: 1px; opacity: 0; animation: gbFly 1.8s cubic-bezier(.25,.6,.35,1) forwards; }
 .nyfx.gb i.sp { color: #FFE58A; text-shadow: 0 0 6px rgba(255,210,63,.8); background: none; }
-@keyframes gbFly { 0% { transform: translate(-50%, -50%) scale(.4) rotate(0); opacity: 0; }
-  12% { opacity: .6; transform: translate(calc(-50% + var(--dx) * .15), calc(-50% + var(--dy) * .15)) scale(1) rotate(calc(var(--rot) * .2)); }
-  70% { opacity: .5; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 40px)) rotate(var(--rot)); opacity: 0; } }
+@keyframes gbFly {   /* owner 8 Dec: confetti rises straight out of the open box first, then fans sideways and drifts down */
+  0%   { transform: translate(-50%, -50%) scale(.5) rotate(0); opacity: .65; }
+  22%  { transform: translate(calc(-50% + var(--dx) * .12), calc(-50% - 26px)) scale(1) rotate(calc(var(--rot) * .25)); opacity: .6; }
+  60%  { transform: translate(calc(-50% + var(--dx) * .75), calc(-50% + var(--dy) * .8)) rotate(calc(var(--rot) * .7)); opacity: .5; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 45px)) rotate(var(--rot)); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .picked .gifts .g2.pop .lid { animation: none; } }
 </style>
 </head>
@@ -858,7 +860,7 @@ h3.nm, .nm { color: var(--rc); }
     var g = document.querySelector('#picked .gifts .g2'); if (!g) return;
     g.classList.remove('pop'); void g.offsetWidth; g.classList.add('pop');
     if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var r = g.getBoundingClientRect(), ox = r.left + r.width * .5, oy = r.top + r.height * .3;
+    var r = g.getBoundingClientRect(), ox = r.left + r.width * .5, oy = r.top + r.height * .36;   /* right at the box opening, under the lid */
     var layer = document.createElement('div'); layer.className = 'nyfx gb'; document.body.appendChild(layer);
     var cols = ['#F2C21B', '#E04A52', '#2F9E5B', '#FFE58A', '#F4F1FB'];
     for (var i = 0; i < 26; i++) {
@@ -868,7 +870,7 @@ h3.nm, .nm { color: var(--rc); }
       c.style.left = ox + 'px'; c.style.top = oy + 'px';
       c.style.setProperty('--dx', Math.cos(ang) * d + 'px'); c.style.setProperty('--dy', Math.sin(ang) * d + 'px');
       c.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
-      c.style.animationDelay = (150 + Math.random() * 400) + 'ms'; c.style.animationDuration = (1.4 + Math.random() * .8) + 's';
+      c.style.left = (ox + (Math.random() * 10 - 5)) + 'px'; c.style.animationDelay = (120 + i * 22 + Math.random() * 120) + 'ms'; c.style.animationDuration = (1.6 + Math.random() * .7) + 's';   /* streams out one after another */
       layer.appendChild(c);
     }
     setTimeout(function () { layer.remove(); }, 3000);
