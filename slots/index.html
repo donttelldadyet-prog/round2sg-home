@@ -79,6 +79,7 @@ h1 { font-family: 'Press Start 2P', monospace; font-size: 20px; line-height: 1.4
 .cal .ft button { font: 9px 'Press Start 2P', monospace; letter-spacing: .06em; padding: 7px 9px; background: transparent; color: var(--acc); border: 1px solid var(--acc); cursor: pointer; white-space: nowrap; }
 .tiers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 16px; font-size: 12px; color: var(--mute); }
 .tiers i { display: inline-block; width: 10px; height: 10px; margin-right: 6px; vertical-align: -1px; }
+.tiers i.dia { width: 8px; height: 8px; margin: 0 8px 0 2px; transform: rotate(45deg); vertical-align: 0; }   /* owner 9 Dec: diamond, same as the early bird mark on the room cards */
 .group { margin: 18px 0 6px; font-size: 9px; color: var(--mute); }
 .room { display: grid; grid-template-columns: 190px 1fr; gap: 14px; align-items: center; padding: 14px 16px; margin: 12px 0; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--rc); }
 .room h3 { margin: 0; font-size: 17px; }
@@ -1216,7 +1217,7 @@ h3.nm, .nm { color: var(--rc); }
     var res = data, any = false;
     Object.keys(res.rooms).forEach(function (uid) { if (res.rooms[uid].list.length) any = true; });
     Array.prototype.forEach.call($('views').querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === view)); });
-    $('tiers').innerHTML = '<span>3–6 hour sessions</span><span><i style="background:var(--eb)"></i>Early bird 11am · $35</span>';   /* review 20 Nov: one short line; peak days are already dotted on the calendar */
+    $('tiers').innerHTML = '<span>3–6 hour sessions</span><span><i class="dia" style="background:var(--eb)"></i>Early bird 11am · $35</span>';   /* review 20 Nov: one short line; peak days are already dotted on the calendar */
     if (day === '2027-01-01') { $('board').innerHTML = '<div class="full ny" role="status"><small class="nyk">CLOSED · 1 JAN</small><b class="nyh">Happy New Year</b><i class="nyy">2027</i><p>We’re taking New Year’s Day off.<br>Thanks for a great year – see you from 2&nbsp;Jan!</p><a href="http://wa.me/6591625767" target="_blank" rel="noopener">WHATSAPP US</a></div>'; nyBurst(); return; }   /* owner 8 Dec 2026: shop closed New Year's Day */
     if (!any) { $('board').innerHTML = noneMsg(); return; }
     $('board').innerHTML = view === 'time' ? byTime() : view === 'early' ? byEarliest() : byRoom();
