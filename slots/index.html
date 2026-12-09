@@ -664,6 +664,17 @@ h3.nm, .nm { color: var(--rc); }
 @keyframes ingShine { 0%, 100% { filter: drop-shadow(0 0 3px rgba(255,210,63,.4)); } 50% { filter: drop-shadow(0 0 9px rgba(255,220,90,1)) brightness(1.12); } }
 .picked.cny .hs.hs { padding-right: 96px; }
 @media (prefers-reduced-motion: reduce) { .picked .lant, .cnyd .ingot { animation: none; } }
+
+/* owner 9 Dec 2026: Halloween (Sun 31 Oct 2027) – purple night, orange glow, bats flitting across, a glowing jack-o'-lantern, wisps of fog */
+.picked.f-hallo { border-color: rgba(255,138,31,.75); background: radial-gradient(90% 120% at 100% 100%, rgba(255,138,31,.28), transparent 55%), radial-gradient(120% 140% at 0% 0%, rgba(140,80,220,.25), transparent 55%), linear-gradient(180deg, #160c22, #0e0814); }
+.picked.f-hallo > i, .picked.f-hallo .hs.hs { color: #FF9F43; } .picked.f-hallo .hs.hs { border-top-color: rgba(181,131,255,.35); }
+.f-hallo .fdec i { left: -2px; bottom: 0; width: 48px; height: 42px; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2048%2042%27%3E%3Cdefs%3E%20%3CradialGradient%20id%3D%27p%27%20cx%3D%27.4%27%20cy%3D%27.35%27%20r%3D%27.75%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FFB347%27/%3E%3Cstop%20offset%3D%27.6%27%20stop-color%3D%27%23F07F13%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23A84A06%27/%3E%3C/radialGradient%3E%20%3CradialGradient%20id%3D%27g%27%20cx%3D%27.5%27%20cy%3D%27.55%27%20r%3D%27.6%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%23FFF6B0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%23FFB627%27/%3E%3C/radialGradient%3E%3C/defs%3E%20%3Cpath%20d%3D%27M22%208%20C22%204%2024%202%2027%201%20C26%204%2025%206%2025%208z%27%20fill%3D%27%234E7D2C%27/%3E%3Cpath%20d%3D%27M25%206%20C30%203%2034%204%2035%206%20C31%206%2028%207%2025%208z%27%20fill%3D%27%235FA03A%27/%3E%20%3Cellipse%20cx%3D%2714%27%20cy%3D%2724%27%20rx%3D%2712%27%20ry%3D%2715%27%20fill%3D%27url%28%23p%29%27/%3E%3Cellipse%20cx%3D%2734%27%20cy%3D%2724%27%20rx%3D%2712%27%20ry%3D%2715%27%20fill%3D%27url%28%23p%29%27/%3E%3Cellipse%20cx%3D%2724%27%20cy%3D%2724%27%20rx%3D%2713%27%20ry%3D%2716.5%27%20fill%3D%27url%28%23p%29%27/%3E%20%3Cpath%20d%3D%27M14%2010%20C10%2018%2010%2030%2014%2038%20M34%2010%20C38%2018%2038%2030%2034%2038%27%20stroke%3D%27%23A84A06%27%20stroke-width%3D%27.9%27%20fill%3D%27none%27%20opacity%3D%27.6%27/%3E%20%3Cpath%20d%3D%27M13%2018%20L19%2018%20L16%2013z%20M29%2018%20L35%2018%20L32%2013z%27%20fill%3D%27url%28%23g%29%27/%3E%3Cpath%20d%3D%27M22%2023%20L26%2023%20L24%2020z%27%20fill%3D%27url%28%23g%29%27/%3E%20%3Cpath%20d%3D%27M11%2027%20C15%2034%2033%2034%2037%2027%20L33%2029%20L31%2026%20L28%2029%20L24%2026%20L20%2029%20L17%2026%20L15%2029z%27%20fill%3D%27url%28%23g%29%27/%3E%3C/svg%3E"); animation: hPump 2.2s ease-in-out infinite; }
+.f-hallo .fdec b { left: 8px; bottom: 4px; width: 30px; height: 26px; border-radius: 50%; background: radial-gradient(circle, rgba(255,190,80,.55), transparent 70%); animation: hFlick .25s steps(2) infinite alternate; }
+.picked.f-hallo::after { content: ''; position: absolute; left: -10%; right: -10%; bottom: -4px; height: 22px; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 30% 60% at 20% 100%, rgba(200,180,255,.18), transparent 70%), radial-gradient(ellipse 35% 70% at 65% 100%, rgba(200,180,255,.14), transparent 70%); animation: hFog 9s ease-in-out infinite alternate; }
+@keyframes hPump { 0%, 100% { transform: rotate(-3deg); filter: drop-shadow(0 0 4px rgba(255,150,40,.5)); } 50% { transform: rotate(3deg) translateY(-1px); filter: drop-shadow(0 0 10px rgba(255,170,60,.95)); } }
+@keyframes hFlick { from { opacity: .6; } to { opacity: 1; } }
+@keyframes hFog { from { transform: translateX(-4%); } to { transform: translateX(4%); } }
+@media (prefers-reduced-motion: reduce) { .f-hallo .fdec i, .f-hallo .fdec b, .picked.f-hallo::after { animation: none; } }
 </style>
 </head>
 <body>
@@ -919,7 +930,7 @@ h3.nm, .nm { color: var(--rc); }
     var snowy = !!day && ((day >= '2026-12-24' && day <= '2026-12-31') || !!XMAS[day]);   /* owner 8 Dec: snow on every holiday-season day, 24–31 Dec */
     $('picked').classList.toggle('xmas', !!XMAS[day]); if (XMAS[day]) $('picked').insertAdjacentHTML('beforeend', '<span class="xbank" aria-hidden="true"></span><span class="sleigh" aria-hidden="true"></span><span class="xtree" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></span><span class="gifts" aria-hidden="true"><i class="g3"></i><i class="g2"><b class="lid"></b></i><i class="g1"></i></span>'); $('picked').classList.toggle('val', !!VAL[day]); if (VAL[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="vrose" aria-hidden="true"></span><span class="env" aria-hidden="true"><i class="eback"></i><i class="elet"></i><i class="efront"></i><i class="eflap"></i></span>'); snowy = true; }   /* owner 8 Dec: Valentine's 13–14 Feb 2027 */
     $('picked').classList.toggle('cny', !!CNY[day]); if (CNY[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="lant l1" aria-hidden="true"></span><span class="lant l2" aria-hidden="true"></span><span class="cnyd" aria-hidden="true"><i class="ingot"></i><i class="orng"></i><i class="abao"><b class="aflap"></b></i></span>'); snowy = true; }   /* owner 8 Dec: CNY 6–8 Feb 2027 */
-    ['raya', 'haji', 'vesak', 'natday', 'deepa', 'goodfri', 'labour'].forEach(function (k) { $('picked').classList.toggle('f-' + k, !!FEST[day] && FEST[day][0] === k); });
+    ['raya', 'haji', 'vesak', 'natday', 'deepa', 'goodfri', 'labour', 'hallo'].forEach(function (k) { $('picked').classList.toggle('f-' + k, !!FEST[day] && FEST[day][0] === k); });
     $('picked').classList.toggle('fest', !!FEST[day]);
     if (FEST[day]) { $('picked').insertAdjacentHTML('beforeend', '<span class="fdec" aria-hidden="true"><i></i><b></b><u></u><s></s></span>'); snowy = true;  if (FEST[day][0] === 'natday') waveFlag($('picked')); }
     $('picked').classList.toggle('snowy', snowy); if (snowy) (FEST[day] ? function (b) { boxFest(b, FEST[day][0]); } : VAL[day] ? boxHearts : CNY[day] ? boxPetals : boxSnow)($('picked'));
@@ -945,7 +956,8 @@ h3.nm, .nm { color: var(--rc); }
   var FEST = { '2027-03-10': ['raya', '🌙', 'Selamat Hari Raya Puasa'], '2027-05-17': ['haji', '🌙', 'Selamat Hari Raya Haji'], '2027-05-20': ['vesak', '🪷', 'Happy Vesak Day'],
     '2027-08-09': ['natday', '🇸🇬', 'Happy National Day'], '2027-10-28': ['deepa', '🪔', 'Happy Deepavali'],
     /* weekend / Friday public holidays – already peak, so no "Peak rate" on the line (owner 8 Dec) */
-    '2027-03-26': ['goodfri', '🕊️', 'Good Friday', 1], '2027-05-01': ['labour', '🛠️', 'Happy Labour Day', 1] };
+    '2027-03-26': ['goodfri', '🕊️', 'Good Friday', 1], '2027-05-01': ['labour', '🛠️', 'Happy Labour Day', 1],
+    '2027-10-31': ['hallo', '🎃', 'Happy Halloween', 1] };   /* owner 9 Dec: Sunday, already peak */
   var CNY = { '2027-02-06': 'Happy Chinese New Year', '2027-02-07': 'Chinese New Year', '2027-02-08': 'CNY holiday' };   /* owner 8 Dec: look only – weekday peak decided later */
   var VAL = { '2027-02-13': ['💕', 'Valentine’s weekend'], '2027-02-14': ['💝', 'Valentine’s Day'] };
   var XMAS = { '2026-12-24': 'Christmas Eve', '2026-12-25': 'Merry Christmas', '2026-12-26': 'Holiday season', '2027-12-24': 'Christmas Eve', '2027-12-25': 'Merry Christmas' };   /* owner: 26th just says Holiday season */
@@ -1058,7 +1070,7 @@ h3.nm, .nm { color: var(--rc); }
     var cv = document.createElement('canvas'), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.className = 'bxsnow'; box.insertBefore(cv, box.firstChild);
     var g = cv.getContext('2d'), W = 0, H = 0, fl = [], up = k === 'vesak' || k === 'deepa' || k === 'labour';
-    var cols = { raya: ['#F2C94C', '#FFE9A8'], haji: ['#F2C94C', '#FFE9A8'], vesak: ['#FFE3A3', '#FFD9E6', '#FFF4D6'], goodfri: ['#FFFFFF', '#E9E2FF'], labour: ['#FFD166', '#FFB347'], natday: ['#EF3340', '#FFFFFF'], deepa: ['#FFB627', '#FF7A1A', '#FFE08A'] }[k];
+    var cols = { raya: ['#F2C94C', '#FFE9A8'], haji: ['#F2C94C', '#FFE9A8'], vesak: ['#FFE3A3', '#FFD9E6', '#FFF4D6'], goodfri: ['#FFFFFF', '#E9E2FF'], labour: ['#FFD166', '#FFB347'], hallo: ['#B583FF', '#FF8A1F'], natday: ['#EF3340', '#FFFFFF'], deepa: ['#FFB627', '#FF7A1A', '#FFE08A'] }[k];
     function size() { W = box.clientWidth; H = box.clientHeight; cv.width = W * dpr; cv.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); }
     size();
     for (var i = 0; i < (k === 'natday' || k === 'goodfri' ? 8 : k === 'deepa' ? 12 : 16); i++) { var z = Math.random(); fl.push({ x: Math.random() * W, y: Math.random() * H, s: 1.5 + z * 2.5, z: z, v: 5 + z * 9, ph: Math.random() * 6.3, sw: 3 + z * 5, c: cols[i % cols.length], rot: Math.random() * 6.3 }); }
@@ -1089,6 +1101,7 @@ h3.nm, .nm { color: var(--rc); }
           G.restore(); G = G0; ox = ox0; oy = oy0; });
       }
       fl.forEach(function (f) {
+        if (k === 'hallo' && f.z > .5) { f.x += f.v * 2.2 * dt; if (f.x > W + 10) { f.x = -10; f.y = Math.random() * H * .7; } f.ph += dt * 1.5; } else
         f.y += (up ? -1 : 1) * f.v * dt; f.ph += dt * (.8 + f.z * .6); f.rot += dt * .6;
         if (up && f.y < -6) { f.y = H + 6; f.x = Math.random() * W; } if (!up && f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
         var tw = k === 'raya' || k === 'haji' ? .45 + .55 * Math.abs(Math.sin(f.ph * 1.7)) : k === 'deepa' ? .5 + .5 * Math.abs(Math.sin(f.ph * 3)) : 1;
@@ -1097,6 +1110,11 @@ h3.nm, .nm { color: var(--rc); }
         g.shadowColor = f.c; g.shadowBlur = k === 'vesak' ? 8 : 4;
         if (k === 'raya' || k === 'haji') { g.rotate(f.rot); star(f.s * 1.6, 4, .35); }
         else if (k === 'natday') { g.rotate(f.rot); star(f.s * 1.5, 5, .45); }
+        else if (k === 'hallo' && f.z > .5) {   /* little bats flapping across */
+          var fl2 = .35 + .65 * Math.abs(Math.sin(f.ph * 6)), bw = 4 + f.z * 5; g.fillStyle = '#0b0610'; g.shadowColor = '#B583FF'; g.shadowBlur = 6; g.globalAlpha = Math.min(1, g.globalAlpha * 1.8);
+          g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-bw * .5, -bw * fl2, -bw, -bw * .2 * fl2); g.quadraticCurveTo(-bw * .7, bw * .1, -bw * .45, bw * .25); g.quadraticCurveTo(-bw * .2, 0, 0, bw * .35);
+          g.quadraticCurveTo(bw * .2, 0, bw * .45, bw * .25); g.quadraticCurveTo(bw * .7, bw * .1, bw, -bw * .2 * fl2); g.quadraticCurveTo(bw * .5, -bw * fl2, 0, 0); g.fill();
+        }
         else if (k === 'vesak' && f.z > .55) {   /* little glowing paper lanterns drifting up */
           var lw = 3 + f.z * 3, lh = lw * 1.3; g.rotate(Math.sin(f.ph) * .15);
           var lg = g.createLinearGradient(0, -lh, 0, lh); lg.addColorStop(0, '#FFE9B0'); lg.addColorStop(1, '#FF9F5A');
