@@ -1305,7 +1305,8 @@ h3.nm, .nm { color: var(--rc); }
     /* early bird hunters: say up front which rooms still have it, and flag those rows */
     var ebs = rows.filter(function (r) { return r[1].eb; }).map(function (r) { return ROOMS[r[0]][0]; });
     var top = ebs.length ? '<div class="ebnote"><b>EARLY BIRD AVAILABLE</b> 11am start · $35 for 3 hours · ' + (ebs.length === rows.length ? 'All rooms available' : ebs.join(', ')) + '</div>' : '';   /* owner 8 Dec: say "All rooms" instead of listing every one */
-    return top + rows.map(function (r) {
+    return rows.map(   /* owner 9 Dec: no early-bird banner on top – each room card already says EARLY BIRD AVAILABLE */
+      function (r) {
       var uid = r[0], o = r[1], R = ROOMS[uid];
       return '<div class="row' + (o.eb ? ' ebrow' : '') + '" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '" data-u="' + uid + '" data-m="' + o.m + '" role="button" tabindex="0"><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty" style="color:' + R[1] + '">' + R[2] + '</div></div>' +
         '<div class="when">' + (o.eb ? '<span class="ebtag">EARLY BIRD AVAILABLE</span>' : '') + clock(o.m) + '<small>' + money(o.prices[3]) + ' for 3 hours · up to ' + o.maxH + ' hours</small></div>' +
