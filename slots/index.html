@@ -1235,7 +1235,7 @@ h3.nm, .nm { color: var(--rc); }
     lo = Math.floor(Math.min(lo, ebPossible() ? EB : lo) / 60) * 60; hi = Math.ceil(hi / 60) * 60;
     var span = hi - lo, pos = function (m) { return (100 * (m - lo) / span).toFixed(2) + '%'; };
     var ticks = '', lines = '';
-    for (var t = lo; t <= hi; t += 60) { lines += '<i class="hr" style="left:' + pos(t) + '"></i>'; if (t === hi || ((t - lo) % 120 === 0 && hi - t > 60)) ticks += '<span style="left:' + pos(t) + '">' + clock(t) + '</span>'; }   /* owner 9 Dec: always label the first AND last hour of the bar; every 2h in between */
+    for (var t = lo; t <= hi; t += 60) { lines += '<i class="hr" style="left:' + pos(t) + '"></i>'; if ((t - lo) % 120 === 0) ticks += '<span style="left:' + pos(t) + '">' + clock(t) + '</span>'; }   /* owner 9 Dec: back to labels every 2h from the start (11am … 11pm) */
     var html = '';
     GROUPS.forEach(function (g) {
       var inner = '';
