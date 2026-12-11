@@ -373,8 +373,8 @@ h3.nm, .nm { color: var(--rc); }
 .track .seg b { font: 700 11px 'Chakra Petch', sans-serif; color: var(--ri, #0b0914); white-space: nowrap; letter-spacing: .02em; }
 /* 6 · fully booked rooms as slim rows; a full tier as one line */
 .room.locked { padding: 10px 16px; }   /* owner: keep the room type (NETFLIX ROOM) on fully booked rooms */
-.tierfull { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 12px 16px; border: 1px dashed var(--line); color: var(--mute); font-size: 14px; }
-.tierfull svg { width: 14px; height: 14px; flex: none; }
+.tierfull { display: flex; align-items: center; gap: 12px; margin: 12px 0; padding: 14px 18px; border: 1px solid rgba(239,83,80,.45); background: repeating-linear-gradient(135deg, rgba(239,83,80,.06) 0 8px, transparent 8px 16px), rgba(239,83,80,.05); color: #EF6F6C; font: 12px 'Press Start 2P', monospace; letter-spacing: .12em; text-transform: uppercase; }   /* owner 11 Dec: red striped box, just 'Fully booked' */
+.tierfull svg { width: 16px; height: 16px; flex: none; }
 
 /* small phones (owner 20 Nov): BROWSE BY stays one row, PICK A DAY + BACK TO TODAY don't crowd */
 @media (max-width: 420px) {
@@ -1347,7 +1347,7 @@ h3.nm, .nm { color: var(--rc); }
             : info.list.length ? '<div class="free">Only the early bird is free</div><div class="btns">' + photoBtn(uid) + '</div>' : '<div class="free no">Fully booked</div>') + '</div></div>';
       });
       /* review 20 Nov: a whole tier with nothing free folds into one line */
-      if (g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); })) inner = '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>All fully booked on this day</div>';
+      if (g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); })) inner = '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>Fully booked</div>';
       html += tierBox(g, inner);
     });
     return html;
