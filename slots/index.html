@@ -1347,7 +1347,7 @@ h3.nm, .nm { color: var(--rc); }
             : info.list.length ? '<div class="free">Only the early bird is free</div><div class="btns">' + photoBtn(uid) + '</div>' : '<div class="free no">Fully booked</div>') + '</div></div>';
       });
       /* review 20 Nov: a whole tier with nothing free folds into one line */
-      if (g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); })) inner = '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>Fully booked</div>';
+      if (g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); })) inner = '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
       html += tierBox(g, inner);
     });
     return html;
