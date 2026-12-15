@@ -552,6 +552,24 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 - Fix to propose (needs a helper release to every PS4 – not done): when the PS4's clock is before the helper's build date,
   ignore only the certificate DATE checks (chain + name still checked), and/or set the clock from the engine's time first.
   Until then: a PS4 showing 1 Jan after a power cut needs its date set (Settings › Date and Time) before it can report.
+- **7:15pm – BUILT for the test bench (owner "build it into the test bench (kaeden)"):** helper **1.1.166** (ps4-helper 62f1d74,
+  on ps4-test 6527c4a, sha256 0166be84…, 2,027,896 bytes): PS4 clock before 26 Oct 2026 (R2_SANE_TIME) → only the certificate
+  DATE flags are dropped (r2_verify_cb), chain + name still checked; one slow.log line at start. **NOT on Kaeden yet** – Kaeden's
+  PS4 last polled ~17 h ago (old network). Send with ps4update ch:'test' once it reports; then release to the rooms.
+- **7:20pm – games per tier (ps4list g=1; Bella data 67 h old, Max 47 h, Kaeden 17 h):** Deluxe and Netflix don't tally (list
+  given to the owner). Version splits: It Takes Two CUSA16746 Bella 01.03 / all others 01.00; FC 24 Vale 01.00 / Scarlett 01.02;
+  Subnautica Vale 01.22 / others 01.21; Outer Wilds + God of War Max 01.00 / Deluxe 01.15 + 01.36; Broforce Max 01.08 / others
+  01.07. Skul: Netflix has CUSA27428 v01.00, Deluxe/Max "Skul: The Hero Slayer" CUSA27430 v01.20 – different game IDs, so saves
+  never move between them.
+- **7:25pm – "It Takes Two shows corrupted save every boot" (owner):** checked Scarlett live (the only PS4 answering):
+  save list for CUSA16746 = 1 part `ProfileData` in the main profile AND Player 1 (15fc95b0), both with image (98,467,840 bytes,
+  mostly empty fixed size) + key; written 8 Dec 18:52 and copied by save watch with 0 failed (4, 6, 8 Dec). No PS4-side damage.
+  Also found: Scarlett's last helper clean slate = 17 Nov (day0 purge) – auto clean slate after a session is ON for Max only
+  (shelf decision, ideas-on-the-shelf.md), and member loads are Kaeden-only, so in the rooms It Takes Two's saves simply carry
+  over between guest groups. Release 1.1.114 clean slate: sv_del_part removes files ONLY if the save-list row went first –
+  files with no row would be left (none found here). NOT yet known: which room shows the message and its exact words – asked
+  the owner for a photo. Version rule to build: record the game version with every cloud save, and refuse a member load into
+  a room whose game version is older than the save's (plain message), plus keep each tier on one version.
 
 ## ⭐ 29 Nov 2026, 9:51pm–10:40pm – MEMBER THEME v1.0.1 INSTALLED + SET ON KAEDEN (owner: "launch v1.0.1 … kaeden only … install and set it for us", out eating)
 - **Package built here** (round2-tv-launcher `ps4/theme/build_theme.py`, ps4-helper 8143b55): design F = Kaeden's TV background
