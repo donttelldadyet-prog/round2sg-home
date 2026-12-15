@@ -541,6 +541,18 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 
 **LIVE since 30 Oct 2026, on `main`.** Work on `main` from now on (the `own-booking` branch is merged and retired). The website's Book screen loads `slots/?embed=1` inside itself; payment opens in a new tab.
 
+## ⭐ 15 Dec 2026, 6:50pm – PS4s after the new router (SIMBA + D-Link): Kai silent 2 days = PS4 clock reset → TLS refused
+- Owner: "check kai's ps4 log why didnt it register in the control centre even tho it was on and jailbroken".
+- Kai's helper (1.1.161) log (ps4list `log`): after a start the PS4 clock read **01/01 08:00** → every check-in failed
+  `/ps4/cmd in 'check-in': -1 certificate: The certificate validity starts in the future` (fail #20, #30 …) while the path
+  check was fine (internet 1.1.1.1 ok, engine 104.21.4.181 ok). Our TLS (ps4/tls/r2tls.c, mbedTLS VERIFY_REQUIRED) checks the
+  certificate dates against the PS4's own clock. At 18:45:24 the helper restarted with the right date (15/12) and reported.
+- New network: Vale/Scarlett/Kai PS4s on the D-Link (192.168.0.x, public 179.239.44.165). Max, Kaeden last seen on the old
+  192.168.88.x; Atlas, Bella on old "round2-ps4" (192.168.120.x) – that network isn't on the D-Link.
+- Fix to propose (needs a helper release to every PS4 – not done): when the PS4's clock is before the helper's build date,
+  ignore only the certificate DATE checks (chain + name still checked), and/or set the clock from the engine's time first.
+  Until then: a PS4 showing 1 Jan after a power cut needs its date set (Settings › Date and Time) before it can report.
+
 ## ⭐ 29 Nov 2026, 9:51pm–10:40pm – MEMBER THEME v1.0.1 INSTALLED + SET ON KAEDEN (owner: "launch v1.0.1 … kaeden only … install and set it for us", out eating)
 - **Package built here** (round2-tv-launcher `ps4/theme/build_theme.py`, ps4-helper 8143b55): design F = Kaeden's TV background
   (Round2 Lounge, copied from wixstatic to release `ps4-theme-src` by workflow on branch ps4-theme-fetch – this machine can't reach
