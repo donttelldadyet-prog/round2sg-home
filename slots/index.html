@@ -223,6 +223,14 @@ h3.nm, .nm { color: var(--rc); }
 #ph .desc { font: 400 15px/1.5 'Chakra Petch', sans-serif; color: #b9b0cf; margin: 8px 0 18px; }
 #ph .book { display: block; margin-top: auto; width: 100%; flex: none; height: 50px; border: 0; background: var(--rc); color: var(--rci); font: 600 15px 'Chakra Petch', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { #ph .shot { transition: none; transform: none; } }
+#ph .phw { position: relative; flex: 1; display: flex; flex-direction: column; width: 100%; }   /* owner 16 Dec: wrapper so wide screens can centre the preview */
+@media (min-width: 760px) {   /* owner 16 Dec 2026: desktop looked cropped – photo stretched to a thin full-width strip. Centre a photo-shaped column instead */
+  #ph { --sh: min(540px, 64vh); }
+  #ph .phw { flex: none; max-width: 760px; margin: 0 auto; }
+  #ph .thumbs { gap: 10px; }
+  #ph .thumbs img { height: auto; aspect-ratio: 16 / 10; }
+  #ph .panel { padding: 0 0 24px; }
+}
 #ph .dots { display: flex; gap: 6px; margin-top: 12px; }
 #ph .dots i { width: 8px; height: 8px; background: var(--line); }
 #ph .dots i.on { background: var(--rc); }
@@ -804,6 +812,7 @@ h3.nm, .nm { color: var(--rc); }
 </div>
 
 <div id="ph" hidden role="dialog" aria-modal="true" aria-label="Room preview">
+<div class="phw">
   <div class="stage" id="phStage"></div>
   <div class="tag"><span>ROOM PREVIEW</span><span id="phCount">01 / 03</span></div>
   <button type="button" class="cls" id="phX" aria-label="Close room preview"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="2"/></svg></button>
@@ -812,7 +821,7 @@ h3.nm, .nm { color: var(--rc); }
   <div class="panel"><div class="thumbs" id="phThumbs"></div>
     <div class="who"><img id="phName" alt=""><span class="ty" id="phType"></span></div><p class="spec" id="phSpec"></p><p class="desc" id="phDesc"></p>
     <button type="button" class="book" id="phBook">Choose a time ›</button></div>
-</div>
+</div></div>
 <script>
 /* Round2 booking board (round2sg-home/slots/). Everything comes from the Round2 booking engine
    (worker/round2-book.js on Cloudflare): /day gives every room's free starts in 15-min steps, how long each can run
