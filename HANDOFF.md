@@ -541,6 +541,15 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 
 **LIVE since 30 Oct 2026, on `main`.** Work on `main` from now on (the `own-booking` branch is merged and retired). The website's Book screen loads `slots/?embed=1` inside itself; payment opens in a new tab.
 
+## ⭐ 16 Dec 2026, 11:15am – Atlas + Bella Wi-Fi since the new line (owner: "pull the wifi logs … since we changed ISP")
+- Atlas full net-fail.log (200 lines, back to 19 Nov): only drop since the switch = 15/12 18:46→19:05 (18 min, path check "shop router
+  error" = the router swap itself). Helper restarted 19:14, PS4 rested ~19:16, woke 16/12 10:46; no drops since. Watchdog: 10:55 "stuck
+  611 s in loop" (one 10-min hiccup, polling again after). Before the switch: bad afternoon 6 Dec (~20 one-minute drops, mostly
+  "reset by peer"), 7–8 Dec + 12 Dec long gaps = rest.
+- Bella: full log refused ("has a session until 2pm" – looks wait for sessions). Report tail: drop 15/12 18:44→18:55 (12 min, the
+  swap), nothing after. Rested ~18:56, woke 04:50 (cause unknown), rested again, woke 10:37 today. Little online time on the new line
+  yet – re-check after a full day. Both still helper 1.1.114.
+
 ## ⭐ 15 Dec 2026, 6:50pm – PS4s after the new router (SIMBA + D-Link): Kai silent 2 days = PS4 clock reset → TLS refused
 - Owner: "check kai's ps4 log why didnt it register in the control centre even tho it was on and jailbroken".
 - Kai's helper (1.1.161) log (ps4list `log`): after a start the PS4 clock read **01/01 08:00** → every check-in failed
