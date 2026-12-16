@@ -108,7 +108,9 @@ phones) in this file or in design files.
 ## DESIGN → FUNCTION CONCERNS (design writes, function fixes and ticks – newest first)
 
 - [ ] **Karen, 16 Dec 2026 12:26pm: SimplyBook PEAK services are now open EVERY day** – Peak Netflix 29, Peak Deluxe 37, Peak VIP 38
-  set to Mon–Sun 11:15am–11:15pm (were Fri–Sun only), done in the SimplyBook admin by Claude at Karen's request. Karen: "we will control
+  opened Mon–Thu too (were Fri–Sun only), done in the SimplyBook admin by Claude at Karen's request. **Hours: Mon–Thu 11:15am–12:00am**
+  (Karen 12:34pm: end at 12am so the SimplyBook calendar extends for late-night bookings; online booking still clips at CLOSE 11:15pm);
+  Fri–Sun left at their existing 11:15am–11:15pm. Karen: "we will control
   the holidays through the engine instead" – no more per-date special days; the engine's peak/PH rule (`holidays()` + `EXTRA_PH`)
   alone decides peak vs off-peak. Early bird 32/33/34 were already Mon–Sun 11:00–14:00; off-peak 28/35/36 unchanged (Mon–Thu).
   Please: (1) add '2027-02-08' to EXTRA_PH if Google doesn't list Mon 8 Feb (Karen: 8 Feb = peak); (2) note that guests booking straight on
