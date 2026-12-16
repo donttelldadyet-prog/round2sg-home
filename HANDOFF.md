@@ -116,6 +116,9 @@ phones) in this file or in design files.
   Mon 8 Feb (CNY in lieu) if Google lists it or it's added to EXTRA_PH (Karen: weekday CNY pricing still to be decided).
   **Karen 8 Dec 11:36pm: the 5 weekday PHs stay PEAK** (page now says "· Peak rate" on them) → open SimplyBook services 29/37/38 (+ EB 32/33/34)
   on those dates with the normal Fri–Sun hours. CNY 6–8 Feb: undecided, page shows no "Peak rate" there.
+  **Karen 16 Dec 11:49am: Mon 8 Feb 2027 (CNY in lieu) = PEAK too** – page now shows "CNY holiday · Peak rate". It was showing closed
+  (likely same cause: peak services shut on Mondays). Karen to add the 8 Feb special day on 29/37/38 + 32/33/34 in SimplyBook; please
+  make sure the engine treats 8 Feb as a PH (add '2027-02-08' to EXTRA_PH if Google doesn't list it). Sat 6 / Sun 7 Feb are peak anyway.
 
 - **FYI, no action needed (Karen, 7–8 Dec 2026): small design tweaks made live on `slots/index.html` at Karen's request** – all
   look/wording only, no engine or price changes: 1 Jan 2027 shows a "Happy New Year · closed" box + gold fireworks (shop closed);
