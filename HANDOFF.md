@@ -107,6 +107,11 @@ phones) in this file or in design files.
 
 ## DESIGN → FUNCTION CONCERNS (design writes, function fixes and ticks – newest first)
 
+- [ ] FYI (Karen, 17 Dec 2026) booking page `slots/`: (1) a whole sold-out tier now shows a red SOLD OUT tag, crossed-out names and
+  "Still open" buttons that jump to every tier with times; (2) a "?" next to Room preview opens a Netflix/Deluxe/VIP comparison popup
+  (`TIERS`/`TROWS` in slots/index.html). **Its prices are typed in ($49/$69, $79/$99, $109/$129, early bird $35) – update them there if
+  the engine's price table changes.**
+
 - [ ] **Karen, 16 Dec 2026 12:26pm: SimplyBook PEAK services are now open EVERY day** – Peak Netflix 29, Peak Deluxe 37, Peak VIP 38
   opened Mon–Thu too (were Fri–Sun only), done in the SimplyBook admin by Claude at Karen's request. **Hours: Mon–Thu 11:15am–12:00am**
   (Karen 12:34pm: end at 12am so the SimplyBook calendar extends for late-night bookings; online booking still clips at CLOSE 11:15pm);

@@ -199,6 +199,26 @@ h3.nm, .nm { color: var(--rc); }
 /* Room preview – same look as the homepage ROOM PREVIEW (full-bleed photos, crossfade + slight zoom, thumbnails) */
 #ph { position: fixed; inset: 0; z-index: 60; background: #0b0914; display: flex; flex-direction: column; overflow-y: auto; --sh: min(75vw, 50vh, 480px); }
 #ph[hidden] { display: none; }
+/* owner 17 Dec 2026: "?" next to Room preview – what's in each room type */
+.row .rbtns:has(.infob), .room .btns:has(.infob) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; }
+.row .rbtns:has(.infob) > .photob:nth-last-child(2):first-child, .room .btns:has(.infob) > .photob:nth-last-child(2):first-child { grid-column: 1 / 3; }
+.row .rbtns > .infob, .room .btns > .infob { width: 44px; min-height: 44px; padding: 0; justify-content: center; font: 700 16px 'Chakra Petch', sans-serif; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 50%; cursor: pointer; align-self: center; }
+.row .rbtns > .infob:hover, .room .btns > .infob:hover { color: var(--rc); border-color: var(--rc); }
+#ti { position: fixed; inset: 0; z-index: 61; background: rgba(11,9,20,.82); display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 24px 12px; }
+#ti[hidden] { display: none; }
+#ti .box { position: relative; width: 100%; max-width: 560px; background: #0e0b17; border: 1px solid var(--line); padding: 18px 14px 16px; }
+#ti h2 { margin: 0 44px 4px 0; font: 11px 'Press Start 2P', monospace; letter-spacing: .1em; color: var(--acc); line-height: 1.6; }
+#ti .sub { margin: 0 44px 14px 0; font-size: 13px; color: var(--mute); }
+#ti .cls { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#ti table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; line-height: 1.35; }
+#ti th { padding: 8px 4px 10px; font: 8px 'Press Start 2P', monospace; letter-spacing: .06em; text-align: left; vertical-align: bottom; }
+#ti th i { display: block; height: 3px; margin-bottom: 8px; background: var(--c); }
+#ti td { padding: 7px 4px; vertical-align: top; color: var(--ink); border-top: 1px solid var(--line); }
+#ti tr.lb td { padding: 10px 4px 0; border-top: 0; font-size: 11px; color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+#ti tr.lb + tr td { border-top: 0; padding-top: 3px; }
+#ti .on { background: rgba(244,241,251,.06); }
+#ti .no { color: var(--mute); }
+#ti .foot { margin: 14px 0 0; font-size: 12px; color: var(--mute); }
 #ph .stage { position: relative; flex: none; height: var(--sh); overflow: hidden; }   /* photo keeps a landscape-ish shape like the homepage, never stretched tall */
 #ph .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .45s ease, transform .6s ease; }
 #ph .shot.on { opacity: 1; transform: scale(1); }
@@ -836,6 +856,11 @@ h3.nm, .nm { color: var(--rc); }
     <div class="who"><img id="phName" alt=""><span class="ty" id="phType"></span></div><p class="spec" id="phSpec"></p><p class="desc" id="phDesc"></p>
     <button type="button" class="book" id="phBook">Choose a time ›</button></div>
 </div></div>
+<div id="ti" hidden role="dialog" aria-modal="true" aria-labelledby="tiH">
+  <div class="box"><button type="button" class="cls" id="tiX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="2"/></svg></button>
+  <h2 id="tiH">WHAT'S IN EACH ROOM</h2><p class="sub">Every room is private. Food and delivery are welcome, and there are board games to play.</p><div id="tiT"></div>
+  <p class="foot">Prices are for 3 hours. Fri–Sun and public holidays are peak. Early bird 11am start: $35 in any room.</p></div>
+</div>
 <script>
 /* Round2 booking board (round2sg-home/slots/). Everything comes from the Round2 booking engine
    (worker/round2-book.js on Cloudflare): /day gives every room's free starts in 15-min steps, how long each can run
@@ -922,7 +947,17 @@ h3.nm, .nm { color: var(--rc); }
   /* Room preview (from the button on each room card): the same video tour, 3 photos and name logo as the homepage's
      ROOM PREVIEW – full-bleed, crossfade with a slight zoom, thumbnails, and "Choose a time" straight into this room */
   var MEDIA = {"5": {"v": "https://video.wixstatic.com/video/a46627_27ca30ceedbf4b81a16c2702c1125ffc/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/a46627_27ca30ceedbf4b81a16c2702c1125ffcf001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_8915206851034ccb949dfae7f7840715~mv2.webp", "https://static.wixstatic.com/media/a46627_bb4db4e81e9e4837800381c577783aae~mv2.webp", "https://static.wixstatic.com/media/a46627_1377d574756a4ff8aed1d44d8d69cb9b~mv2.webp"], "nm": "https://static.wixstatic.com/media/a46627_2157d85c480e486ab21d692e65b5c499~mv2.webp"}, "7": {"v": "https://video.wixstatic.com/video/a46627_73533f0e62e942038bc0e4c0469e3b3d/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/a46627_73533f0e62e942038bc0e4c0469e3b3df001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_d8534727eaec41b4a40b6875f1a8773f~mv2.webp", "https://static.wixstatic.com/media/a46627_3858ff524cee4e0c92a43f430684ed46~mv2.webp", "https://static.wixstatic.com/media/a46627_9dcb3d7422d74a5db06ea317da44a72e~mv2.webp"], "nm": "https://static.wixstatic.com/media/a46627_a7f07e83194144ab8c08cd0336652cec~mv2.webp"}, "8": {"v": "https://video.wixstatic.com/video/a46627_0b76e719b7964ad88f35db7f7e4fd648/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/a46627_0b76e719b7964ad88f35db7f7e4fd648f001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_f6a639578bb649ae9ab7171d8b53d42a~mv2.webp", "https://static.wixstatic.com/media/a46627_74c8f643ea4146c3b466affe1b458ecb~mv2.webp", "https://static.wixstatic.com/media/a46627_71879df9e36141b4bc4682820411c4fa~mv2.webp"], "nm": "https://static.wixstatic.com/media/a46627_2cb5c1fd8c234d5ebfae1ea3669dff5b~mv2.webp"}, "9": {"v": "https://video.wixstatic.com/video/a46627_d265d49a2a684bdaa09eacb2d27aec48/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/a46627_d265d49a2a684bdaa09eacb2d27aec48f001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_cba34d42d720404f9d8eba243e6bff17~mv2.webp", "https://static.wixstatic.com/media/a46627_ba20734453e242b0820f39f703e51f82~mv2.webp", "https://static.wixstatic.com/media/a46627_007c615739c94b33967e8cdb9fafc3ea~mv2.webp"], "nm": "https://static.wixstatic.com/media/a46627_e2b752e9794544aba3d05947bc0290ca~mv2.webp"}, "10": {"v": "https://video.wixstatic.com/video/a46627_1772459f49624f40ad94bd449e946930/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/a46627_1772459f49624f40ad94bd449e946930f001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_8be531aba0154917960845485a1a05b5~mv2.webp", "https://static.wixstatic.com/media/a46627_024f6349f943406785419c6b7164e19c~mv2.webp", "https://static.wixstatic.com/media/a46627_2e16bd912f2d48d3997d093bbd6f2d04~mv2.webp"], "nm": "https://static.wixstatic.com/media/a46627_ed2d5ea517cb422a9639a79ff6647cb2~mv2.webp"}, "12": {"v": "https://video.wixstatic.com/video/a46627_0cf9458d00fc4bed8a19031462016d54/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/a46627_0cf9458d00fc4bed8a19031462016d54f001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_e3bfb91790b044aba0e51090d693e699~mv2.webp", "https://static.wixstatic.com/media/a46627_4fc612195b5a444aaddf388daec9eb37~mv2.webp", "https://static.wixstatic.com/media/a46627_f892843cca7d488ba25e5448fe329799~mv2.webp"], "nm": "https://static.wixstatic.com/media/a46627_db8a7ce8c5574612ae5731fe2c5970d3~mv2.webp"}, "11": {"v": "https://video.wixstatic.com/video/4c079c_dd1c58bc046e459897e48c343cc0a164/480p/mp4/file.mp4", "p": "https://static.wixstatic.com/media/4c079c_dd1c58bc046e459897e48c343cc0a164f001.jpg", "ph": ["https://static.wixstatic.com/media/a46627_51d582707fae40c6b3213abb8df0ac97~mv2.webp", "https://static.wixstatic.com/media/a46627_f41acfb8a4134f5eb4b8b0f76a9a2481~mv2.webp", "https://donttelldadyet-prog.github.io/round2sg-home/img/rooms/max-3-wheel.webp?v=1"], "nm": "https://static.wixstatic.com/media/a46627_339ca9e7c1784efbb6989219a3dd71d7~mv2.webp"}};
-  function photoBtn(uid) { return MEDIA[uid] ? '<button class="photob" type="button" data-ph="' + uid + '"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 3h14v10H1zm1 1v6l3-3 3 3 2-2 4 4V4zm9 1h2v2h-2z"/></svg>Room preview</button>' : ''; }
+  /* owner 17 Dec 2026: room-type comparison popup (Netflix / Deluxe / VIP), opened from the "?" next to Room preview */
+  var TIERS = [['NETFLIX', '#E8436A', [5, 7, 8]], ['DELUXE', '#7A5BE0', [9, 10, 12]], ['VIP', '#E0402F', [11]]];
+  var TROWS = [['Guests', ['1–3 pax', '1–4 pax (Atlas 1–5)', '1–6 pax']], ['TV', ['65"', '75"', '85"']], ['Streaming', ['Netflix · Prime', 'Netflix · Prime · HBO Max', 'Netflix · Prime · HBO Max']],
+    ['Gaming', ['PS4', 'PS4 Pro', 'PS4 Pro + racing sim']], ['Sound', ['–', 'Enhanced audio', 'Home theatre audio']], ['Room and TV size', ['Smaller', 'Bigger', 'Biggest']], ['Mon–Thu', ['$49', '$79', '$109']], ['Fri–Sun / PH', ['$69', '$99', '$129']]];
+  function tiOpen(uid) { var on = -1; TIERS.forEach(function (t, k) { if (t[2].indexOf(+uid) >= 0) on = k; });
+    var cell = function (k, v) { return '<td' + (k === on ? ' class="on"' : '') + '>' + esc(v) + '</td>'; };
+    $('tiT').innerHTML = '<table><thead><tr>' + TIERS.map(function (t, k) { return '<th' + (k === on ? ' class="on"' : '') + ' style="--c:' + t[1] + ';color:' + t[1] + '"><i></i>' + t[0] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      TROWS.map(function (r) { return '<tr class="lb"><td colspan="3">' + r[0] + '</td></tr><tr>' + r[1].map(function (v, k) { return cell(k, v); }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    $('ti').hidden = false; document.documentElement.style.overflow = 'hidden'; $('tiX').focus(); }
+  function tiClose() { $('ti').hidden = true; if ($('ph').hidden) document.documentElement.style.overflow = ''; }
+  function photoBtn(uid) { return MEDIA[uid] ? '<button class="photob" type="button" data-ph="' + uid + '"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 3h14v10H1zm1 1v6l3-3 3 3 2-2 4 4V4zm9 1h2v2h-2z"/></svg>Room preview</button><button class="infob" type="button" data-ti="' + uid + '" aria-label="What\'s in each room type">?</button>' : ''; }   /* owner 17 Dec: ? = compare Netflix / Deluxe / VIP */
   var INFO = {"5": {"pax": "1–3 pax", "tv": "65\" TV", "st": "Netflix · Prime", "ex": "PS4", "d": "A playful rebel with a softer side. Bauhaus-inspired pink and grey tones with warm lighting."}, "7": {"pax": "1–3 pax", "tv": "65\" TV", "st": "Netflix · Prime", "ex": "PS4", "d": "A guy who makes simplicity look good. Soft greys, warm rattan and living greenery create a calm, laid-back vibe."}, "8": {"pax": "1–3 pax", "tv": "65\" TV", "st": "Netflix · Prime", "ex": "PS4", "d": "A dark cosmic escape with starlight and dreamy projections. Perfect for those who love dark, moody vibes."}, "10": {"pax": "1–4 pax", "tv": "75\" TV", "st": "Netflix · Prime · HBO Max", "ex": "PS4 Pro · Enhanced audio", "d": "Mischievous with a dark side. Mystic lore, vintage books, candlelit shadows and dark-academia charm."}, "9": {"pax": "1–4 pax", "tv": "75\" TV", "st": "Netflix · Prime · HBO Max", "ex": "PS4 Pro · Enhanced audio", "d": "Calm and grounded, with natural textures, soft neutrals and a minimalist setting for a quiet, peaceful escape."}, "12": {"pax": "1–5 pax", "tv": "75\" TV", "st": "Netflix · Prime · HBO Max", "ex": "PS4 Pro · Enhanced audio", "d": "Graceful, intelligent and dreamy. Greek-inspired details, warm whites and timeless accents."}, "11": {"pax": "1–6 pax", "tv": "85\" TV", "st": "Netflix · Prime · HBO Max", "ex": "PS4 Pro · Home theatre audio · Racing sim", "d": "He lives for speed, and when he is off the track he is grinding laps on his racing simulator."}}
 ;   /* the room details + description shown on the homepage */
   var phU = null, phI = 0;
@@ -1662,6 +1697,7 @@ h3.nm, .nm { color: var(--rc); }
   fetch(ENGINE + '/ph').then(function (r) { return r.json(); }).then(function (l) { (l || []).forEach(function (d) { PH[d] = 1; }); drawDays(); }).catch(function () {});
   $('board').addEventListener('click', function (e) {
     var ph = e.target.closest('button[data-ph]'); if (ph) { e.stopPropagation(); phOpen(ph.getAttribute('data-ph')); return; }
+    var tib = e.target.closest('button[data-ti]'); if (tib) { e.stopPropagation(); tiOpen(tib.getAttribute('data-ti')); return; }
     var h = e.target.closest('button[data-h]'); if (h) { hourSel = +h.getAttribute('data-h'); render(); return; }
     var tj = e.target.closest('button[data-t]'); if (tj) { var ts = $('tier-' + tj.getAttribute('data-t')); if (ts) ts.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }   /* owner 17 Dec: SOLD OUT → jump to the open tier */
     var b = e.target.closest('[data-u]'); if (b) openRoom(b.getAttribute('data-u'), b.hasAttribute('data-m') ? +b.getAttribute('data-m') : null);
@@ -1683,6 +1719,8 @@ h3.nm, .nm { color: var(--rc); }
     try { if (!$('modal').hidden && cur && cur.uid && ROOMS[cur.uid]) t += ' in ' + ROOMS[cur.uid][0] + '’s room'; if (day) t += ' on ' + dayLabel(day); } catch (x) {}
     a.href = 'https://wa.me/6591625767?text=' + encodeURIComponent(t + '.'); }, true);
   $('phX').addEventListener('click', phClose);
+  $('tiX').addEventListener('click', tiClose); $('ti').addEventListener('click', function (e) { if (e.target === $('ti')) tiClose(); });
+  addEventListener('keydown', function (e) { if (!$('ti').hidden && e.key === 'Escape') { e.stopImmediatePropagation(); tiClose(); } }, true);
   $('phPrev').addEventListener('click', function () { phGo(phI - 1); });
   $('phNext').addEventListener('click', function () { phGo(phI + 1); });
   $('phThumbs').addEventListener('click', function (e) { var b = e.target.closest('button[data-g]'); if (b) phGo(+b.getAttribute('data-g')); });
