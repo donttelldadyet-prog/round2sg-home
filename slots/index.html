@@ -387,6 +387,13 @@ h3.nm, .nm { color: var(--rc); }
 .room.locked { padding: 10px 16px; }   /* owner: keep the room type (NETFLIX ROOM) on fully booked rooms */
 .tierfull { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 12px 16px; border: 1px solid var(--line); background: repeating-linear-gradient(135deg, rgba(244,241,251,.035) 0 8px, transparent 8px 16px); color: var(--mute); font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; line-height: 1.7; text-transform: uppercase; }   /* owner 11 Dec: same size + colour as the per-room FULLY BOOKED label */   /* owner 11 Dec: grey/white striped box, just 'Fully booked' */
 .tierfull svg { width: 14px; height: 14px; flex: none; }
+/* owner 17 Dec 2026, option A: a sold-out tier is hard to miss – red tag, crossed-out names, faded colour band, nudge to an open tier */
+.tier.sold::before { opacity: .35; }
+.tier > header .soldt { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 5px 7px; background: #E24B4A; color: #fff; align-self: center; }
+.tier > header .soldn, .tier > header .soldn s { color: var(--mute); }
+.tier > header .soldn { flex-basis: 100%; }
+.tierjump { display: block; width: 100%; margin: 10px 0 12px; padding: 14px 16px; text-align: left; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 15px 'Chakra Petch', sans-serif; cursor: pointer; min-height: 44px; }
+.tierjump span { display: block; margin-top: 4px; font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; text-transform: uppercase; }
 
 /* small phones (owner 20 Nov): BROWSE BY stays one row, PICK A DAY + BACK TO TODAY don't crowd */
 @media (max-width: 420px) {
@@ -1316,11 +1323,12 @@ h3.nm, .nm { color: var(--rc); }
     $('board').innerHTML = view === 'time' ? byTime() : view === 'early' ? byEarliest() : byRoom();
     var sel = $('board').querySelector('.hours button[aria-pressed="true"]'); if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
   }
-  function tierBox(g, inner) {
+  function tierBox(g, inner, sold) {
     /* top line = equal bands of each room's colour, so no one character owns the section */
     var n = g[1].length, tg = 'linear-gradient(90deg,' + g[1].map(function (u, i) { return ROOMS[u][1] + ' ' + (100 * i / n).toFixed(2) + '% ' + (100 * (i + 1) / n).toFixed(2) + '%'; }).join(',') + ')';
     var names = g[1].map(function (u) { return '<span style="color:' + ROOMS[u][1] + '">' + ROOMS[u][0] + '</span>'; }).join(' · ');
-    return '<section class="tier" style="--tg:' + tg + '"><header><span class="px">' + ic(TIERIC[g[0]]) + g[0] + '</span><span>' + names + '</span></header>' + inner + '</section>';
+    if (sold) names = '<span class="soldn">' + g[1].map(function (u) { return '<s>' + ROOMS[u][0] + '</s>'; }).join(' · ') + '</span>';   /* owner 17 Dec: option A – names crossed out */
+    return '<section class="tier' + (sold ? ' sold' : '') + '" id="tier-' + GROUPS.indexOf(g) + '" style="--tg:' + tg + '"><header><span class="px">' + ic(TIERIC[g[0]]) + g[0] + '</span>' + (sold ? '<b class="soldt">' + (day === sgDate(0) ? 'SOLD OUT TODAY' : 'SOLD OUT') + '</b>' : '') + names + '</header>' + inner + '</section>';
   }
   function byRoom() {
     /* the day's span: earliest start to the latest finish, whole hours */
@@ -1361,8 +1369,15 @@ h3.nm, .nm { color: var(--rc); }
             : info.list.length ? '<div class="free">Only the early bird is free</div><div class="btns">' + photoBtn(uid) + '</div>' : '<div class="free no">Fully booked</div>') + '</div></div>';
       });
       /* review 20 Nov: a whole tier with nothing free folds into one line */
-      if (g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); })) inner = '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
-      html += tierBox(g, inner);
+      var sold = g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); });
+      if (sold) {   /* owner 17 Dec 2026 (option A): red SOLD OUT tag + crossed-out names, and point to the cheapest tier that still has room */
+        var alt = null;
+        GROUPS.forEach(function (h, hi2) { if (h === g) return; var pr = []; h[1].forEach(function (u) { ((res.rooms[u] || {}).list || []).forEach(function (o) { if (!o.eb) pr.push(o.price); }); }); if (pr.length) { var mn = Math.min.apply(null, pr); if (!alt || mn < alt[2]) alt = [h, hi2, mn]; } });
+        inner = alt ? (function () { var nm = alt[0][0].replace(/ROOMS?$/, '').trim(); nm = nm === 'VIP' ? 'VIP' : nm.charAt(0) + nm.slice(1).toLowerCase(); var many = alt[0][1].length > 1;
+            return '<button type="button" class="tierjump" data-t="' + alt[1] + '">' + nm + (many ? ' rooms still have space' : ' room still has space') + (day === sgDate(0) ? ' today' : '') + ' · from ' + money(alt[2]) + '<span style="color:' + alt[0][2] + '">See ' + nm + ' ↓</span></button>'; })()
+          : '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
+      }
+      html += tierBox(g, inner, sold);
     });
     return html;
   }
@@ -1641,6 +1656,7 @@ h3.nm, .nm { color: var(--rc); }
   $('board').addEventListener('click', function (e) {
     var ph = e.target.closest('button[data-ph]'); if (ph) { e.stopPropagation(); phOpen(ph.getAttribute('data-ph')); return; }
     var h = e.target.closest('button[data-h]'); if (h) { hourSel = +h.getAttribute('data-h'); render(); return; }
+    var tj = e.target.closest('button[data-t]'); if (tj) { var ts = $('tier-' + tj.getAttribute('data-t')); if (ts) ts.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }   /* owner 17 Dec: SOLD OUT → jump to the open tier */
     var b = e.target.closest('[data-u]'); if (b) openRoom(b.getAttribute('data-u'), b.hasAttribute('data-m') ? +b.getAttribute('data-m') : null);
   });
   $('board').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.room[data-u], .row[data-u]')) { e.preventDefault(); openRoom(e.target.getAttribute('data-u'), e.target.hasAttribute('data-m') ? +e.target.getAttribute('data-m') : null); } });
