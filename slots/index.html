@@ -955,8 +955,8 @@ h3.nm, .nm { color: var(--rc); }
   var TIERS = [['NETFLIX', '#E8436A', [5, 7, 8]], ['DELUXE', '#7A5BE0', [9, 10, 12]], ['VIP', '#E0402F', [11]]];
   var TCARD = [   /* owner 17 Dec: cards, not a table – each tier says what it adds. Game counts = homepage (48 / 59 / 71) */
     { pax: '1–3 pax', lead: '', feat: ['65" TV', 'PS4 · 48 games', 'Netflix · Prime'], off: '$49', peak: '$69' },
-    { pax: '1–4 pax · Atlas up to 5', lead: 'Everything in Netflix, plus', feat: ['Bigger room', '75" TV', 'PS4 Pro · 59 games', 'HBO Max', 'Enhanced audio'], off: '$79', peak: '$99' },
-    { pax: '1–6 pax', lead: 'Everything in Deluxe, plus', feat: ['Biggest room', '85" TV', '71 games', 'Racing sim', 'Home theatre audio'], off: '$109', peak: '$129' }];
+    { pax: '1–4 pax · Atlas up to 5', lead: 'Everything in the Netflix room, plus…', feat: ['Bigger room', '75" TV', 'PS4 Pro · 59 games', 'HBO Max', 'Enhanced audio'], off: '$79', peak: '$99' },
+    { pax: '1–6 pax', lead: 'Everything in the Deluxe room, plus…', feat: ['Biggest room', '85" TV', '71 games', 'Racing sim', 'Home theatre audio'], off: '$109', peak: '$129' }];
   function tiOpen(uid) { var on = -1; TIERS.forEach(function (t, k) { if (t[2].indexOf(+uid) >= 0) on = k; });
     $('tiT').innerHTML = TIERS.map(function (t, k) { var c = TCARD[k];
       return '<section class="tc' + (k === on ? ' on' : '') + '" style="--c:' + t[1] + '"><header><h3>' + t[0] + '</h3>' + (k === on ? '<em>VIEWING</em>' : '') + '</header>' +
