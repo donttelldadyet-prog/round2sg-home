@@ -424,6 +424,11 @@ h3.nm, .nm { color: var(--rc); }
 .tierjump > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
 .tierjump button { min-height: 44px; padding: 8px 10px; border: 1px solid var(--jc); background: transparent; color: var(--jc); font: 400 14px 'Chakra Petch', sans-serif; cursor: pointer; }
 .tierjump button b { display: block; font-weight: 600; margin-top: 2px; }
+.tierjump button small { display: inline-block; margin-top: 6px; padding: 3px 7px; font: 8px 'Press Start 2P', monospace; letter-spacing: .08em; background: #E24B4A; color: #fff; text-transform: uppercase; }
+/* owner 17 Dec 2026: urgency tag on the card when only ONE room has times left that day */
+.room .urg { display: inline-block; margin: 0 0 10px; padding: 6px 8px 5px; font: 9px 'Press Start 2P', monospace; letter-spacing: .08em; background: #E24B4A; color: #fff; line-height: 1; animation: urgP 1.8s ease-in-out infinite; }
+@keyframes urgP { 0%, 100% { box-shadow: 0 0 0 0 rgba(226,75,74,.55); } 60% { box-shadow: 0 0 0 7px rgba(226,75,74,0); } }
+@media (prefers-reduced-motion: reduce) { .room .urg { animation: none; } }
 
 /* small phones (owner 20 Nov): BROWSE BY stays one row, PICK A DAY + BACK TO TODAY don't crowd */
 @media (max-width: 420px) {
@@ -1387,7 +1392,7 @@ h3.nm, .nm { color: var(--rc); }
     var span = hi - lo, pos = function (m) { return (100 * (m - lo) / span).toFixed(2) + '%'; };
     var ticks = '', lines = '';
     for (var t = lo; t <= hi; t += 60) { lines += '<i class="hr" style="left:' + pos(t) + '"></i>'; if ((t - lo) % 120 === 0) ticks += '<span style="left:' + pos(t) + '">' + clock(t) + '</span>'; }   /* owner 9 Dec: back to labels every 2h from the start (11am … 11pm) */
-    var html = '', lastSold = -1;
+    var html = '', lastSold = -1, openN = Object.keys(res.rooms).filter(function (u) { return res.rooms[u].list.length; }).length;   /* owner 17 Dec: urgency only when it's true – one room left */
     GROUPS.forEach(function (g, gi) { if (g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); })) lastSold = gi; });   /* owner 17 Dec: "Still available" box only once, under the last sold-out tier */
     GROUPS.forEach(function (g, gi) {
       var inner = '';
@@ -1413,7 +1418,7 @@ h3.nm, .nm { color: var(--rc); }
             '<div class="lock"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg><span>FULLY BOOKED</span></div></div>';
           return;
         }
-        inner += '<div class="room" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '"' + (info.list.length ? ' data-u="' + uid + '" role="button" tabindex="0" aria-label="' + esc(R[0] + ': ' + (txt ? lead + txt : 'early bird')) + '"' : '') + '><div><h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty">' + R[2] + '</div>' + ebChip(uid) + '</div><div>' +
+        inner += '<div class="room" style="--rc:' + R[1] + ';--ri:' + (uid == 10 || uid == 11 ? '#ffffff' : '#0b0914') + '"' + (info.list.length ? ' data-u="' + uid + '" role="button" tabindex="0" aria-label="' + esc(R[0] + ': ' + (txt ? lead + txt : 'early bird')) + '"' : '') + '><div>' + (openN === 1 ? '<b class="urg">🔥 LAST ROOM LEFT' + (day === sgDate(0) ? ' TODAY' : '') + '</b>' : '') + '<h3 class="nm">' + ic(CHARIC[uid]) + R[0] + '</h3><div class="ty">' + R[2] + '</div>' + ebChip(uid) + '</div><div>' +
           '<div class="track">' + lines + segs + '</div><div class="ticks">' + ticks + '</div>' +
           (day3.length ? '<div class="free">' + (one ? '🔥 ' : '') + lead + esc(txt) + '<br><span style="opacity:.85;font-size:13px;font-weight:400">' + money(from) + ' for 3 hours · up to ' + Math.max.apply(null, day3.map(function (o) { return o.maxH; })) + ' hours' + '</span></div><div class="btns"><button class="pickb" type="button" data-u="' + uid + '">Choose a time ›</button>' + photoBtn(uid) + '</div>'
             : info.list.length ? '<div class="free">Only the early bird is free</div><div class="btns">' + photoBtn(uid) + '</div>' : '<div class="free no">Fully booked</div>') + '</div></div>';
@@ -1425,7 +1430,7 @@ h3.nm, .nm { color: var(--rc); }
         GROUPS.forEach(function (h, hi2) { if (h === g) return; var pr = []; h[1].forEach(function (u) { ((res.rooms[u] || {}).list || []).forEach(function (o) { if (!o.eb) pr.push(o.price); }); }); if (pr.length) alts.push([h, hi2, Math.min.apply(null, pr)]); });
         alts.sort(function (a, b) { return a[2] - b[2]; });
         inner = alts.length ? (gi !== lastSold ? '' : '<div class="tierjump"><p>Still available' + (day === sgDate(0) ? ' today' : ' on this day') + '</p><div>' + alts.map(function (a) { var nm = a[0][0].replace(/ROOMS?$/, '').trim(); nm = nm === 'VIP' ? 'VIP' : nm.charAt(0) + nm.slice(1).toLowerCase();
-            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + ' ↓<b>' + money(a[2]) + ' / 3 hours</b></button>'; }).join('') + '</div></div>')
+            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + ' ↓<b>' + money(a[2]) + ' / 3 hours</b>' + (openN === 1 || (a[0][1].length > 1 && a[0][1].filter(function (u) { return res.rooms[u] && res.rooms[u].list.length; }).length === 1) ? '<small>🔥 Last room left</small>' : '') + '</button>'; }).join('') + '</div></div>')
           : '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
       }
       html += tierBox(g, inner, sold);
