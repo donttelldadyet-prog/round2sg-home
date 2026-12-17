@@ -391,7 +391,10 @@ h3.nm, .nm { color: var(--rc); }
 .tier.sold::before { opacity: .35; }
 .tier > header .soldt { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 5px 7px; background: #E24B4A; color: #fff; align-self: center; }
 .tier > header .soldn, .tier > header .soldn s { color: var(--mute); }
-.tier > header .soldn { flex-basis: 100%; }
+.tier > header .soldn { flex-basis: 100%; line-height: 1.4; padding-left: 20px; }   /* lines up under the tier name, past its icon */
+.tier.sold > header { align-items: center; gap: 10px 12px; margin-bottom: 14px; }   /* owner 17 Dec: even spacing – title, tag and the crossed-out names */
+.tier.sold > header .soldt { line-height: 1; padding: 6px 8px 5px; }
+.tier.sold .tierjump { margin-top: 0; }
 .tierjump { display: block; width: 100%; margin: 10px 0 12px; padding: 14px 16px; text-align: left; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 15px 'Chakra Petch', sans-serif; cursor: pointer; min-height: 44px; }
 .tierjump span { display: block; margin-top: 4px; font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; text-transform: uppercase; }
 
