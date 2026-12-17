@@ -395,8 +395,11 @@ h3.nm, .nm { color: var(--rc); }
 .tier.sold > header { align-items: center; gap: 10px 12px; margin-bottom: 14px; }   /* owner 17 Dec: even spacing – title, tag and the crossed-out names */
 .tier.sold > header .soldt { line-height: 1; padding: 6px 8px 5px; }
 .tier.sold .tierjump { margin-top: 0; }
-.tierjump { display: block; width: 100%; margin: 10px 0 12px; padding: 14px 16px; text-align: left; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 400 15px 'Chakra Petch', sans-serif; cursor: pointer; min-height: 44px; }
-.tierjump span { display: block; margin-top: 4px; font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; text-transform: uppercase; }
+.tierjump { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); }
+.tierjump p { margin: 0 0 10px; font: 400 15px 'Chakra Petch', sans-serif; color: var(--ink); }
+.tierjump > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.tierjump button { min-height: 44px; padding: 8px 10px; border: 1px solid var(--jc); background: transparent; color: var(--jc); font: 400 14px 'Chakra Petch', sans-serif; cursor: pointer; }
+.tierjump button b { display: block; font-weight: 600; margin-top: 2px; }
 
 /* small phones (owner 20 Nov): BROWSE BY stays one row, PICK A DAY + BACK TO TODAY don't crowd */
 @media (max-width: 420px) {
@@ -1374,10 +1377,11 @@ h3.nm, .nm { color: var(--rc); }
       /* review 20 Nov: a whole tier with nothing free folds into one line */
       var sold = g[1].every(function (u) { return !(res.rooms[u] && res.rooms[u].list.length); });
       if (sold) {   /* owner 17 Dec 2026 (option A): red SOLD OUT tag + crossed-out names, and point to the cheapest tier that still has room */
-        var alt = null;
-        GROUPS.forEach(function (h, hi2) { if (h === g) return; var pr = []; h[1].forEach(function (u) { ((res.rooms[u] || {}).list || []).forEach(function (o) { if (!o.eb) pr.push(o.price); }); }); if (pr.length) { var mn = Math.min.apply(null, pr); if (!alt || mn < alt[2]) alt = [h, hi2, mn]; } });
-        inner = alt ? (function () { var nm = alt[0][0].replace(/ROOMS?$/, '').trim(); nm = nm === 'VIP' ? 'VIP' : nm.charAt(0) + nm.slice(1).toLowerCase(); var many = alt[0][1].length > 1;
-            return '<button type="button" class="tierjump" data-t="' + alt[1] + '">' + nm + (many ? ' rooms still have space' : ' room still has space') + (day === sgDate(0) ? ' today' : '') + ' · from ' + money(alt[2]) + '<span style="color:' + alt[0][2] + '">See ' + nm + ' ↓</span></button>'; })()
+        var alts = [];   /* owner 17 Dec: list EVERY tier that still has times (cheapest first), not just one – so VIP isn't missed */
+        GROUPS.forEach(function (h, hi2) { if (h === g) return; var pr = []; h[1].forEach(function (u) { ((res.rooms[u] || {}).list || []).forEach(function (o) { if (!o.eb) pr.push(o.price); }); }); if (pr.length) alts.push([h, hi2, Math.min.apply(null, pr)]); });
+        alts.sort(function (a, b) { return a[2] - b[2]; });
+        inner = alts.length ? '<div class="tierjump"><p>Still open' + (day === sgDate(0) ? ' today' : ' on this day') + '</p><div>' + alts.map(function (a) { var nm = a[0][0].replace(/ROOMS?$/, '').trim(); nm = nm === 'VIP' ? 'VIP' : nm.charAt(0) + nm.slice(1).toLowerCase();
+            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + ' ↓<b>from ' + money(a[2]) + '</b></button>'; }).join('') + '</div></div>'
           : '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
       }
       html += tierBox(g, inner, sold);
