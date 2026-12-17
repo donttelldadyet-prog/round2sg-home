@@ -413,7 +413,7 @@ h3.nm, .nm { color: var(--rc); }
 .tierfull svg { width: 14px; height: 14px; flex: none; }
 /* owner 17 Dec 2026, option A: a sold-out tier is hard to miss – red tag, crossed-out names, faded colour band, nudge to an open tier */
 .tier.sold::before { opacity: .35; }
-.tier > header .soldt { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 5px 7px; background: #E24B4A; color: #fff; align-self: center; }
+.tier > header .soldt { font: 9px 'Press Start 2P', monospace; letter-spacing: .1em; padding: 5px 7px; background: transparent; color: var(--mute); border: 1px solid var(--line); align-self: center; }   /* owner 17 Dec: quieter grey, less red on the page */
 .tier > header .soldn, .tier > header .soldn s { color: var(--mute); }
 .tier > header .soldn { flex-basis: 100%; line-height: 1.4; padding-left: 20px; }   /* lines up under the tier name, past its icon */
 .tier.sold > header { align-items: center; gap: 10px 12px; margin-bottom: 14px; }   /* owner 17 Dec: even spacing – title, tag and the crossed-out names */
@@ -426,8 +426,8 @@ h3.nm, .nm { color: var(--rc); }
 .tierjump button b { display: block; font-weight: 600; margin-top: 2px; }
 .tierjump button small { display: inline-block; margin-top: 6px; padding: 3px 7px; font: 8px 'Press Start 2P', monospace; letter-spacing: .08em; background: #E24B4A; color: #fff; text-transform: uppercase; }
 /* owner 17 Dec 2026: urgency tag on the card when only ONE room has times left that day */
-.room .urg { display: inline-block; margin: 0 0 10px; padding: 6px 8px 5px; font: 9px 'Press Start 2P', monospace; letter-spacing: .08em; background: #E24B4A; color: #fff; line-height: 1; animation: urgP 1.8s ease-in-out infinite; }
-@keyframes urgP { 0%, 100% { box-shadow: 0 0 0 0 rgba(226,75,74,.55); } 60% { box-shadow: 0 0 0 7px rgba(226,75,74,0); } }
+.room .urg { display: inline-block; margin: 0 0 10px; padding: 6px 8px 5px; font: 9px 'Press Start 2P', monospace; letter-spacing: .08em; background: #F2C21b; color: #0b0914; line-height: 1; animation: urgP 1.8s ease-in-out infinite; }   /* owner 17 Dec: yellow = the one 'act now' colour */
+@keyframes urgP { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,194,27,.55); } 60% { box-shadow: 0 0 0 7px rgba(242,194,27,0); } }
 @media (prefers-reduced-motion: reduce) { .room .urg { animation: none; } }
 
 /* small phones (owner 20 Nov): BROWSE BY stays one row, PICK A DAY + BACK TO TODAY don't crowd */
@@ -1430,7 +1430,7 @@ h3.nm, .nm { color: var(--rc); }
         GROUPS.forEach(function (h, hi2) { if (h === g) return; var pr = []; h[1].forEach(function (u) { ((res.rooms[u] || {}).list || []).forEach(function (o) { if (!o.eb) pr.push(o.price); }); }); if (pr.length) alts.push([h, hi2, Math.min.apply(null, pr)]); });
         alts.sort(function (a, b) { return a[2] - b[2]; });
         inner = alts.length ? (gi !== lastSold ? '' : '<div class="tierjump"><p>Still available' + (day === sgDate(0) ? ' today' : ' on this day') + '</p><div>' + alts.map(function (a) { var nm = a[0][0].replace(/ROOMS?$/, '').trim(); nm = nm === 'VIP' ? 'VIP' : nm.charAt(0) + nm.slice(1).toLowerCase();
-            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + ' ↓<b>' + money(a[2]) + ' / 3 hours</b>' + (openN === 1 || (a[0][1].length > 1 && a[0][1].filter(function (u) { return res.rooms[u] && res.rooms[u].list.length; }).length === 1) ? '<small>🔥 Last room left</small>' : '') + '</button>'; }).join('') + '</div></div>')
+            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + ' ↓<b>' + money(a[2]) + ' / 3 hours</b>' + '</button>'; }).join('') + '</div></div>')
           : '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
       }
       html += tierBox(g, inner, sold);
