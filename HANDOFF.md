@@ -107,6 +107,11 @@ phones) in this file or in design files.
 
 ## DESIGN → FUNCTION CONCERNS (design writes, function fixes and ticks – newest first)
 
+- [ ] FYI (Karen, 20 Dec 2026) control centre › Website › Feedback now shows ALL-TIME Easy/Okay/Hard/total (with %), this week under
+  each (round2-tv-launcher manager/index.html, `Feedback`). It asks `fblist` for n=400 and counts on the page – no engine change. Note the
+  engine keeps only the newest 400 answers (`fb` slice), so "overall" means the last 400 once that's passed. Claude couldn't run the
+  Light System check from the design session – please run it.
+
 - [ ] FYI (Karen, 17 Dec 2026) booking page `slots/`: (1) a whole sold-out tier now shows a red SOLD OUT tag, crossed-out names and
   "Still open" buttons that jump to every tier with times; (2) a "?" next to Room preview opens a Netflix/Deluxe/VIP comparison popup
   (`TIERS`/`TCARD` in slots/index.html). **Its prices are typed in ($49/$69, $79/$99, $109/$129, early bird $35) – update them there if
