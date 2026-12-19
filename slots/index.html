@@ -1432,7 +1432,7 @@ h3.nm, .nm { color: var(--rc); }
         GROUPS.forEach(function (h, hi2) { if (h === g) return; var pr = []; h[1].forEach(function (u) { ((res.rooms[u] || {}).list || []).forEach(function (o) { if (!o.eb) pr.push(o.price); }); }); if (pr.length) alts.push([h, hi2, Math.min.apply(null, pr)]); });
         alts.sort(function (a, b) { return a[2] - b[2]; });
         inner = alts.length ? (gi !== lastSold ? '' : '<div class="tierjump"><p>Still available' + (day === sgDate(0) ? ' today' : ' on this day') + '</p><div>' + alts.map(function (a) { var nm = a[0][0].replace(/ROOMS?$/, '').trim(); nm = nm === 'VIP' ? 'VIP' : nm.charAt(0) + nm.slice(1).toLowerCase();
-            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + ' ↓<b>' + money(a[2]) + ' / 3 hours</b>' + '</button>'; }).join('') + '</div></div>')
+            return '<button type="button" data-t="' + a[1] + '" style="--jc:' + a[0][2] + '">' + nm + (a[0][1].length > 1 ? ' rooms' : ' room') + (a[1] < gi ? ' ↑' : ' ↓') + '<b>' + money(a[2]) + ' / 3 hours</b>' + '</button>'; }).join('') + '</div></div>')
           : '<div class="tierfull"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 2h6v1h1v4h1v7H3V7h1V3h1zm1 2v3h4V4zM7 9v3h2V9z"/></svg>' + (g[1].length > 1 ? 'All ' : '') + g[0].replace(/ROOMS?$/, '').trim() + (g[1].length > 1 ? ' rooms' : ' room') + ' fully booked</div>';
       }
       html += tierBox(g, inner, sold);
