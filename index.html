@@ -1272,6 +1272,9 @@ var lk='';new MutationObserver(function(){var c=document.querySelector('.r2-tcar
 })();
 </script>
 <style id="r2-howto-hint">
+/* Karen 24 Dec: the hopping Rooms tab (z-index 2) showed through the FAQ / photos / games popups – popups sit above it */
+#r2-stage [role="dialog"].r2-gal{z-index:10}
+
 /* How to → step 1 is obvious (Karen 7 Dec 2026): step 01 is a tappable row with a chevron that nudges; the Rooms tab glows and hops */
 @media (prefers-reduced-motion:no-preference){
 nav[aria-label="Main menu"] button.r2-hop{animation:r2hop 2.6s cubic-bezier(.3,1.5,.5,1) .8s infinite}
