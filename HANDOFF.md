@@ -4587,3 +4587,10 @@ membership system yet) → the cloud batch is built but OFF.
 >   owner's restart + re-jailbreak; temp cpu 64 / soc 63 at 4:00). The PS4's own download manager carried on after the restart;
 >   the engine marked the job "the PS4 restarted during it". Fits the 27–28 Dec crash/beep pattern (see 28 Dec entry).
 >   Idea for later: the control centre's "Remove entry" – a helper look that lists + unregisters BGFT tasks for a title.
+> - 4:20–4:40am correction to the 0x80990004 note: it is NOT the download list. On **FW 9.00 (Max, Atlas, Kai) the JSON way always
+>   answers 0x80990004**; Max (2nd try) and Atlas then took the game the DEBUG way (way 3) and it downloaded + installed fine
+>   (Atlas ~15 min, Max ~20 min). Vale/Bella/Scarlett (11.00) took the JSON way. Max's first refusal (debug 0x80990086) was the old
+>   entry in its download list. **Kai** (9.00): debug way registers (tasks 582, 583, 584) but the PS4 opens 3 connections to the Mac
+>   server and stops reading after ~20 MB (err 0, bits 0x18a) – three tries, the last after the owner emptied Kai's download list.
+>   Cancelled 4:38am; next: restart Kai's PS4 (BGFT may be wedged), then retry. Scarlett finished at 4:31 after its crash (30 min).
+>   Wolf Among Us now on Vale, Bella, Atlas, Max, Scarlett.
