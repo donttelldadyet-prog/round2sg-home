@@ -4563,3 +4563,10 @@ membership system yet) → the cloud batch is built but OFF.
 >   at 3:10 until the helper's next report). Light check after: 20 passed / 5 to look at / 0 failed – same five as before.
 >   Next (owner to decide): release 1.1.167 to the other rooms (ps4-release → they update in quiet time, or one by one with
 >   ps4update). Kaeden keeps the test bench.
+> - **3:16–3:20am owner: "update all the ps4s to the same helper vale has"** → 1.1.167 put back on ps4-test (e03a7d2), `ps4update ch=test`
+>   Max (3:17, 52 games ok), then Scarlett, Atlas, Bella, Kai together – all "switched to 1.1.167 (own program)", no roll-back.
+>   ps4-test back to 1.1.166 (Kaeden). **ps4-release deliberately still 1.1.114:** publishing 1.1.167 there would make Kaeden
+>   (1.1.165, test bench with the menu add-on) take the release in quiet time – add a Kaeden skip to ps4AutoUpdate first if the
+>   release branch should catch up. Light check after: 20/5/0, same five as before.
+> - A Way Out 1.01 patch: owner dropped one via the Mac page (3:20am) – it's the **US** patch (CUSA07995, 121 MB), the rooms have
+>   **EU** CUSA08004 → not sent. Needs the EU v1.01 patch (EP0006-CUSA08004).
