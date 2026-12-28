@@ -4522,3 +4522,16 @@ membership system yet) → the cloud batch is built but OFF.
   deployed 9:40pm by patching the live script (hash checked before/after, 27 bindings, 3 timers). Full System check NOT run
   (no browser link in this chat) – run it.
 - Left as is: the 70-day cap, so a booking more than ~39 days out sees less than 31 days beyond itself.
+
+> ## 29 Dec 2026 ~2:30am – router drive for PKGs; Mac PKG server
+> - D-Link DPN-BE19000GR (fw 1.07R) USB: drive shows as `sda1` inside the Samba share `share` (`smb://192.168.0.1/share` →
+>   Mac `/Volumes/share/sda1`). Samba works (Mac rsync 28 MB/s) but reports the router's own ~0.5 GB as free space, so Finder
+>   refuses big copies – copy with `rsync --progress` in Terminal. Nothing may go outside `sda1` (that's router memory).
+> - **HTTP File Service is broken:** enabled (WAN off), router restarted, port 8021 refuses connections; open ports are only
+>   53/80/443/445/8080/8081/8443/9000 (80/8080 redirect to the https admin). FTP doesn't help (the PS4 downloader is http only).
+>   Report to Simba (they manage the router).
+> - So the Mac shares the drive instead: round2-tv-launcher branch `ps4-helper` `tools/pkg-server/mac/` (Round2-PKG-Server.py
+>   1.5-mac, same links + `pkglap` report as the Windows 1.5 – no helper/control-centre change), copy on the owner's Mac in
+>   ~/round2-tv/pkg-server-mac/ (double-click "Start Round2 PKG server.command").
+> - Drive files renamed "<Title> - Base|Patch|Backport (FW x+) vN - CUSAxxxxx.pkg" (owner's scheme). A Way Out on the drive =
+>   EU CUSA08004 (all rooms have EU); US is CUSA07995 – don't mix. Skul: Vale/Scarlett CUSA27428 vs Deluxe/Max CUSA27430.
