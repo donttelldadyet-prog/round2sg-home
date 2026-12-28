@@ -4535,3 +4535,7 @@ membership system yet) → the cloud batch is built but OFF.
 >   ~/round2-tv/pkg-server-mac/ (double-click "Start Round2 PKG server.command").
 > - Drive files renamed "<Title> - Base|Patch|Backport (FW x+) vN - CUSAxxxxx.pkg" (owner's scheme). A Way Out on the drive =
 >   EU CUSA08004 (all rooms have EU); US is CUSA07995 – don't mix. Skul: Vale/Scarlett CUSA27428 vs Deluxe/Max CUSA27430.
+> - 2:35–2:42am: Mac PKG server up (1.5-mac, 192.168.0.220:8890, 13 PKGs seen by the engine). A Way Out → Vale queued and sent,
+>   but Vale runs release helper **1.1.114**, which has no PKG installer (`/_pkgjob` came back as a folder listing "(can't open)");
+>   the installer is 1.1.132+, only on test builds (Kai 1.1.161, Kaeden 1.1.165). Job cancelled (the /_pkgstop look is a harmless
+>   listing on 1.1.114). Remote installs to the 1.1.114 rooms need the installer in a release first – owner to decide.
