@@ -4594,3 +4594,9 @@ membership system yet) → the cloud batch is built but OFF.
 >   server and stops reading after ~20 MB (err 0, bits 0x18a) – three tries, the last after the owner emptied Kai's download list.
 >   Cancelled 4:38am; next: restart Kai's PS4 (BGFT may be wedged), then retry. Scarlett finished at 4:31 after its crash (30 min).
 >   Wolf Among Us now on Vale, Bella, Atlas, Max, Scarlett.
+> - 4:39–4:47am Kai after the owner's full restart + re-jailbreak: 4th try, same stall (~26 MB, 2 connections open, nothing read).
+>   No /user/app/CUSA01009 or /user/download/CUSA01009 on Kai (or Max) – the PS4 never gets as far as writing the game. Cancelled.
+>   Open: why Kai's BGFT stalls on the debug way while Max/Atlas (same 9.00, same helper) finish. Ideas: PS Vue's paused update
+>   in Kai's queue (CUSA00960 – must stay, it keeps the Vue jailbreak) holding the queue; a different Vue/HEN loader on Kai. Fallback
+>   for now: install on Kai by USB (GoldHEN Package Installer). The owner emptied Kai's download list at ~4:25am on my advice –
+>   check the Vue entry is still there (jailbreak still worked after his restart).
