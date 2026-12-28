@@ -4559,3 +4559,7 @@ membership system yet) → the cloud batch is built but OFF.
 >   rooms are untouched and won't take anything in quiet time.
 > - A Way Out (EU CUSA08004, 16.98 GB) → Vale via the Mac PKG server: job sent 2:54am, BGFT task 200 started (way 0, JSON
 >   reference package), ~12–15 MB/s over Wi-Fi, 2 connections. Vale's PS4 address is 192.168.0.242.
+> - 3:09am owner: **"it works"** – A Way Out installed on Vale (free space 69.2 → 52.2 GB; the engine job still showed "running"
+>   at 3:10 until the helper's next report). Light check after: 20 passed / 5 to look at / 0 failed – same five as before.
+>   Next (owner to decide): release 1.1.167 to the other rooms (ps4-release → they update in quiet time, or one by one with
+>   ps4update). Kaeden keeps the test bench.
