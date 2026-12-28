@@ -4604,3 +4604,14 @@ membership system yet) → the cloud batch is built but OFF.
 >   then 2 range GETs (65536–8912895 and 12672–) that read **~1 MB in 55 s** and were closed. Skul (CUSA27428) the same → it's
 >   every game on Kai, not the file. The PS4 is reading at a crawl, i.e. its download is throttled/held – suspect an app left open
 >   in front (the helper doesn't count PS Vue CUSA00960 as "running"), or something else in Kai's queue. Both jobs cancelled.
+> - **5:05am CORRECTIONS (advisor review) to the Kai notes above:** (1) the range connections at 04:49:23 / 04:53:33 were closed by
+>   OUR cancels (/_pkgstop), not by Kai – until then they stayed open and trickled (Wolf ~1 MB/55 s, Skul ~7 MB/121 s); the short
+>   whole-file GETs are the normal header probe; trace "sent" counts whole 1 MB writes, so "0" = under 1 MB. (2) "0 of 0 MB" is not
+>   Kai-only – Atlas logged it at 04:10:26 and then finished. (3) "/user/app/CUSA01009 can't open" proves nothing – Max says the
+>   same with the game installed. (4) "app open in front" was a guess – Kai reports running = empty. What IS established: same
+>   helper / FW / way / server / AP as Max + Atlas; registers fine, opens connections, takes in ~1 MB a minute, err 0, every game,
+>   before and after a restart. Open question: Kai's network receive vs disk write vs the PS4 downloader. Kai slow.log 04:00–05:00:
+>   one failed check-in 04:11:36 (NET connection failed), watchdog "stuck 610 s in loop" 04:49:29 – nothing conclusive.
+>   Next tests (cheapest first): FTP upload of a 200 MB file to Kai and Max from the Mac (GoldHEN FTP) and compare MB/s; time a USB
+>   install of Wolf on Kai; only then a read-only helper probe (fetch-and-discard N MB, temp-file write speed, BGFT task state) via
+>   ps4-test to Kai + one control room with Light checks. Job pr9tj2015 (04:54) left running on Kai as the specimen.
