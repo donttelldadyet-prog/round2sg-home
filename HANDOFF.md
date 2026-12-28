@@ -4615,3 +4615,9 @@ membership system yet) → the cloud batch is built but OFF.
 >   Next tests (cheapest first): FTP upload of a 200 MB file to Kai and Max from the Mac (GoldHEN FTP) and compare MB/s; time a USB
 >   install of Wolf on Kai; only then a read-only helper probe (fetch-and-discard N MB, temp-file write speed, BGFT task state) via
 >   ps4-test to Kai + one control room with Light checks. Job pr9tj2015 (04:54) left running on Kai as the specimen.
+> - **5:10–5:30am KAI ROOT CAUSE = WEAK WI-FI.** FTP test from the Mac (GoldHEN FTP 2121): 200 MB upload to Kai 24 KB/s, to Max
+>   6 MB/s; a 32 KB pull from Kai took 6 s. D-Link › Status › LAN Info › Connected Device Info (owner's Chrome): Kai
+>   192.168.0.205 (90:CD:B6:AE:27:61) **−86 dBm on 5 GHz** (Vale −58, Max −70, Atlas −82, Bella −83); .205 only once (no IP clash).
+>   The PS4's own wifi "pct" (96%) is not the router's view. Owner moved Kai to round2_2.4g (5:21am, ch 11, same IP): Wolf now
+>   downloads at ~0.6 MB/s (≈2 h) instead of ~0.02 MB/s. Real fix: LAN cable to Kai, or a mesh node between the D-Link and Kai
+>   (spare Singtel HB611 as an EasyMesh node – also helps Atlas/Bella at −82/−83). Other PS4s: Scarlett .210 on 2.4 GHz (−59).
