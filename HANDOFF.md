@@ -4621,3 +4621,8 @@ membership system yet) → the cloud batch is built but OFF.
 >   The PS4's own wifi "pct" (96%) is not the router's view. Owner moved Kai to round2_2.4g (5:21am, ch 11, same IP): Wolf now
 >   downloads at ~0.6 MB/s (≈2 h) instead of ~0.02 MB/s. Real fix: LAN cable to Kai, or a mesh node between the D-Link and Kai
 >   (spare Singtel HB611 as an EasyMesh node – also helps Atlas/Bella at −82/−83). Other PS4s: Scarlett .210 on 2.4 GHz (−59).
+> - 5:31am owner going to bed: `/_rest` sent to Vale, Max, Scarlett, Atlas, Bella – all "going to rest mode in ~3 s". Kai left on
+>   for the Wolf download (2.4 GHz, ~0.6 MB/s, task 586, ETA ~7:30am); Mac PKG server must stay running. Kaeden offline.
+>   Owner asked about mesh: the D-Link family lists WFA EasyMesh R6 – options: Simba's matching node, the spare Singtel HB611 if it
+>   has EasyMesh, or an EasyMesh-certified extender with a LAN port near Kai (plug Kai in). Nokia Beacon 1 = proprietary mesh,
+>   bridge/AP mode only with the D-Link.
