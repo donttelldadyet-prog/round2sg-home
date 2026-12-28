@@ -4577,3 +4577,13 @@ membership system yet) → the cloud batch is built but OFF.
 >   Kai (all started together ~4:01am). Mac server 1.6.1 (99%+ and quiet a minute = finished – the PS4 never fetches the last
 >   bytes, so page + control centre sat at 99%) is on the Mac, takes effect at the next restart. PS4 addresses: Vale .242, Max .170,
 >   Scarlett .210, Atlas .240, Bella .148, Kai .205.
+> - 4:00–4:20am Wolf Among Us rollout findings (log everything): Bella ✅ (JSON way), Atlas downloading ✅, Vale ✅. **Max + Kai:
+>   the JSON way (sceBgftServiceDownloadRegisterTask) answered 0x80990004** → fell through; Max: all ways refused (debug 0x80990086 =
+>   a task already listed); Kai: the debug way (way 3) registered task 582 but it crawled (4–17 MB in 15 min, err 0, bits 0x18a) –
+>   same as Kaeden 20 Nov (debug way takes games but doesn't really download them). Max: owner deleted the old Wolf entry in
+>   Notifications › Downloads → resend worked (downloading 4:09am). So 0x80990004 / 0x80990086 = an old entry for the same game in
+>   the PS4's own download list – clear it there first. Kai job cancelled 4:16am (/_pkgstop) – owner to clear Kai's list, then resend.
+>   **Scarlett crashed again at ~4:09am mid-download** (helper last alive 04:09:33, cold start 04:11:52 + 04:12:15 after the
+>   owner's restart + re-jailbreak; temp cpu 64 / soc 63 at 4:00). The PS4's own download manager carried on after the restart;
+>   the engine marked the job "the PS4 restarted during it". Fits the 27–28 Dec crash/beep pattern (see 28 Dec entry).
+>   Idea for later: the control centre's "Remove entry" – a helper look that lists + unregisters BGFT tasks for a title.
