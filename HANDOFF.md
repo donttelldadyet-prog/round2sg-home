@@ -4600,3 +4600,7 @@ membership system yet) → the cloud batch is built but OFF.
 >   in Kai's queue (CUSA00960 – must stay, it keeps the Vue jailbreak) holding the queue; a different Vue/HEN loader on Kai. Fallback
 >   for now: install on Kai by USB (GoldHEN Package Installer). The owner emptied Kai's download list at ~4:25am on my advice –
 >   check the Vue entry is still there (jailbreak still worked after his restart).
+> - 4:48–4:55am Kai trace (Mac server 1.6.3 /api/trace): Wolf = 3 whole-file GETs closed by the PS4 after 1–7 s (header probe),
+>   then 2 range GETs (65536–8912895 and 12672–) that read **~1 MB in 55 s** and were closed. Skul (CUSA27428) the same → it's
+>   every game on Kai, not the file. The PS4 is reading at a crawl, i.e. its download is throttled/held – suspect an app left open
+>   in front (the helper doesn't count PS Vue CUSA00960 as "running"), or something else in Kai's queue. Both jobs cancelled.
