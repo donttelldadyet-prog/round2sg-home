@@ -568,6 +568,18 @@ Active / Expires in 5 days / Expired and passport 3/7 / 7/7): https://raw.githac
 
 **LIVE since 30 Oct 2026, on `main`.** Work on `main` from now on (the `own-booking` branch is merged and retired). The website's Book screen loads `slots/?embed=1` inside itself; payment opens in a new tab.
 
+## ⭐ 28 Dec 2026, 11:15pm – Scarlett PS4 "beeps every ~30 min" on 27 Dec (Karen) – logs read
+Read with looks: /data/round2/slow.log, app/boot.log, rp.log, rest.log (helper 1.1.114, Scarlett = fat original PS4).
+- 27 Dec: woke 10:35, helper alive (hourly lines) to 15:35, last sign of life 16:30:59 ("run before was last in 16:30:59 loop").
+  Nothing at all 16:31→19:44 (= PS4 not jailbroken / off / restarting – helper can't log then). 19:44:02 COLD START (starter 2,
+  "PS4 started"), 19:51:20 cold start again (7 min later), hourly again from 20:51.
+- 28 Dec: woke 10:20 → cold start 10:24:57; woke 14:07 → cold start 14:28:57; cold start 19:04:17; woke 22:54.
+  So 5 full restarts since 27 Dec evening, several soon after a wake from rest. A PS4 beeps when it powers on (and when it rests),
+  so beeps every ~30 min in the 16:31–19:44 gap fit a PS4 crashing and restarting on its own (not jailbroken afterwards → silent).
+- Not the remote wake: rp.log only 1 wake sent today (10:20:58, broadcast for Kai); rest.log nothing recent.
+- Unknown: crash cause (heat on the fat PS4? rest-resume crash? power). Asked owner/Karen: exact beep times, "wasn't turned off
+  properly" message, heat/fan, who rebooted it at 19:44/10:24/14:28/19:04.
+
 ## ⭐ 16 Dec 2026, 11:15am – Atlas + Bella Wi-Fi since the new line (owner: "pull the wifi logs … since we changed ISP")
 - Atlas full net-fail.log (200 lines, back to 19 Nov): only drop since the switch = 15/12 18:46→19:05 (18 min, path check "shop router
   error" = the router swap itself). Helper restarted 19:14, PS4 rested ~19:16, woke 16/12 10:46; no drops since. Watchdog: 10:55 "stuck
