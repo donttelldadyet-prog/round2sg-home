@@ -4537,5 +4537,25 @@ membership system yet) → the cloud batch is built but OFF.
 >   EU CUSA08004 (all rooms have EU); US is CUSA07995 – don't mix. Skul: Vale/Scarlett CUSA27428 vs Deluxe/Max CUSA27430.
 > - 2:35–2:42am: Mac PKG server up (1.5-mac, 192.168.0.220:8890, 13 PKGs seen by the engine). A Way Out → Vale queued and sent,
 >   but Vale runs release helper **1.1.114**, which has no PKG installer (`/_pkgjob` came back as a folder listing "(can't open)");
->   the installer is 1.1.132+, only on test builds (Kai 1.1.161, Kaeden 1.1.165). Job cancelled (the /_pkgstop look is a harmless
+>   the installer is 1.1.132+, only on the Kaeden test bench (1.1.165). CORRECTION 2:47am: Kai's 1.1.161 is NOT a test build with the installer – it is the 1.1.114 source + theme looks (ps4-helper-kai 3031099, no `_pkgjob`). Job cancelled (the /_pkgstop look is a harmless
 >   listing on 1.1.114). Remote installs to the 1.1.114 rooms need the installer in a release first – owner to decide.
+
+> ## 29 Dec 2026 2:42–3:05am – HELPER 1.1.167 = QUIET RELEASE (owner: "do 2 … not like the test bench – no verbose mode or any other notifs yet … all the functions of the test bench"; 2:43am "dont install the ps4 tile … keep that out of guest facing ps4s")
+> - Source round2-tv-launcher ps4-helper **7bdc8e8**: today's code built with R2_SHELL=0 → version **1.1.167**. New switches:
+>   `R2_QUIET` (= !R2_SHELL): verbose pop-ups off (bpop_enabled 0, /_bpop.on does nothing) and the 4 pop-ups 1.1.114 never had
+>   (clean slate starting, Saves loaded!, installing a game update, game update installed) go to slow.log ("pop-up not shown (quiet
+>   release)") via `notify_new()`; pop-ups 1.1.114 already had are unchanged. `R2_NOTILE` (= !R2_SHELL): tile_check off, /_tile.on
+>   refused, app_pin (tile first, 1.1.151) skipped. Both builds: a clean slate only resets profile themes when
+>   /data/round2/theme/member-cid.txt exists (Kai's own themed profiles would otherwise lose their theme). No menu add-on (shell).
+> - Audit vs 1.1.114 (f099854): new automatic code is dormant unless switched on – theme_pend_run (needs pend files from theme
+>   jobs), av_pending_tick / g_tile_bye / defer_tick (only after member loads), slim_tick (needs zeroskip-on), pkg_tick (only with a
+>   job), cloud_step (cloud_on). Includes the 1.1.166 clock fix (PS4 clock at 1 Jan → cert date check skipped) – Vale's slow.log
+>   showed 1 Jan starts on 26 and 28 Dec.
+> - Build 2,011,496 bytes (1.1.114 rooms can only take < ~2,096,000), sha 71cc2a16…. Light check before: 20 passed / 5 to look at
+>   / 0 failed (known: watchdog 24 h maths ×3, Kaeden TV, Atlas TV app, Max reset missed while off, the cancelled Vale job).
+>   Design check: only homepage changes since 15 Dec, nothing for the helper.
+> - Rollout: put on **ps4-test** (a5275d2), `ps4update ch=test` **Vale only** 2:49am → "updated", started 02:50:09 as its own
+>   program, 29 games / 69 GB free reported. ps4-test put back to 1.1.166 (431c07a). **ps4-release still 1.1.114** – the other
+>   rooms are untouched and won't take anything in quiet time.
+> - A Way Out (EU CUSA08004, 16.98 GB) → Vale via the Mac PKG server: job sent 2:54am, BGFT task 200 started (way 0, JSON
+>   reference package), ~12–15 MB/s over Wi-Fi, 2 connections. Vale's PS4 address is 192.168.0.242.
