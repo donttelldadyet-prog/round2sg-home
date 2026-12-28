@@ -4570,3 +4570,10 @@ membership system yet) → the cloud batch is built but OFF.
 >   release branch should catch up. Light check after: 20/5/0, same five as before.
 > - A Way Out 1.01 patch: owner dropped one via the Mac page (3:20am) – it's the **US** patch (CUSA07995, 121 MB), the rooms have
 >   **EU** CUSA08004 → not sent. Needs the EU v1.01 patch (EP0006-CUSA08004).
+> - 3:43–4:05am: Wolf Among Us (EU CUSA01009, 4.4 GB, re-downloaded by the owner – same size as the old file) → Vale finished in
+>   ~4 min (~19 MB/s). Owner 3:56am: control centre skipped Atlas + Bella as "other Wi-Fi" – `FAR` was hard-coded to them (old
+>   round2-ps4 network); now worked out from each PS4's wifi.ip vs the PKG server's /24, and rooms with a helper < 1.1.132 are
+>   skipped with a reason (round2-tv-launcher main 6dfbce5; Light check after 20/5/0). Wolf queued to Max, Scarlett, Atlas, Bella,
+>   Kai (all started together ~4:01am). Mac server 1.6.1 (99%+ and quiet a minute = finished – the PS4 never fetches the last
+>   bytes, so page + control centre sat at 99%) is on the Mac, takes effect at the next restart. PS4 addresses: Vale .242, Max .170,
+>   Scarlett .210, Atlas .240, Bella .148, Kai .205.
