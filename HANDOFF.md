@@ -600,6 +600,12 @@ Read with looks: /data/round2/slow.log, app/boot.log, rp.log, rest.log (helper 1
 - Fix to propose (needs a helper release to every PS4 – not done): when the PS4's clock is before the helper's build date,
   ignore only the certificate DATE checks (chain + name still checked), and/or set the clock from the engine's time first.
   Until then: a PS4 showing 1 Jan after a power cut needs its date set (Settings › Date and Time) before it can report.
+- **30 Dec 2026, 12:30am – engine 95e08db3 LIVE (b33506d):** staff `tvlog` can send ONE guarded call to an LG's Magic Remote
+  service (`rcu`=method letters and / only, `p`=JSON with ' for ", `n`≤6 replies) – Vale's IR receiver is broken, so its Magic
+  Remote can't pair the normal way. Deployed by a direct API PUT (connector had no KV access for the deploy helper): live hash
+  checked = 196e240 first, 27 bindings + 3 crons after, Light check 20/5/0 before and after. Not booking code. Findings and
+  what was tried: round2-tv-launcher README "Vale (LG) – Magic Remote can't pair". Result: not paired yet (startPairing needs
+  settings we haven't found); real fix = new IR receiver board.
 - **7:15pm – BUILT for the test bench (owner "build it into the test bench (kaeden)"):** helper **1.1.166** (ps4-helper 62f1d74,
   on ps4-test 6527c4a, sha256 0166be84…, 2,027,896 bytes): PS4 clock before 26 Oct 2026 (R2_SANE_TIME) → only the certificate
   DATE flags are dropped (r2_verify_cb), chain + name still checked; one slow.log line at start. **NOT on Kaeden yet** – Kaeden's
