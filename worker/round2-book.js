@@ -9,7 +9,7 @@ import { DurableObject } from 'cloudflare:workers';
 
 const SB = 'https://user-api.simplybook.asia';
 const ICS = 'https://calendar.google.com/calendar/ical/en.singapore%23holiday%40group.v.calendar.google.com/public/basic.ics';
-const EXTRA_PH = ['2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-02-08'];   // in-lieu days Google hasn't listed yet · Mon 8 Feb 2027 = CNY in lieu, PEAK (owner + Karen 16 Dec) · festive peak 24 Dec – 1 Jan 2026: Christmas Eve + Mon–Thu 28–31 Dec at peak (Karen 30 Nov; 25–27 Dec are Fri–Sun, 1 Jan is a PH)
+const EXTRA_PH = ['2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31'];   // in-lieu days Google hasn't listed yet, e.g. '2027-02-08' (16 Dec: Google already lists 8 Feb 2027 – not needed) · festive peak 24 Dec – 1 Jan 2026: Christmas Eve + Mon–Thu 28–31 Dec at peak (Karen 30 Nov; 25–27 Dec are Fri–Sun, 1 Jan is a PH)
 const ROOMS = { 5: ['Vale', 'netflix'], 7: ['Kaeden', 'netflix'], 8: ['Scarlett', 'netflix'], 9: ['Kai', 'deluxe'], 10: ['Bella', 'deluxe'], 12: ['Atlas', 'deluxe'], 11: ['Max', 'vip'] };
 const SVC = { netflix: { off: 28, peak: 29, eb: 32 }, deluxe: { off: 35, peak: 37, eb: 33 }, vip: { off: 36, peak: 38, eb: 34 } };
 const MIRROR = { 5: 12, 12: 5 };
@@ -2832,6 +2832,15 @@ async function gm(env, req) {
     const base = FB_BASE + env.TV_KEY + '/' + room, now = Date.now();
     if (f.test) { const ok = await fetch(base + '/cmd.json', { method: 'PUT', body: JSON.stringify({ id: 't' + now.toString(36), do: 'alerttest', app: String(f.test).replace(/[^a-z0-9.]/g, ''), raise: f.raise === '1' ? '1' : '', at: now }) }).then((r) => r.ok).catch(() => false); return gmJ({ ok, asked: now }); }   /* LG Netflix experiment (4 Nov) */
     if (f.ask === '1') { const ok = await fetch(base + '/cmd.json', { method: 'PUT', body: JSON.stringify({ id: 'l' + now.toString(36), do: 'log', at: now }) }).then((r) => r.ok).catch(() => false); return gmJ({ ok, asked: now }); }
+    /* owner 29 Dec: Vale's IR receiver is broken, so its Magic Remote can't pair the normal way. ONE call to the TV's Magic Remote
+       service (com.webos.service.mrcu) only – method letters and / only, payload plain JSON written with ' for " – replies come
+       back as the TV's log (read it like ask=1). The LG helper (1.0.295+) checks the same rules again. */
+    if (f.rcu) {
+      const m = String(f.rcu), p = String(f.p || '{}'), n = Math.min(6, Math.max(1, +f.n || 1));
+      if (!/^[A-Za-z/]{1,60}$/.test(m) || !/^[A-Za-z0-9:{}',. _-]{2,200}$/.test(p)) return gmJ({ error: 'Bad Magic Remote call.' });
+      const ok = await fetch(base + '/cmd.json', { method: 'PUT', body: JSON.stringify({ id: 'r' + now.toString(36), do: 'rcu', m, p, n, at: now }) }).then((r) => r.ok).catch(() => false);
+      return gmJ({ ok, asked: now });
+    }
     return gmJ({ ok: true, diag: await fetch(base + '/diag.json').then((r) => r.json()).catch(() => null) });
   }
   if (act === 'widgetkey') {   /* staff (20 Nov): the key the iPhone widgets use (reset=1 makes a new one – old widgets stop) */
