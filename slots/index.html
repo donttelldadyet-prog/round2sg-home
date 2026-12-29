@@ -66,6 +66,10 @@ h1 { font-family: 'Press Start 2P', monospace; font-size: 20px; line-height: 1.4
 .cal .g button.td { border-color: var(--acc); color: var(--acc); font-weight: 700; padding-bottom: 10px; }
 .cal .g button.td small { position: absolute; left: 0; right: 0; bottom: 3px; font: 6px 'Press Start 2P', monospace; letter-spacing: .04em; }
 .cal .g button.td::after { display: none; }
+.cal .g button.m1 { padding-bottom: 10px; box-shadow: inset 2px 0 0 var(--acc); }   /* Karen 29 Dec: first day of next month, labelled */
+.cal .g button.m1 small { position: absolute; left: 0; right: 0; bottom: 3px; font: 6px 'Press Start 2P', monospace; letter-spacing: .04em; color: var(--acc); }
+.cal .g button.m1[aria-pressed="true"] small { color: var(--acc-ink); }
+.cal .g button.m1.pk::after { display: none; }
 .cal .g button.td[aria-pressed="true"] { color: var(--acc-ink); }
 .cal .g button[aria-pressed="true"] { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
 .cal .g button[aria-pressed="true"]::after { background: var(--acc-ink); }
@@ -1044,6 +1048,18 @@ h3.nm, .nm { color: var(--rc); }
       if (Math.floor((start + dd - 1) / 7) < skipRow) continue;
       var d = calM + '-' + ('0' + dd).slice(-2), wd = (start + dd - 1) % 7, past = d < today, peak = wd >= 4 || PH[d];
       h += '<button type="button" data-d="' + d + '" class="' + (peak ? 'pk' : '') + (d === today ? ' td' : '') + '" aria-pressed="' + (d === day) + '"' + (past ? ' disabled' : '') + ' aria-label="' + (d === today ? 'Today, ' : '') + dayLabel(d) + (PH[d] ? ', public holiday' : '') + '">' + dd + (d === today ? '<small>TODAY</small>' : '') + '</button>';
+    }
+    /* Karen 29 Dec: near the end of a month the grid runs straight on into next month (3 rows minimum), "JAN" on the 1st – no arrow needed */
+    if (calM === ym(today)) {
+      var shown = Math.ceil((start + n) / 7) - skipRow, nm = addMonth(calM, 1), ny = +nm.slice(0, 4), nmo = +nm.slice(5, 7) - 1, cells = (start + n) % 7;
+      if (shown < 3 && nm <= last) {
+        var extra = (cells ? 7 - cells : 0) + (3 - shown) * 7;
+        for (var ed = 1; ed <= extra; ed++) {
+          var d2 = nm + '-' + ('0' + ed).slice(-2), wd2 = (new Date(Date.UTC(ny, nmo, ed)).getUTCDay() + 6) % 7, pk2 = wd2 >= 4 || PH[d2];
+          h += '<button type="button" data-d="' + d2 + '" class="nx' + (pk2 ? ' pk' : '') + (ed === 1 ? ' m1' : '') + '" aria-pressed="' + (d2 === day) + '" aria-label="' + dayLabel(d2) + ' ' + ny + (PH[d2] ? ', public holiday' : '') + '">' + ed + (ed === 1 ? '<small>' + MON[nmo].toUpperCase() + '</small>' : '') + '</button>';
+        }
+        h = h.replace('<b>' + MONTH[mo] + ' ' + y + '</b>', '<b>' + MON[mo].toUpperCase() + (ny !== y ? ' ' + y : '') + ' – ' + MON[nmo].toUpperCase() + ' ' + ny + '</b>');
+      }
     }
     h += '</div><div class="ft"><span><i></i>Peak day (Fri–Sun, public holidays' + (calM === '2026-12' ? ', holiday season 24–31 Dec' : '') + ')</span>' + '' + '</div>';
     $('days').innerHTML = h;
