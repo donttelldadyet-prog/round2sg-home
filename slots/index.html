@@ -251,6 +251,14 @@ h3.nm, .nm { color: var(--rc); }
 #ti .tc li { padding: 1px 0 1px 15px; font-size: 13px; line-height: 1.4; }
 #ti .tc li::before { top: 1px; font-size: 10px; }
 #ti .foot { margin-top: 10px; font-size: 11px; }
+/* Karen 30 Dec 11:25 polish: names on their own line, YOU'RE VIEWING tag, PH in the price box, early bird strip, bigger arrows */
+#ti .tc header { align-items: center; }
+#ti .tc .rn { flex-basis: 100%; }
+#ti .tc em { font: normal 7px 'Press Start 2P', monospace; letter-spacing: .08em; padding: 4px 6px; border-radius: 4px; background: var(--c); color: #fff; }
+#ti .tc li::before { font-size: 13px; top: 0; }
+#ti .foot.eb { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid rgba(110,193,255,.3); border-radius: 10px; background: rgba(110,193,255,.07); font-size: 13px; color: #cfc8de; }
+#ti .foot.eb b { color: var(--ink); font-weight: 600; }
+#ti .foot.eb i { width: 9px; height: 9px; background: #6EC1FF; transform: rotate(45deg); flex: none; }
 #ti .foot { margin: 14px 0 0; font-size: 12px; color: var(--mute); }
 #ph .stage { position: relative; flex: none; height: var(--sh); overflow: hidden; }   /* photo keeps a landscape-ish shape like the homepage, never stretched tall */
 #ph .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04); transition: opacity .45s ease, transform .6s ease; }
@@ -899,7 +907,7 @@ h3.nm, .nm { color: var(--rc); }
 <div id="ti" hidden role="dialog" aria-modal="true" aria-labelledby="tiH">
   <div class="box"><button type="button" class="cls" id="tiX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="2"/></svg></button>
   <p class="kick">ROOM GUIDE</p><h2 id="tiH">What's in each <span>room</span></h2><p class="sub">Prices are <b>per room</b>, not per person.<br><b>3-hour minimum</b>, but you can leave anytime.</p><div id="tiT"></div>
-  <p class="foot">Fri–Sun prices also apply on public holidays. Early bird (11am start) is $35 in any room.</p></div>
+  <p class="foot eb"><i aria-hidden="true"></i><span><b>Early bird</b> · 11am start · <b>$35</b> in any room</span></p></div>
 </div>
 <script>
 /* Round2 booking board (round2sg-home/slots/). Everything comes from the Round2 booking engine
@@ -995,8 +1003,8 @@ h3.nm, .nm { color: var(--rc); }
     { feat: ['Up to <b>6 pax</b>', '<b>85" TV</b>, home theatre audio, PS4 Pro with <b>71 games</b>', '<b>Racing simulator</b>', '<b>Netflix, HBO Max &amp; Prime Video</b> included', '<b>Board and card games</b> to play'], off: '$109', peak: '$129', rn: 'Max' }];
   function tiOpen(uid) { var on = -1; TIERS.forEach(function (t, k) { if (t[2].indexOf(+uid) >= 0) on = k; });
     $('tiT').innerHTML = TIERS.map(function (t, k) { var c = TCARD[k];
-      return '<section class="tc' + (k === on ? ' on' : '') + '" style="--c:' + t[1] + '"><header><h3>' + t[0] + '</h3><span class="rn">' + c.rn + '</span></header>' +
-        '<div class="pb"><div><small>MON–THU</small><b>' + c.off + '</b><i>/ 3 hrs</i></div><div><small>FRI–SUN</small><b>' + c.peak + '</b><i>/ 3 hrs</i></div></div>' +
+      return '<section class="tc' + (k === on ? ' on' : '') + '" style="--c:' + t[1] + '"><header><h3>' + t[0] + '</h3>' + (k === on ? '<em>YOU\'RE VIEWING</em>' : '') + '<span class="rn">' + c.rn + '</span></header>' +
+        '<div class="pb"><div><small>MON–THU</small><b>' + c.off + '</b><i>/ 3 hrs</i></div><div><small>FRI–SUN · PH</small><b>' + c.peak + '</b><i>/ 3 hrs</i></div></div>' +
         '<ul>' + c.feat.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></section>'; }).join('');
     $('ti').hidden = false; document.documentElement.style.overflow = 'hidden'; $('tiX').focus(); }
   function tiClose() { $('ti').hidden = true; if ($('ph').hidden) document.documentElement.style.overflow = ''; }
