@@ -882,7 +882,7 @@ h3.nm, .nm { color: var(--rc); }
 </div></div>
 <div id="ti" hidden role="dialog" aria-modal="true" aria-labelledby="tiH">
   <div class="box"><button type="button" class="cls" id="tiX" aria-label="Close"><svg width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="2"/></svg></button>
-  <p class="kick">ROOM GUIDE</p><h2 id="tiH">Pick your <span>room</span></h2><p class="sub">Prices are <b>per room</b>, not per person.<br>Every booking is a <b>minimum of 3 hours</b>, but you can leave anytime.<br>Every room is private. Food and delivery are welcome, and there are board games to play.</p><div id="tiT"></div>
+  <p class="kick">ROOM GUIDE</p><h2 id="tiH">What's in each <span>room</span></h2><p class="sub">Prices are <b>per room</b>, not per person.<br><b>3-hour minimum</b>, but you can leave anytime.</p><div id="tiT"></div>
   <p class="foot">Fri–Sun prices also apply on public holidays. Early bird (11am start) is $35 in any room.</p></div>
 </div>
 <script>
@@ -974,9 +974,9 @@ h3.nm, .nm { color: var(--rc); }
   /* owner 17 Dec 2026: room-type comparison popup (Netflix / Deluxe / VIP), opened from the "?" next to Room preview */
   var TIERS = [['NETFLIX ROOMS', '#E8436A', [5, 7, 8]], ['DELUXE ROOMS', '#24B49A', [10, 9, 12]], ['VIP ROOM', '#E0402F', [11]]];   /* Karen 30 Dec: price-list design */
   var TCARD = [   /* game counts = homepage (48 / 59 / 71); prices typed in – update if the price table changes */
-    { feat: ['Up to <b>3 pax</b>', '<b>65" TV</b>, PS4 with <b>48 games</b>', '<b>Netflix &amp; Prime Video</b> included'], off: '$49', peak: '$69', rn: 'Vale · Kaeden · Scarlett' },
-    { feat: ['Bella &amp; Kai up to <b>4 pax</b> · Atlas up to <b>5 pax</b>', '<b>75" TV</b>, enhanced audio, PS4 Pro with <b>59 games</b>', '<b>Netflix, HBO Max &amp; Prime Video</b> included'], off: '$79', peak: '$99', rn: 'Bella · Kai · Atlas' },
-    { feat: ['Up to <b>6 pax</b>', '<b>85" TV</b>, home theatre audio, PS4 Pro with <b>71 games</b>', '<b>Racing simulator</b>', '<b>Netflix, HBO Max &amp; Prime Video</b> included'], off: '$109', peak: '$129', rn: 'Max' }];
+    { feat: ['Up to <b>3 pax</b>', '<b>65" TV</b>, PS4 with <b>48 games</b>', '<b>Netflix &amp; Prime Video</b> included', '<b>Board games</b> to play'], off: '$49', peak: '$69', rn: 'Vale · Kaeden · Scarlett' },
+    { feat: ['Bella &amp; Kai up to <b>4 pax</b> · Atlas up to <b>5 pax</b>', '<b>75" TV</b>, enhanced audio, PS4 Pro with <b>59 games</b>', '<b>Netflix, HBO Max &amp; Prime Video</b> included', '<b>Board games</b> to play'], off: '$79', peak: '$99', rn: 'Bella · Kai · Atlas' },
+    { feat: ['Up to <b>6 pax</b>', '<b>85" TV</b>, home theatre audio, PS4 Pro with <b>71 games</b>', '<b>Racing simulator</b>', '<b>Netflix, HBO Max &amp; Prime Video</b> included', '<b>Board games</b> to play'], off: '$109', peak: '$129', rn: 'Max' }];
   function tiOpen(uid) { var on = -1; TIERS.forEach(function (t, k) { if (t[2].indexOf(+uid) >= 0) on = k; });
     $('tiT').innerHTML = TIERS.map(function (t, k) { var c = TCARD[k];
       return '<section class="tc' + (k === on ? ' on' : '') + '" style="--c:' + t[1] + '"><header><h3>' + t[0] + '</h3><span class="rn">' + c.rn + '</span></header>' +
